@@ -41,6 +41,59 @@ with sync_playwright() as pw:
                    (b-v.y)/u>=t-2 && (d-v.y)/u<=bt+2;
         }""")
     assert fit_is_inside(), (width, 'initial camera')
+    # Dragging the upper grip must not alter chronological zoom or selected time.
+    chart=page.locator('#chart')
+    handle=page.locator('#timelineResize')
+    initial_height=chart.bounding_box()['height']
+    initial_span=page.evaluate('span')
+    initial_year=page.evaluate('year')
+    figure_count=chart.locator('[data-record]').count()
+    hb=handle.bounding_box()
+    x=hb['x']+hb['width']/2; y=hb['y']+hb['height']/2
+    if width<500:
+        cdp=page.context.new_cdp_session(page)
+        cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x,'y':y}]})
+        for i in range(1,7):
+            cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x,'y':y-85*i/6}]})
+        cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+    else:
+        page.mouse.move(x,y);page.mouse.down();page.mouse.move(x,y-85,steps=6);page.mouse.up()
+    assert chart.bounding_box()['height']>initial_height+20, (width,initial_height,chart.bounding_box())
+    assert page.evaluate('span')==initial_span and page.evaluate('year')==initial_year
+    assert chart.locator('[data-record]').count()==figure_count
+    handle.focus()
+    page.keyboard.press('Home')
+    assert abs(chart.bounding_box()['height']-95)<3
+    page.keyboard.press('End')
+    assert chart.bounding_box()['height']>initial_height
+    page.locator('#fitRows').click()
+    assert page.evaluate('span')==initial_span and page.evaluate('year')==initial_year
+    page.wait_for_function("() => {const m=document.querySelector('#map'),v=m.viewBox.baseVal,[a,b,c,d]=m.dataset.fitBounds.split(',').map(Number),[l,t,r,bt]=m.dataset.safeFrame.split(',').map(Number),u=v.width/m.clientWidth;return (a-v.x)/u>=l-2&&(c-v.x)/u<=r+2&&(b-v.y)/u>=t-2&&(d-v.y)/u<=bt+2}")
+    page.evaluate('setTimelineHeight(180)')
+    speed=page.locator('#playSpeed')
+    assert speed.input_value()=='1'
+    for multiplier in ['1','2','3','4','5']:
+        speed.select_option(multiplier)
+        assert page.evaluate('nextPlaybackYear(-1)')==1
+        assert page.evaluate('playbackDelay()')==round(520/int(multiplier))
+    page.locator('#play').click()
+    page.wait_for_function('year > -500')
+    speed.select_option('2')
+    assert page.locator('#play').get_attribute('aria-pressed')=='true'
+    page.locator('#play').click()
+    assert page.locator('#play').get_attribute('aria-pressed')=='false'
+    speed.select_option('adaptive')
+    assert page.evaluate('playbackStride(FIRST)')>1
+    assert page.evaluate("""() => {
+        let n=FIRST, seen=new Set([ordinal(n)]), count=0;
+        while(n<LAST && count++<100000){const next=nextPlaybackYear(n);if(next<=n||next===0)return false;n=next;seen.add(ordinal(n))}
+        return n===LAST&&playbackMilestones.every(m=>seen.has(m));
+    }""")
+    assert page.locator('#playRate').is_visible()
+    speed.select_option('1')
+    page.locator('#editYear').click()
+    page.locator('#yearInput').fill('500')
+    page.locator('#yearInput').press('Enter')
     initial_view=page.locator('#map').get_attribute('viewBox')
     page.locator('#browse').select_option('period-saman')
     assert fit_is_inside(), (width, 'Samanid camera')
@@ -116,6 +169,11 @@ with sync_playwright() as pw:
     assert page.locator('#year').inner_text()=='1' and page.locator('#era').inner_text()=='BCE'
     page.locator('#menuToggle').click();page.locator('#whole').click()
     assert page.locator('#chart [data-record^="period-"]').count()==page.locator('#browse option').count()
+    assert page.locator('#wideFigures').is_visible()
+    page.locator('#wideFigures').click()
+    assert page.locator('#chart [data-record="cyrus"]').count()==1
+    page.locator('#wideFigures').click()
+    page.evaluate('setTimelineHeight(180)')
     page.locator('#menuToggle').click();page.locator('#search').click();page.locator('#query').fill('۲۰۲۶');page.locator('[data-year="2026"]').click()
     assert page.locator('#title').inner_text()=='Islamic Republic of Iran' and page.locator('#later').is_disabled()
     page.locator('#menuToggle').click();page.locator('#search').click();page.locator('#query').fill('Ferdowsi')
@@ -138,6 +196,11 @@ with sync_playwright() as pw:
     assert page.locator('dialog h2').inner_text()=='Persepolis Fortification Archive'
     assert page.locator('#map [data-record="persepolis-tablets"]').count()==1
     page.locator('#close').click()
+    page.evaluate('setTimelineHeight(240)')
+    page.locator('#playSpeed').select_option('3')
+    page.reload()
+    assert page.locator('#playSpeed').input_value()=='3'
+    assert page.evaluate('timelineHeight')==240
     assert not errors,errors
     page.close()
  browser.close()
