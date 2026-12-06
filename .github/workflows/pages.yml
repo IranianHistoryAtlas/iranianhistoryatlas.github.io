@@ -16,6 +16,8 @@ jobs:
       - run: pip install playwright==1.56.0
       - name: Test with the runner’s installed Chrome
         run: CHROMIUM="$(command -v google-chrome)" python tests/browser.py
+      - name: Test hosted PWA, home reset and offline launch
+        run: CHROMIUM="$(command -v google-chrome)" python tests/pwa.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

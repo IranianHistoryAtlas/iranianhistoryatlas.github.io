@@ -24,3 +24,7 @@ Additional map-first edition extracts at 1500 BCE and 400, 1492, 1650, 1715 and 
 The physical vector layers land, lakes, rivers and modern boundaries now use rounded global Natural Earth 1:110m data rather than the older cropped regional vectors. The shaded relief raster is still the earlier 13–86° E, 12–55° N image; a feathered mask blends it into the wider flat land outside that frame. The modern vector reference is not a reconstruction of past shorelines or international boundaries. The compass-rosette identity and favicon are original project artwork, not a reconstruction of a specific historical emblem.
 
 All 39 political reconstructions are re-extracted from their original Historical Basemaps GeoJSON source into three data/widegeo_*.json groups. Each entry records the original file, blob SHA and common clipping frame of 25° W–115° E and 5° S–75° N. The build supersedes the older regional extracts without deleting them. Rounded coordinate precision is 0.001°. Existing time-window editorial rules remain unchanged. The auto camera does not try to include the full extent of unrelated peripheral empires; it fits the primary polity, regional political features and a requested comparison.
+
+## Project identity
+
+Independent project by [Pouya Hosseini](https://drpouyahosseini.github.io/projects.html). See [NOTICE.txt](../NOTICE.txt) for attribution and rights boundaries. Existing GPL-3.0, CC BY 4.0 and third-party license grants are not narrowed by the project notice. No claim is made to exclusive ownership of historical facts or public-domain data.
