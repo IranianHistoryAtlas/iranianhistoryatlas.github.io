@@ -1,17 +1,23 @@
 """Mobile workspace regression tests, including touch, small screens and RTL."""
 from pathlib import Path
 import os
+import base64
+import textwrap
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM') or None,args=['--no-sandbox'])
-    for width,height in [(320,568),(360,640),(390,844),(430,932),(844,390)]:
+    for width,height in [(390,844),(320,568),(360,640),(430,932),(844,390)]:
         context=browser.new_context(viewport={'width':width,'height':height},has_touch=True,is_mobile=True,device_scale_factor=1)
         page=context.new_page()
         errors=[]
         page.on('pageerror',lambda e: errors.append(str(e)))
         page.goto((ROOT/'dist/index.html').as_uri())
         page.wait_for_function("document.querySelectorAll('#map [data-record]').length >= 5")
+        if width==390:
+            out=ROOT/'mobile-preview';out.mkdir(exist_ok=True)
+            shot=page.screenshot(path=str(out/'phone-default.jpg'),type='jpeg',quality=78,animations='disabled')
+            for line in textwrap.wrap(base64.b64encode(shot).decode(),2048):print('MOBILE_PREVIEW_CHUNK '+line)
         assert page.locator('#mobileRail').is_visible(), (width,height)
         assert page.locator('#contextPane').is_hidden()
         assert page.locator('#chart').is_hidden()
