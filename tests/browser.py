@@ -18,8 +18,20 @@ with sync_playwright() as pw:
     badge=page.locator('.mapDate').bounding_box()
     assert abs((badge['x']+badge['width']/2)-(chart_box['x']+chart_box['width']/2))<2
     page.locator('#later').click()
-    assert page.locator('#year').inner_text()=='499' and 'uncharted' in page.locator('#legend').inner_text()
+    assert page.locator('#year').inner_text()=='499' and '500 BCE' in page.locator('#borderDate').inner_text() and page.locator('#map .realm').is_visible()
     page.locator('#earlier').click()
+    for selected,reference in [(497,500),(414,400),(550,500),(330,400),(500,500)]:
+        page.locator('#editYear').click()
+        page.locator('#yearInput').fill(str(selected))
+        page.locator('#yearInput').press('Enter')
+        assert page.locator('#year').inner_text()==str(selected)
+        assert f'{reference} BCE' in page.locator('#borderDate').inner_text()
+        assert page.locator('#map path[fill="#4c9c81"]').count()>0
+    page.locator('#layers').click()
+    page.locator('[data-layer="borders"]').uncheck()
+    assert page.locator('#borderDate').is_hidden() and page.locator('#map .realm').count()==0
+    page.locator('[data-layer="borders"]').check()
+    page.locator('#close').click()
     page.locator('#map [data-record="susa"]').click()
     assert page.locator('dialog h2').inner_text()=='Susa'
     page.locator('#close').click()
@@ -36,6 +48,7 @@ with sync_playwright() as pw:
     b=chart.bounding_box();x=b['x']+b['width']*.45;y=b['y']+12
     page.mouse.move(x,y);page.mouse.down();page.mouse.move(x+55,y,steps=6);page.mouse.up()
     assert int(page.locator('#year').inner_text())>399
+    assert page.locator('#map .realm').is_visible() and page.locator('#borderDate').is_visible()
     page.locator('#language').click()
     assert page.locator('html').get_attribute('dir')=='rtl' and chart.get_attribute('dir')=='ltr'
     page.locator('#layers').click();page.locator('[data-layer="modern"]').check();page.locator('#close').click()

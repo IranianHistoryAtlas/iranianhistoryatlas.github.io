@@ -15,7 +15,7 @@ Open http://localhost:8000. No application server, map tokens, network fonts, ru
 
 ## Explore
 
-- Open **Sources & notes** to jump to the territorial maps at 500 and 400 BCE. Elsewhere, settlement markers and dated control intervals supply geographical context.
+- Open **Sources & notes** to jump to the territorial maps at 500 and 400 BCE. Between and beyond these dates, the map keeps the nearest reconstruction visible and labels its date. Settlement markers and political affiliations follow the timeline year.
 - Click a marker, name, bar or family link to inspect its evidence. Use the profiles to move between relatives, successors, events and places.
 - Drag the timeline, play successive years, use the pencil to enter a year, or focus the timeline and press the arrow keys. Shift advances by a decade. Zoom buttons change the scale.
 - Search English or Persian names and events with the search button or slash key. Persian and Arabic letter variants and Persian digits are normalized. The chronological axis retains the same direction in Persian.
