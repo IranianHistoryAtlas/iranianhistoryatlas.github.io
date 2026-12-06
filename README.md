@@ -56,7 +56,7 @@ The full-stage map remains behind the timeline, navigation and record inspector.
 
 ## Adaptive map camera
 
-The compact compass-rosette brand opens a vertical navigation menu. Search, language, appearance, sources, full-range time slider and whole-timeline overview are inside it; the current period and selector remain visible. Auto is enabled by default and fits the primary mapped polity, relevant regional entities, comparison outline and selected geographic records in the unobstructed map area. Manual zoom/pan retains the camera within a reconstruction; crossing a reconstruction or choosing a period resumes automatic fitting. The Auto button and reset restore fitting immediately. Global physical vectors and all 39 re-extracted political snapshots avoid the earlier cropped land rectangle. Political geometry is still limited to the wider source frame, and the original relief raster fades outside its regional extent.
+The compact heritage logo opens a vertical navigation menu. Search, language, appearance, sources, full-range time slider and whole-timeline overview are inside it; the current period and selector remain visible. Auto is enabled by default and fits the primary mapped polity, relevant regional entities, comparison outline and selected geographic records in the unobstructed map area. Manual zoom/pan retains the camera within a reconstruction; crossing a reconstruction or choosing a period resumes automatic fitting. The Auto button and reset restore fitting immediately. Global physical vectors and all 39 re-extracted political snapshots avoid the earlier cropped land rectangle. Political geometry is still limited to the wider source frame, and the original relief raster fades outside its regional extent.
 
 ## Chronology height and playback
 
@@ -75,3 +75,7 @@ On phones, the atlas begins with a nearly full-screen map. The compact logo open
 ## Address migration
 
 The official website is https://iranianhistoryatlas.github.io/. The repository was transferred to its own organization with its development history intact. An installed PWA from the former domain cannot be transferred automatically between origins; reinstall it from the official website. Language, appearance and other local preferences may need to be selected again. All existing licenses remain in force.
+
+## Visual identity
+
+The owner-selected heritage artwork combines the outline of Iran, a terracotta sun, a winged guardian, ancient columns, domed architecture and a citadel. The production mark is a two-color contour trace derived from the supplied image, with an ivory background for legibility. The illustrated outline is symbolic, not a surveyed or historical boundary. The SVG is the common source for the inline brand, favicon and platform PNGs; the maskable PNG is padded to keep the artwork within the safe zone.

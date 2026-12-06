@@ -1,39 +1,56 @@
-"""Render the existing compass-rosette identity into platform PNG icons using stdlib."""
-import math
-import struct
-import zlib
-
-def png_icon(path, size, maskable=False):
-    bg=(36,63,82)
-    gold=(207,172,118)
-    sand=(223,193,141)
-    light=(250,242,217)
-    outline=[(32,6),(40,14),(51,13),(50,24),(58,32),(50,40),(51,51),(40,50),(32,58),(24,50),(13,51),(14,40),(6,32),(14,24),(13,13),(24,14)]
-    star=[(32,12),(36,27),(52,32),(36,36),(32,52),(28,36),(12,32),(28,28)]
-    inner=[(32,19),(34.8,29.2),(45,32),(34.8,34.8),(32,45),(29.2,34.8),(19,32),(29.2,29.2)]
-    def inside(x,y,poly):
-        hit=False
-        for (a,b),(c,d) in zip(poly,poly[1:]+poly[:1]):
-            if (b>y)!=(d>y) and x<(c-a)*(y-b)/(d-b)+a:hit=not hit
-        return hit
-    def segment(x,y,a,b):
-        dx=b[0]-a[0];dy=b[1]-a[1]
-        t=max(0,min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)))
-        return (x-a[0]-t*dx)**2+(y-a[1]-t*dy)**2
-    edges=list(zip(outline,outline[1:]+outline[:1]))
-    def pixel(x,y):
-        if maskable:x=(x-32)/.72+32;y=(y-32)/.72+32
-        r=math.hypot(x-32,y-32)
-        if r<=3:return bg
-        if inside(x,y,inner):return light
-        if inside(x,y,star):return sand
-        if abs(r-20)<.55 or any(segment(x,y,a,b)<.85**2 for a,b in edges):return gold
-        return bg
-    # Draw once at the requested size; the geometric mark has generous padding.
+"""Render the approved logo's SVG geometry into PNG with the standard library."""
+import math,re,struct,zlib
+from pathlib import Path
+from xml.etree import ElementTree as ET
+def png_icon(path,size,maskable=False):
+    svg=ET.fromstring((Path(__file__).resolve().parents[1]/'pwa/icon.svg').read_text())
+    n=size*2
+    scale=n/512*(.63 if maskable else 1)
+    offset=(n-512*scale)/2
+    paper=bytes.fromhex('faf5e8')
+    pixels=bytearray(paper)*(n*n)
+    def rgb(value):return bytes.fromhex(value.lstrip('#'))
+    def pt(x,y):return (x*scale+offset,y*scale+offset)
+    def circle(cx,cy,r,col):
+        for y in range(max(0,int(cy-r)),min(n,math.ceil(cy+r))):
+            span=r*r-(y+.5-cy)**2
+            if span<0:continue
+            w=math.sqrt(span);a=max(0,math.ceil(cx-w-.5));b=min(n,math.ceil(cx+w-.5))
+            if b>a:pixels[3*(y*n+a):3*(y*n+b)]=col*(b-a)
+    def segment(a,b,width,col):
+        ax,ay=a;bx,by=b;dx=bx-ax;dy=by-ay;rr=width/2
+        for y in range(max(0,int(min(ay,by)-rr)),min(n,math.ceil(max(ay,by)+rr))):
+            for x in range(max(0,int(min(ax,bx)-rr)),min(n,math.ceil(max(ax,bx)+rr))):
+                t=max(0,min(1,((x+.5-ax)*dx+(y+.5-ay)*dy)/(dx*dx+dy*dy))) if dx or dy else 0
+                if (x+.5-ax-t*dx)**2+(y+.5-ay-t*dy)**2<=rr*rr:
+                    i=3*(y*n+x);pixels[i:i+3]=col
+    for el in svg:
+        tag=el.tag.split('}')[-1]
+        if tag=='rect':continue
+        col=rgb(el.attrib['fill'])
+        if tag=='circle':
+            cx,cy=pt(float(el.attrib['cx']),float(el.attrib['cy']))
+            circle(cx,cy,float(el.attrib['r'])*scale,col);continue
+        if tag!='path':raise ValueError('Unsupported logo element: '+tag)
+        rings=[]
+        for ring in el.attrib['d'].split('Z'):
+            if not ring.strip():continue
+            nums=[float(x) for x in re.findall(r'-?\d+(?:\.\d+)?',ring)]
+            rings.append([pt(x,y) for x,y in zip(nums[::2],nums[1::2])])
+        edges=[(a,b) for ring in rings for a,b in zip(ring,ring[1:]+ring[:1])]
+        for y in range(max(0,int(min(a[1] for a,b in edges))),min(n,math.ceil(max(a[1] for a,b in edges)))):
+            yy=y+.5
+            hits=sorted(a[0]+(b[0]-a[0])*(yy-a[1])/(b[1]-a[1]) for a,b in edges if (a[1]>yy)!=(b[1]>yy))
+            for left,right in zip(hits[::2],hits[1::2]):
+                x=max(0,math.ceil(left-.5));z=min(n,math.ceil(right-.5))
+                if z>x:pixels[3*(y*n+x):3*(y*n+z)]=col*(z-x)
+        if 'stroke' in el.attrib:
+            for a,b in edges:segment(a,b,float(el.attrib['stroke-width'])*scale,rgb(el.attrib['stroke']))
     rows=bytearray()
-    for j in range(size):
+    for y in range(size):
         rows.append(0)
-        for i in range(size):rows.extend(pixel((i+.5)*64/size,(j+.5)*64/size))
-    def chunk(tag,data):
-        return struct.pack('>I',len(data))+tag+data+struct.pack('>I',zlib.crc32(tag+data)&0xffffffff)
+        for x in range(size):
+            i=(2*y*n+2*x)*3
+            rows.extend((pixels[i+k]+pixels[i+3+k]+pixels[i+3*n+k]+pixels[i+3*n+3+k]+2)//4 for k in range(3))
+    def chunk(tag,data):return struct.pack('>I',len(data))+tag+data+struct.pack('>I',zlib.crc32(tag+data)&0xffffffff)
     path.write_bytes(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',size,size,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(rows,9))+chunk(b'IEND',b''))
