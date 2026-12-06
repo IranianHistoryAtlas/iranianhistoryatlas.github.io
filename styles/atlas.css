@@ -138,3 +138,8 @@ dialog.record-dock h2{font-size:27px}
  #map .realm{font-size:14px}
  .toolshelf .tabs{flex-wrap:wrap;max-width:100%}
 }
+
+.maphead .compass{pointer-events:none}
+#map .region,#map .graticule{pointer-events:none}
+#map path:not(.territorial-path):not(.route-line):not(.event-pin){vector-effect:non-scaling-stroke}
+#contextPane .contextBody{overflow-wrap:anywhere}
