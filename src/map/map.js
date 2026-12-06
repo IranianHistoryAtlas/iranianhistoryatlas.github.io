@@ -42,7 +42,7 @@ function labelPosition(geometry){
 }
 // Fit the Iranian historical region, not the entire world or distant contemporary empires.
 // The selected polity is always included when its geometry is present.
-const contextOnly=new Set(['Ottoman Empire','Mughal Empire','Russian Empire','Egypt','Assyria','Babylonia','Hittites','Greek city-states','Saba','Meroe','Magadha','Afghanistan']);
+const contextOnly=new Set(['Ottoman Empire','Mughal Empire','Russian Empire','Egypt','Assyria','Babylonia','Hittites','Greek city-states','Saba','Meroe','Magadha','Afghanistan','Kush','Scythians']);
 function boundsForFit(ref,compareRef){
  const b=[Infinity,Infinity,-Infinity,-Infinity],include=(a)=>{if(!a||!a.every(Number.isFinite))return;b[0]=Math.min(b[0],a[0]);b[1]=Math.min(b[1],a[1]);b[2]=Math.max(b[2],a[2]);b[3]=Math.max(b[3],a[3])};
  const point=(p)=>{const x=coords.x(p[0]),y=coords.y(p[1]);include([x,y,x,y])};
@@ -82,6 +82,22 @@ function mapFrame(){
  const bottom=clamp((compact?Math.min(timeline.top-38,context.top,dockOpen?dock.top:Infinity):timeline.top-38)-box.top,top+55,h-margin);
  return {w,h,left,right,top,bottom,cx:(left+right)/2,cy:(top+bottom)/2,safeW:Math.max(100,right-left),safeH:Math.max(55,bottom-top)};
 }
+function declutterLabels(map,unit,frame){
+ const placed=[],vb=map.viewBox.baseVal;
+ const labels=[...map.querySelectorAll('text.mapname,text.thematic-label,text.realm,text.region')];
+ // Keep selected labels and the primary realm ahead of ordinary site labels.
+ const rank=el=>el.closest('.is-selected')?0:el.classList.contains('realm')?1:el.classList.contains('mapname')?2:el.classList.contains('thematic-label')?3:4;
+ labels.sort((a,b)=>rank(a)-rank(b));
+ for(const el of labels){
+  if(el.classList.contains('realm'))continue; // political names must remain visible
+  let box;try{box=el.getBBox()}catch{continue}
+  const a=[(box.x-vb.x)/unit,(box.y-vb.y)/unit,(box.x+box.width-vb.x)/unit,(box.y+box.height-vb.y)/unit];
+  if(a[2]<0||a[0]>frame.w||a[3]<0||a[1]>frame.h)continue;
+  const collides=placed.some(b=>a[0]<b[2]+3&&a[2]+3>b[0]&&a[1]<b[3]+2&&a[3]+2>b[1]);
+  if(collides&&!el.closest('.is-selected'))el.setAttribute('visibility','hidden');
+  else placed.push(a);
+ }
+}
 function renderMap(){
  const map=$('map'),frame=mapFrame(),{w,h,cx,cy,safeW,safeH}=frame;
  const reference=layers.borders?nearestTerritorialMap(year):null;
@@ -97,7 +113,7 @@ function renderMap(){
    view.unit=Math.max((b[2]-b[0])/Math.max(45,safeW-2*padX),(b[3]-b[1])/Math.max(40,safeH-2*padY));
    view.zoom=1;
  }
- const unit=clamp(view.unit/view.zoom,.12,18),vw=w*unit,vh=h*unit;
+ const unit=Math.max(.12,view.unit/view.zoom),vw=w*unit,vh=h*unit;
  lastFrame={...frame,unit,bounds:b};
  map.style.setProperty('--city-label',Math.max(8,unit*11.5)+'px');
  map.style.setProperty('--water-label',Math.max(8,unit*11)+'px');
@@ -168,6 +184,7 @@ function renderMap(){
  if(ev){const same=events.filter(e=>e.place===p.id&&e.year===year&&(category==='all'||category===e.category));same.forEach((e,i)=>{const ex=x+10+i*11,ey=y+11;s+=actionable(e.id,'<circle cx="'+ex+'" cy="'+ey+'" r="10" fill="transparent"/><path class="event-pin" d="M'+ex+' '+(ey-5)+'l5 5 -5 5 -5 -5Z" fill="#b35737" stroke="#fff9df"><title>'+local(e.name)+'</title></path>')})}
  }
  map.innerHTML=s;
+ declutterLabels(map,unit,frame);
  const keys=[...new Set(places.filter(p=>layers.cities&&siteVisible(p)).flatMap(p=>p.control.filter(([a,b])=>inside(year,[a,b])).map(v=>v[2])))];
  const key=(symbol,label,color='')=>'<div class="keyitem"><i class="swatch '+symbol+'" style="--symbol:'+color+'"></i><span>'+label+'</span></div>';
  const items=[];
