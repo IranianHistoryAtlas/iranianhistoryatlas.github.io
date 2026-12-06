@@ -66,8 +66,8 @@ try:
                 const Original=window.Audio;
                 window.Audio=function(...args){
                     const audio=new Original(...args);window.testAmbient=audio;
-                    const play=audio.play.bind(audio);let first=true;
-                    audio.play=()=>{if(first){first=false;return Promise.reject(new DOMException('Gesture required','NotAllowedError'))}return play()};
+                    const play=audio.play.bind(audio);
+                    audio.play=()=>{if(!navigator.userActivation.hasBeenActive)return Promise.reject(new DOMException('Gesture required','NotAllowedError'));return play()};
                     return audio;
                 };
                 window.Audio.prototype=Original.prototype;
@@ -75,6 +75,9 @@ try:
             page.goto(f'http://127.0.0.1:{server.server_port}/')
             page.wait_for_function("document.querySelector('#ambientToggle').getAttribute('aria-label')==='Start quiet background sound'")
             assert page.locator('#mobileSound').get_attribute('aria-pressed')=='false'
+            page.evaluate("window.dispatchEvent(new Event('pageshow'))")
+            assert page.locator('#ambientToggle').get_attribute('aria-label')=='Start quiet background sound'
+            assert page.evaluate('testAmbient.paused')
             if width<500:
                 toggle=page.locator('#mobileSound')
                 toggle.click()

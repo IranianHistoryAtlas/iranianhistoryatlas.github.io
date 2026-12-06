@@ -13,8 +13,8 @@
  };
  function pause(){request++;pending=false;if(audio)audio.pause();update()}
  function unavailable(token,error){if(token!==request||!desired)return;pending=false;if(error&&error.name==='NotAllowedError'){blocked=true;update();return}failed=true;desired=false;pause()}
- function play(){
-  if(!desired||document.hidden||pending||(audio&&!audio.paused))return;
+ function play(userGesture=false){
+  if(!desired||document.hidden||pending||(blocked&&!userGesture)||(audio&&!audio.paused))return;
   const token=++request;
   if(!audio){
    audio=new Audio();audio.preload='none';audio.loop=true;audio.volume=1;
@@ -28,11 +28,11 @@
   try{Promise.resolve(audio.play()).then(()=>{if(token===request){pending=false;update()}}).catch(e=>unavailable(token,e))}catch(e){unavailable(token,e)}
   update();
  }
- const toggle=()=>{if(desired&&blocked){play();return}desired=!desired;failed=false;blocked=false;remember('ambient-enabled',String(desired));if(desired)play();else pause();update()};
+ const toggle=()=>{if(desired&&blocked){play(true);return}desired=!desired;failed=false;blocked=false;remember('ambient-enabled',String(desired));if(desired)play(true);else pause();update()};
  control.hidden=false;mobile.hidden=false;
  control.addEventListener('click',toggle);mobile.addEventListener('click',toggle);
  // Keep the first meaningful user activation available for iOS/other autoplay restrictions.
- document.addEventListener('click',e=>{if(!e.target.closest('#ambientToggle,#mobileSound')&&desired&&(blocked||!audio||audio.paused))play()},true);
+ document.addEventListener('click',e=>{if(!e.target.closest('#ambientToggle,#mobileSound')&&desired&&(blocked||!audio||audio.paused))play(true)},true);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else if(desired)play()});
  window.addEventListener('pagehide',pause);
  window.addEventListener('pageshow',()=>{if(desired)play()});
