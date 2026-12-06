@@ -2,10 +2,12 @@
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
-import os, threading
+import os, threading, hashlib
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 asset=ROOT/'audio/ambient.mp3'
+assert asset.is_file(), 'The release soundtrack must exist under the exact lowercase filename.'
+assert hashlib.sha256(asset.read_bytes()).hexdigest()=='2c6b6bc8f5dc882c9f09150d3c270b36a9953c8739d228cb317dd4564469701c', 'Unexpected soundtrack contents'
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(ROOT/'dist')))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 try:
