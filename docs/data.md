@@ -36,3 +36,6 @@ A snapshot with excluded=true is omitted from both date resolution and compariso
 
 ## Stage 5 release review
 Adaptive playback includes contextual relationship and territorial transition boundaries. The same resolved state is passed to the map and timeline during a full render; per-component redraws resolve the same current year. Map DOM exposes selected/reference year and reconstruction status. Source-review.json tracks targeted source-content checks separately from syntactic/source-key tests; unreviewed records remain explicitly identified. See docs/release-review.md for acceptance criteria and remaining blockers.
+
+## Stage 6 source audit
+Source-review.json records targeted evidence, limited access and inherited Stage 5 judgments for every source key. A checked entry is not universal claim verification. Single-year local political context markers at Kandahar (1715) and Tbilisi (1815) remain regional locators, not new territorial geometries. Geometry-replacement-review.md records candidate-source research and the admission checklist.

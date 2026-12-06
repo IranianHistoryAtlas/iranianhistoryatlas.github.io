@@ -117,11 +117,11 @@ function declutterLabels(map,unit,frame){
   if(collides&&!el.closest('.is-selected'))el.setAttribute('visibility','hidden');
   else placed.push(a);
  }
- // City names are already decluttered. On phones, move realm labels a short distance
- // rather than printing them over a city; preserve the political name if no clear
- // position is available.
- if(mobileLayout.matches){
-  const offsets=[[0,0],[0,-16],[0,16],[0,-28],[0,28],[-12,-16],[12,-16],[-12,16],[12,16]];
+ // City names are already decluttered. On every viewport, move realm labels a short
+ // distance rather than printing them over a city; preserve the political name
+ // if no clear position is available.
+ {
+  const offsets=[[0,0],[0,-16],[0,16],[0,-28],[0,28],[-12,-16],[12,-16],[-12,16],[12,16],[0,-44],[0,44],[-28,-28],[28,-28],[-28,28],[28,28]];
   for(const el of labels.filter(el=>el.classList.contains('realm'))){
    let box;try{box=el.getBBox()}catch{continue}
    const a=[(box.x-vb.x)/unit,(box.y-vb.y)/unit,(box.x+box.width-vb.x)/unit,(box.y+box.height-vb.y)/unit];

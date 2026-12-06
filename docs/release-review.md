@@ -31,3 +31,11 @@ Review target: feature/historical-state-synchronization (PR #12), not main. Base
 
 ## Release recommendation
 Keep as draft pending owner review. Even if current CI passes, the full original historical acceptance criteria have not been met. A scoped research/beta release would require explicit owner acceptance of the documented gaps. Do not silently classify every remaining source or map as verified. No direct merge or deployment.
+
+## Stage 6 update
+Stage 5 CI passed (47669183137). All 100 previously unreviewed reference records received an explicit review status: 88 targeted content checks; 12 limited-access or unreviewed. The catalogue now has 138 source records including 12 added references: 123 targeted content-checked across stages, 15 limited-access/evidence, 0 unreviewed. Source-level review is not exhaustive claim-level verification. Corrected Darius II accession to 423 BCE (documented 404 versus 403 BCE endpoint conflict), Ziyarid survival to c. 1090, Ebadi citation, Alexander citations, Persepolis coordinate source, and added two date-specific local evidence markers. Cliopatria candidate researched, point queries inaccessible; both contradictory original maps remain withheld. See source-review.json and geometry-replacement-review.md. Stage 6 CI pending. Keep draft; independent map validation and owner preview approval remain outstanding.
+
+## Stage 7 update
+Stage 6 CI passed (47670621440). Actual desktop and phone baseline images inspected. Fixed overlapping desktop Ecbatana/realm labels, unreadable narrow contextual timeline labels and missing reset/fullscreen glyphs. Added representative desktop/mobile/RTL/dark screenshot and layout regressions. See docs/visual-review.md. Stage 7 CI and post-change screenshots must be checked. Historical blockers remain unchanged; keep PR #13 draft pending owner acceptance.
+
+Stage 7 first visual pass confirmed desktop label and icon fixes and identified short-screen timeline crowding. A follow-up reserves map space and keeps controls within the compact viewport; explanatory footer omitted on short screens only. CI and final preview inspection pending.

@@ -16,7 +16,8 @@
     ],
     "sources": [
       "ottomanDates",
-      "ottomanBorder"
+      "ottomanBorder",
+      "ottomanMuseum"
     ],
     "mapNames": [
       "Ottoman Empire"
@@ -43,7 +44,8 @@
     ],
     "sources": [
       "mughalDates",
-      "kandaharFrontier"
+      "kandaharFrontier",
+      "mughalMuseum"
     ],
     "mapNames": [
       "Mughal Empire"

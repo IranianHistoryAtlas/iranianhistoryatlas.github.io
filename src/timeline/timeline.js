@@ -67,21 +67,25 @@ function changePlaybackSpeed(value){
  if(timer!==null){clearTimeout(timer);schedulePlayback()}
  updatePlaybackControls();scheduleWorkspace();
 }
+function timelineMinHeight(){return mobileLayout.matches&&innerHeight<=450&&innerWidth>innerHeight?72:95}
 function timelineMaxHeight(){
- const atlas=$('atlas').getBoundingClientRect(),hud=$('hud').getBoundingClientRect();
- const mobile=mobileLayout.matches;
- const controls=$('timePane').querySelector('.toolshelf').offsetHeight;
- const footer=$('timePane').querySelector('.timelinefoot').offsetHeight;
- return Math.max(95,Math.floor(atlas.bottom-hud.bottom-controls-footer-$('timelineResize').parentElement.offsetHeight-(mobile?205:205)));
+ const atlas=$('atlas').getBoundingClientRect(),hud=$('hud').getBoundingClientRect(),pane=$('timePane');
+ const mobile=mobileLayout.matches,controls=pane.querySelector('.toolshelf').offsetHeight,footer=pane.querySelector('.timelinefoot').offsetHeight;
+ // On a phone the date/playback strip is part of the panel, not a floating control.
+ // Budget its actual height and reserve a usable map strip rather than letting
+ // Fit rows cover the workspace on small or landscape devices.
+ const dateHeight=mobile?pane.querySelector('.mapDate').offsetHeight:0;
+ const reserve=mobile?(innerHeight<=450?68:innerHeight<=680?105:140):205;
+ return Math.max(timelineMinHeight(),Math.floor(atlas.bottom-hud.bottom-controls-footer-$('timelineResize').parentElement.offsetHeight-dateHeight-reserve-(mobile?14:0)));
 }
 function syncTimelineHeight(){
- const max=timelineMaxHeight(),actual=Math.round(clamp(timelineHeight,95,max)),style=document.documentElement.style;
+ const min=timelineMinHeight(),max=timelineMaxHeight(),actual=Math.round(clamp(timelineHeight,min,max)),style=document.documentElement.style;
  if(style.getPropertyValue('--timeline-limit')!==actual+'px')style.setProperty('--timeline-limit',actual+'px');
  const handle=$('timelineResize'),compact=$('timePane').classList.contains('compact-time');
- handle.setAttribute('aria-valuemin',compact?'39':'95');handle.setAttribute('aria-valuemax',String(max));
+ handle.setAttribute('aria-valuemin',String(compact?39:min));handle.setAttribute('aria-valuemax',String(max));
  handle.setAttribute('aria-valuenow',String(compact?39:actual));
  handle.setAttribute('aria-valuetext',number(compact?39:actual)+tr(' pixels',' پیکسل'));
- if($('size')){$('size').max=String(max);$('size').value=String(actual)}
+ if($('size')){$('size').min=String(min);$('size').max=String(max);$('size').value=String(actual)}
 }
 function refreshTimelinePanel(){
  syncTimelineHeight();
@@ -91,7 +95,7 @@ function refreshTimelinePanel(){
 }
 function setTimelineHeight(value,persist=true){
  $('timePane').classList.remove('compact-time');
- timelineHeight=Math.round(clamp(value,95,timelineMaxHeight()));
+ timelineHeight=Math.round(clamp(value,timelineMinHeight(),timelineMaxHeight()));
  if(persist)remember('timeline-height',timelineHeight);
  refreshTimelinePanel();
 }
@@ -131,7 +135,7 @@ resizeHandle.addEventListener('dblclick',fitTimelineRows);
 resizeHandle.addEventListener('keydown',e=>{
  if(!['ArrowUp','ArrowDown','Home','End'].includes(e.key))return;e.preventDefault();e.stopPropagation();
  const h=$('chart').clientHeight;
- setTimelineHeight(e.key==='Home'?95:e.key==='End'?timelineMaxHeight():h+(e.key==='ArrowUp'?1:-1)*(e.shiftKey?80:24));
+ setTimelineHeight(e.key==='Home'?timelineMinHeight():e.key==='End'?timelineMaxHeight():h+(e.key==='ArrowUp'?1:-1)*(e.shiftKey?80:24));
 });
 $('fitRows').onclick=fitTimelineRows;
 $('wideFigures').onclick=()=>{showWideFigures=!showWideFigures;renderTimeline();if(showWideFigures)fitTimelineRows()};
@@ -163,7 +167,7 @@ function renderTimeline(state=historicalStateAt(year,preferredPeriod)){
  }
  const contextRelations=layers.neighbors?neighborrelations.filter(r=>r.validUntil>=left&&r.validFrom<=right):[];
  const contextPolities=neighbors.filter(p=>contextRelations.some(r=>r.neighboringPolityId===p.id));
- const mainBandHeight=19*bandEnds.length,contextHeight=contextPolities.length?22+19*contextPolities.length:0;
+ const mainBandHeight=19*bandEnds.length,contextHeight=contextPolities.length?26+33*contextPolities.length:0;
  const bandHeight=mainBandHeight+contextHeight;
  const height=77+bandHeight+rows.length*32;let s='<svg height="'+height+'" viewBox="0 0 '+w+' '+height+'" aria-label="'+tr('Chronological network','شبکهٔ زمانی')+'"><defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8" fill="#946d34"/></marker></defs>';
  const step=[1,2,5,10,20,25,50,100,200,500,1000,2000,5000,10000,20000,50000].find(v=>v*w/span>53)||50000;
@@ -174,10 +178,19 @@ function renderTimeline(state=historicalStateAt(year,preferredPeriod)){
  }
  if(contextPolities.length){
   const top=26+mainBandHeight;
-  s+='<text x="5" y="'+(top+13)+'" class="tick" font-weight="bold">'+tr('Neighboring polities · documented relationships','حکومت‌های همسایه · روابط مستند')+'</text>';
-  for(const [i,p] of contextPolities.entries())for(const r of contextRelations.filter(v=>v.neighboringPolityId===p.id)){
-   const a=clamp(x(r.validFrom),0,w),b=clamp(x(r.validUntil),0,w),y=top+20+i*19,label=local(p.name),selected=selectedRecord===p.id,active=state.neighborRelationships.includes(r);
-   s+=actionable(p.id,'<rect data-neighbor-relation="'+r.id+'" x="'+a+'" y="'+y+'" width="'+Math.max(1,b-a)+'" height="15" rx="3" fill="'+p.color+'" fill-opacity="'+(active?1:.58)+'" stroke="'+(selected?'var(--ink)':p.color)+'" stroke-width="'+(selected?2:1)+'" stroke-dasharray="3 2"><title>'+label+' · '+date(r.validFrom)+' – '+date(r.validUntil)+' · '+local(byId[r.iranianPolityId].name)+'</title></rect>'+(b-a>label.length*7+9?'<text x="'+(a+5)+'" y="'+(y+11)+'" style="font:11px sans-serif;fill:white">'+label+'</text>':''));
+  s+='<text data-neighbor-heading="true" x="'+(lang==='fa'?w-5:5)+'" y="'+(top+13)+'" text-anchor="'+(lang==='fa'?'end':'start')+'" direction="ltr" unicode-bidi="plaintext" class="tick" font-weight="bold">'+tr('Neighboring polities · documented relationships','حکومت‌های همسایه · روابط مستند')+'</text>';
+  for(const [i,p] of contextPolities.entries()){
+   const intervals=contextRelations.filter(v=>v.neighboringPolityId===p.id);
+   const y=top+20+i*33,label=local(p.name),selected=selectedRecord===p.id;
+   const active=intervals.some(r=>state.neighborRelationships.includes(r));
+   // Labels have their own row: narrow or one-year intervals remain identifiable
+   // on phones and at wide zoom without changing the historical x scale.
+   const swatchX=lang==='fa'?w-11:11,labelX=lang==='fa'?w-22:22;
+   s+=actionable(p.id,'<rect x="3" y="'+y+'" width="'+Math.max(1,w-6)+'" height="17" rx="3" fill="transparent"/><circle cx="'+swatchX+'" cy="'+(y+8)+'" r="4" fill="'+p.color+'" stroke="var(--ink)" stroke-width=".6"/><text data-neighbor-label="'+p.id+'" x="'+labelX+'" y="'+(y+12)+'" text-anchor="'+(lang==='fa'?'end':'start')+'" direction="ltr" unicode-bidi="plaintext" class="neighborLaneLabel" font-weight="'+(selected||active?'650':'400')+'">'+label+'</text>');
+   for(const r of intervals){
+    const a=clamp(x(r.validFrom),0,w),b=clamp(x(r.validUntil),0,w),atYear=state.neighborRelationships.includes(r);
+    s+=actionable(p.id,'<rect data-neighbor-relation="'+r.id+'" x="'+a+'" y="'+(y+18)+'" width="'+Math.max(2,b-a)+'" height="11" rx="2" fill="'+p.color+'" fill-opacity="'+(atYear?1:.58)+'" stroke="'+(selected?'var(--ink)':p.color)+'" stroke-width="'+(selected?2:1)+'" stroke-dasharray="3 2"><title>'+label+' · '+date(r.validFrom)+' – '+date(r.validUntil)+' · '+local(byId[r.iranianPolityId].name)+'</title></rect>');
+   }
   }
  }
  const yy=r=>52+bandHeight+r.i*32;
