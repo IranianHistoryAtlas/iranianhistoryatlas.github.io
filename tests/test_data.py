@@ -69,3 +69,24 @@ class HistoricalData(unittest.TestCase):
         if t['type'] in ['route','campaign','migration']:self.assertGreaterEqual(len(t['line']),2)
         for x,y in [t['coord']]+t.get('line',[]):self.assertTrue(13<=x<=86 and 12<=y<=55)
     for p in people:self.assertTrue(set(p.get('places',[]))<={s['id'] for s in places})
+
+ def test_wide_reconstruction_coverage(self):
+    wide={}
+    for f in (ROOT/'data').glob('widegeo_*.json'):
+        chunk=json.loads(f.read_text())
+        self.assertFalse(set(wide)&set(chunk))
+        wide.update(chunk)
+    snapshots=load('snapshots')
+    self.assertEqual(set(wide),{s['geometry'] for s in snapshots})
+    def points(v):
+        if isinstance(v[0],(int,float)):yield v
+        else:
+            for a in v:yield from points(a)
+    for s in snapshots:
+        g=wide[s['geometry']]
+        self.assertIn(s['primary'],{f['properties']['NAME'] for f in g['features']})
+        self.assertEqual(g['source']['frame'],[-25,-5,115,75])
+        self.assertTrue(len(g['source']['blob'])==40)
+        for f in g['features']:
+            for x,y in points(f['geometry']['coordinates']):
+                self.assertTrue(-25.01<=x<=115.01 and -5.01<=y<=75.01)
