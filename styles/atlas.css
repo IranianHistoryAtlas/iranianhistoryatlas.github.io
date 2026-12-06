@@ -322,3 +322,13 @@ html.resizing-timeline,html.resizing-timeline *{cursor:ns-resize!important;user-
  #atlas #timePane .mapDate button{padding-inline:6px}
  #atlas #timePane .mapDate #year{font-size:21px}
 }
+
+/* Ambient sound is a discreet opt-in in the existing logo menu, not a map overlay. */
+#atlasMenu #ambientToggle[hidden]{display:none}
+#atlasMenu #ambientToggle{display:flex;align-items:center;gap:8px;min-height:44px}
+#ambientToggle svg{width:20px;height:20px;flex-shrink:0}
+#ambientToggle .ambient-on,#ambientToggle[aria-pressed=true] .ambient-off{display:none}
+#ambientToggle[aria-pressed=true] .ambient-on{display:inline}
+#ambientToggle[aria-pressed=true]{color:var(--accent)}
+#ambientStatus:empty{display:none}
+#ambientStatus{font-size:11px;color:var(--muted);padding:0 10px 5px}
