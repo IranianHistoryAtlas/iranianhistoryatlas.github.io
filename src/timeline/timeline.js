@@ -1,14 +1,149 @@
-let drag=null,momentum=0,suppressClick=false;
+let drag=null,momentum=0,suppressClick=false,showWideFigures=false;
+let timelineHeight=Math.max(95,Number(pref('timeline-height','180'))||180),timelineResizeDrag=null;
+let playSpeed=pref('play-speed','1');
+if(!['1','2','3','4','5','adaptive'].includes(playSpeed))playSpeed='1';
+const playbackMilestones=[...new Set([
+ ...events.map(e=>ordinal(e.year)),
+ ...periods.flatMap(p=>[ordinal(p.start),ordinal(p.end),ordinal(p.end)+1]),
+ ...people.flatMap(p=>p.reigns.flatMap(r=>[ordinal(r[0]),ordinal(r[1]),ordinal(r[1])+1])),
+ ...DATA.snapshots.flatMap(s=>[ordinal(s.year),ordinal(s.valid[0]),ordinal(s.valid[1])+1])
+].filter(n=>n>=ordinal(FIRST)&&n<=ordinal(LAST)))].sort((a,b)=>a-b);
+function playbackStride(n=year){
+ if(playSpeed!=='adaptive')return 1;
+ const candidates=periodsAt(n),p=candidates.find(p=>p.id===preferredPeriod)||candidates.at(-1);
+ return Math.max(1,Math.ceil((p?ordinal(p.end)-ordinal(p.start)+1:1)/110));
+}
+function nextPlaybackYear(n=year){
+ const o=ordinal(n),target=Math.min(ordinal(LAST),o+playbackStride(n));
+ if(playSpeed!=='adaptive')return historical(target);
+ const next=playbackMilestones.find(v=>v>o);
+ return historical(next!==undefined?Math.min(next,target):target);
+}
+function playbackDelay(){
+ return playSpeed==='adaptive'?(playbackMilestones.includes(ordinal(year))?600:340):Math.round(520/Number(playSpeed));
+}
+function updatePlaybackControls(){
+ const play=$('play'),rate=$('playRate'),speed=$('playSpeed');
+ play.textContent=timer!==null?tr('Ⅱ Pause','Ⅱ مکث'):tr('▷ Play','▷ پخش');
+ play.setAttribute('aria-pressed',String(timer!==null));
+ speed.value=playSpeed;
+ rate.textContent=playSpeed==='adaptive'?tr('Up to ','تا ')+number(playbackStride())+tr(' yr/step',' سال/گام'):'';
+ rate.hidden=playSpeed!=='adaptive';
+}
+function renderPlaybackControls(){
+ const speed=$('playSpeed'),options=[...['1','2','3','4','5'].map(n=>[n,number(+n)+'×']),['adaptive',tr('Adaptive','تطبیقی')]];
+ if(speed.dataset.language!==lang){
+  speed.innerHTML=options.map(([id,label])=>'<option value="'+id+'">'+label+'</option>').join('');
+  speed.dataset.language=lang;
+ }
+ speed.title=tr('Fixed speeds advance every year. Adaptive accelerates long periods and pauses on recorded milestones.','سرعت‌های ثابت سال‌به‌سال هستند؛ حالت تطبیقی در دوره‌های طولانی سریع‌تر است و بر نقاط عطف ثبت‌شده مکث می‌کند.');
+ speed.setAttribute('aria-label',tr('Playback speed','سرعت پخش'));
+ updatePlaybackControls();
+}
+function schedulePlayback(){
+ timer=setTimeout(()=>{
+   if(year>=LAST){stop();return}
+   navigate(nextPlaybackYear());
+   if(year>=LAST){stop();return}
+   schedulePlayback();
+ },playbackDelay());
+}
+function togglePlayback(){
+ if(timer!==null){stop();return}
+ cancelAnimationFrame(momentum);drag=null;
+ if(year>=LAST)navigate(FIRST);
+ schedulePlayback();updatePlaybackControls();
+}
+function changePlaybackSpeed(value){
+ if(!['1','2','3','4','5','adaptive'].includes(value))return;
+ playSpeed=value;remember('play-speed',value);
+ if(timer!==null){clearTimeout(timer);schedulePlayback()}
+ updatePlaybackControls();scheduleWorkspace();
+}
+function timelineMaxHeight(){
+ const atlas=$('atlas').getBoundingClientRect(),hud=$('hud').getBoundingClientRect();
+ const mobile=matchMedia('(max-width:800px)').matches;
+ const controls=$('timePane').querySelector('.toolshelf').offsetHeight;
+ const footer=$('timePane').querySelector('.timelinefoot').offsetHeight;
+ return Math.max(95,Math.floor(atlas.bottom-hud.bottom-controls-footer-$('timelineResize').parentElement.offsetHeight-(mobile?230:205)));
+}
+function syncTimelineHeight(){
+ const max=timelineMaxHeight(),actual=Math.round(clamp(timelineHeight,95,max)),style=document.documentElement.style;
+ if(style.getPropertyValue('--timeline-limit')!==actual+'px')style.setProperty('--timeline-limit',actual+'px');
+ const handle=$('timelineResize'),compact=$('timePane').classList.contains('compact-time');
+ handle.setAttribute('aria-valuemin',compact?'39':'95');handle.setAttribute('aria-valuemax',String(max));
+ handle.setAttribute('aria-valuenow',String(compact?39:actual));
+ handle.setAttribute('aria-valuetext',number(compact?39:actual)+tr(' pixels',' پیکسل'));
+ if($('size')){$('size').max=String(max);$('size').value=String(actual)}
+}
+function refreshTimelinePanel(){
+ syncTimelineHeight();
+ $('toggleTimeline').textContent=$('timePane').classList.contains('compact-time')?tr('Expand chronology','گسترش گاه‌شمار'):tr('Minimize chronology','کوچک‌کردن گاه‌شمار');
+ $('toggleTimeline').setAttribute('aria-expanded',String(!$('timePane').classList.contains('compact-time')));
+ scheduleWorkspace();
+}
+function setTimelineHeight(value,persist=true){
+ $('timePane').classList.remove('compact-time');
+ timelineHeight=Math.round(clamp(value,95,timelineMaxHeight()));
+ if(persist)remember('timeline-height',timelineHeight);
+ refreshTimelinePanel();
+}
+function fitTimelineRows(){
+ const content=$('chart').querySelector('svg');
+ setTimelineHeight(content?Math.ceil(content.getBoundingClientRect().height):180);
+ $('chart').scrollTop=0;
+}
+function renderTimelinePanel(){
+ $('resizeLabel').textContent=tr('Drag to resize','برای تغییر اندازه بکشید');
+ $('timelineResize').title=tr('Drag up/down to resize. Arrow keys resize; Home/End set minimum/maximum. Double-click fits rows.','برای تغییر ارتفاع بالا یا پایین بکشید. کلیدهای جهت‌دار، Home/End و دوبار کلیک نیز قابل استفاده‌اند.');
+ $('timelineResize').setAttribute('aria-label',tr('Resize timeline height','تغییر ارتفاع گاه‌شمار'));
+ $('fitRows').textContent=tr('↕ Fit rows','↕ نمایش ردیف‌ها');
+ $('fitRows').title=tr('Fit network rows vertically without changing the year range','تنظیم ارتفاع ردیف‌های شبکه بدون تغییر بازهٔ زمانی');
+ $('wideFigures').hidden=span<=1200||!layers.figures;
+ $('wideFigures').textContent=showWideFigures?tr('Hide figures','پنهان‌کردن چهره‌ها'):tr('Show figures','نمایش چهره‌ها');
+ $('wideFigures').setAttribute('aria-pressed',String(showWideFigures));
+ syncTimelineHeight();
+}
+const resizeHandle=$('timelineResize');
+resizeHandle.addEventListener('pointerdown',e=>{
+ if(e.button!==0)return;e.preventDefault();
+ timelineResizeDrag={id:e.pointerId,y:e.clientY,h:$('chart').clientHeight};
+ resizeHandle.setPointerCapture(e.pointerId);document.documentElement.classList.add('resizing-timeline');
+});
+resizeHandle.addEventListener('pointermove',e=>{
+ if(!timelineResizeDrag||timelineResizeDrag.id!==e.pointerId)return;
+ setTimelineHeight(timelineResizeDrag.h+timelineResizeDrag.y-e.clientY,false);
+});
+function endTimelineResize(e){
+ if(!timelineResizeDrag||timelineResizeDrag.id!==e.pointerId)return;
+ timelineResizeDrag=null;document.documentElement.classList.remove('resizing-timeline');
+ remember('timeline-height',timelineHeight);
+}
+for(const type of ['pointerup','pointercancel','lostpointercapture'])resizeHandle.addEventListener(type,endTimelineResize);
+resizeHandle.addEventListener('dblclick',fitTimelineRows);
+resizeHandle.addEventListener('keydown',e=>{
+ if(!['ArrowUp','ArrowDown','Home','End'].includes(e.key))return;e.preventDefault();e.stopPropagation();
+ const h=$('chart').clientHeight;
+ setTimelineHeight(e.key==='Home'?95:e.key==='End'?timelineMaxHeight():h+(e.key==='ArrowUp'?1:-1)*(e.shiftKey?80:24));
+});
+$('fitRows').onclick=fitTimelineRows;
+$('wideFigures').onclick=()=>{showWideFigures=!showWideFigures;renderTimeline();if(showWideFigures)fitTimelineRows()};
+$('playSpeed').onchange=e=>changePlaybackSpeed(e.target.value);
+
 function renderTimeline(){
  const w=$('chart').clientWidth,origin=ordinal(year)-span/2,left=historical(Math.floor(origin)),right=historical(Math.ceil(origin+span)),x=n=>(ordinal(n)-origin)*w/span;
  const filtered=events.filter(e=>(category==='all'||category===e.category)&&inside(e.year,[left,right]));
  const rows=[],entry=new Map(),family=branchRoot?familyMembers(branchRoot):null;
- for(const p of (span>1200||!layers.figures?[]:people)){
+ const candidates=[];
+ for(const p of ((span>1200&&!showWideFigures)||!layers.figures?[]:people)){
  if(family&&!family.has(p.id))continue;
- const life=layers.life&&p.life,range=life||p.reigns[0]||p.activity;if(!range||range[1]<left||range[0]>right)continue;
+ const life=layers.life&&p.life,range=life||(p.reigns.length?[Math.min(...p.reigns.map(r=>r[0])),Math.max(...p.reigns.map(r=>r[1]))]:p.activity);if(!range||range[1]<left||range[0]>right)continue;
  const a=Math.max(2,x(range[0])),b=Math.min(w-2,x(range[1])),label=local(p.name);
- const end=Math.max(b,a+label.length*8+9);let i=rows.findIndex(v=>v<a-12);if(i<0)i=rows.length;
- rows[i]=end;entry.set(p.id,{p,a,b,i,label,range,life});
+ candidates.push({p,a,b,label,range,life});
+ }
+ for(const r of candidates.sort((a,b)=>a.a-b.a||a.b-b.b||a.label.localeCompare(b.label))){
+ const {p,a,b,label}=r,end=Math.max(b,a+label.length*8+9);let i=rows.findIndex(v=>v<a-12);if(i<0)i=rows.length;
+ rows[i]=end;entry.set(p.id,{...r,i});
  }
  const bands=[],bandEnds=[];
  for(const p of (layers.periods?periods:[])){
@@ -46,6 +181,7 @@ function renderTimeline(){
  s+='<path class="cursor" d="M'+w/2+' 0V'+height+'"/><path d="M'+(w/2-5)+' 0h10l-5 7z" fill="#b04735"/></svg>';
  $('chart').innerHTML=s;
  $('chart').setAttribute('aria-label',tr('Chronology at ','گاه‌شمار در ')+date(year));
+ renderTimelinePanel();
 }
 function timelineZoom(f){span=clamp(span*f,8,2*(ordinal(LAST)-ordinal(FIRST)));renderTimeline()}
 $('chart').onpointerdown=e=>{if(e.button!==0)return;cancelAnimationFrame(momentum);stop();suppressClick=false;drag={start:e.clientX,year:ordinal(year),last:e.clientX,time:performance.now(),velocity:0,moved:false};};
