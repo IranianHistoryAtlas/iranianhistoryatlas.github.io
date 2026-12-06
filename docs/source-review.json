@@ -1,888 +1,1228 @@
 {
   "reviewDate": "2026-12-06",
-  "scope": "Targeted online source content check, not a complete historical bibliography audit. A checked source supports the stated claim only, not every linked record or polygon. URLs in remaining records were not independently content-verified in stage 5.",
+  "scope": "Stage 6 audit of all original source records. Status denotes limited, targeted review of source content or availability, not independent verification of every linked historical claim. Prior Stage 5 judgments are explicitly retained rather than re-certified.",
+  "summary": {
+    "content-checked": 123,
+    "limited-access-or-evidence": 15
+  },
   "sources": [
     {
       "id": "chron",
       "label": "Iranica · Chronology of Iranian History",
       "url": "https://www.iranicaonline.org/articles/chronology-of-iranian-history-part-1/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "General chronological framework; supports accession of Darius II in 423 BCE and Artaxerxes II in 404 BCE; gives Ziyarid continuation to c. 1090. Not all entries individually checked.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "met",
       "label": "The Metropolitan Museum of Art · The Achaemenid Persian Empire",
       "url": "https://www.metmuseum.org/essays/the-achaemenid-persian-empire-550-330-b-c",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Achaemenid imperial period 550–330 BCE and general territorial extent; not a precise polygon source.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "dyn",
       "label": "Iranica · Achaemenid dynasty",
       "url": "https://www.iranicaonline.org/articles/achaemenid-dynasty/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Dynastic overview distinguishes clan/dynasty from imperial period; specialist subentries required for individual chronology.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "at",
       "label": "Iranica · Atossa",
       "url": "https://www.iranicaonline.org/articles/atossa-achaemenid-queen/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Atossa, daughter of Cyrus, approximate dates c. 550–475 BCE.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "d1",
       "label": "Iranica · Darius I",
       "url": "https://www.iranicaonline.org/articles/darius-iii/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Darius I accession in 522 BCE and death in 486 BCE.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "d2",
       "label": "Iranica · Darius II",
       "url": "https://www.iranicaonline.org/articles/darius-iv/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Specialist dates February 423–March 403 BCE; brief predecessors and different Babylonian evidence. Atlas retains 404 BCE endpoint from general chronology and explains discrepancy.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "susa",
       "label": "Iranica · Susa in the Achaemenid period",
       "url": "https://www.iranicaonline.org/articles/susa-iii-the-achaemenid-period/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Traditional Achaemenid period at Susa from 539 BCE; author discusses evidentiary uncertainty.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "geo",
       "label": "Historical Basemaps · A. Ourednik and contributors",
       "url": "https://github.com/aourednik/historical-basemaps",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Original historical basemap repository and global/continental scale limitations; not certification of geometry.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "ne",
       "label": "Natural Earth · Physical & cultural vectors",
       "url": "https://www.naturalearthdata.com/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Natural Earth vector/raster basemap provenance; not historical sovereignty evidence.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "gau",
       "label": "Iranica · Gaugamela",
       "url": "https://www.iranicaonline.org/articles/gaugamela-/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Gaugamela on 1 October 331 BCE; exact battlefield location unrecoverable.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "site-susa",
       "label": "Iranohellenica · Šuš",
       "url": "https://iranohellenica.eie.gr/content/catalogue/sus-susa",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Draft gazetteer coordinates 48.24959448 E, 32.18925343 N, agreeing with rounded atlas locator.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "site-persepolis",
       "label": "ORACC · Persepolis",
       "url": "https://oracc.museum.upenn.edu/geonames/cbd/qpn/x000002240.html",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "limited-access-or-evidence",
+      "reviewStage": 6,
+      "supports": "Original ORACC page unavailable; atlas locator now cites accessible UNESCO property map instead."
     },
     {
       "id": "site-babylon",
       "label": "UNESCO · Babylon",
       "url": "https://whc.unesco.org/en/list/278/maps/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "UNESCO property locator 44°25′15″ E, 32°32′31.09″ N.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "site-memphis",
       "label": "Pleiades · Memphis",
       "url": "https://pleiades.stoa.org/places/736963",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "limited-access-or-evidence",
+      "reviewStage": 6,
+      "supports": "Pleiades anti-bot challenge prevented source inspection; locator remains unverified."
     },
     {
       "id": "site-ecbatana",
       "label": "UNESCO · Hegmataneh",
       "url": "https://whc.unesco.org/en/list/1716/maps/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "UNESCO Hegmataneh property locator 48°31′6″ E, 34°48′12.8″ N; an archaeological location, not proof of every ancient attribution.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "ox",
       "label": "Oxford Handbook of Iranian History · Dynasties and rulers",
       "url": "https://academic.oup.com/edited-volume/34347/chapter/291408604",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "limited-access-or-evidence",
+      "reviewStage": 6,
+      "supports": "OUP full chapter inaccessible; supplementary Iranica references used where available, but this chapter not reviewed."
     },
     {
       "id": "early",
       "label": "Metropolitan Museum · Iran, 8000–2000 BCE",
       "url": "https://www.metmuseum.org/toah/ht/02/wai.html",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Met chronology: Proto-Elamite c. 3100–2900 BCE, Old Elamite c. 2700–1500 BCE and early village/urban period context.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "islam",
       "label": "Iranica · Islamic Iran and regional dynasties",
       "url": "https://www.iranicaonline.org/articles/iran-ii2-islamic-period-page-2/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Tahirid 821–873, Ziyarid continuation to c. 1090 and Buyid broad chronology; dates of local rule varied.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "renaissance",
       "label": "Metropolitan Museum · Iran, 1400–1600 CE",
       "url": "https://artistproject.metmuseum.org/toah/ht/08/wai.html",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Met chronology gives Qara Qoyunlu 1406–1469, Aq Qoyunlu 1469–1508 and a different Timurid/Safavid periodization; do not silently conflate dynastic and regional dates.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "admin",
       "label": "Iranica · Safavid, Zand and Qajar administration",
       "url": "https://www.iranicaonline.org/articles/administration-vi-safavid/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Safavid, Zand and Qajar administrative history; not a single source for every ruler's reign.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "modern",
       "label": "Library of Congress · Iran, a country study",
       "url": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/ir/irancountrystudy00curt_0/irancountrystudy00curt_0.pdf",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "limited-access-or-evidence",
+      "reviewStage": 6,
+      "supports": "LOC PDF not directly retrievable. Catalogue metadata confirmed, and catalogue link added; full volume and every associated claim remain unreviewed."
     },
     {
       "id": "primer",
       "label": "USIP · Timeline of Iran’s political events",
       "url": "https://iranprimer.usip.org/resource/timeline-irans-political-events",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "limited-access-or-evidence",
+      "reviewStage": 6,
+      "supports": "Direct access failed; indexed source and PBS reproduction located. Specific timeline content not exhaustively examined."
     },
     {
       "id": "sasan",
       "label": "Metropolitan Museum · The Sasanian Empire",
       "url": "https://www.metmuseum.org/essays/the-sasanian-empire-224-651-a-d",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Sasanian imperial period 224–651 CE; cultural context.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "epic",
       "label": "Iranica · Ferdowsi",
       "url": "https://www.iranicaonline.org/articles/ferdowsi-i/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Specialist biography of Ferdowsi, not every linked biographical date independently checked.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "nobel",
       "label": "Norwegian Nobel Committee · 2023 laureate",
       "url": "https://www.nobelpeaceprize.org/laureates/2023",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Official 2023 award for Narges Mohammadi; contains incidental reference to 2003, replaced by dedicated source on Ebadi record.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "succ26",
       "label": "Reuters · Assembly of Experts announcement, 8 March 2026",
       "url": "https://www.reuters.com/world/middle-east/iran-names-khameneis-son-mojtaba-new-supreme-leader-state-media-report-2026-03-08/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Reuters report dated 8 March 2026 on Assembly announcement; annual calendar does not resolve transition days.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "sokhta",
       "label": "UNESCO · Shahr-i Sokhta",
       "url": "https://whc.unesco.org/en/list/1456/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Shahr-i Sokhta founded c. 3200 BCE; occupied to c. 1800 BCE.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "ziggurat",
       "label": "UNESCO · Tchogha Zanbil",
       "url": "https://whc.unesco.org/en/list/113/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Tchogha Zanbil founded c. 1250 BCE; Elamite religious site.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "square",
       "label": "UNESCO · Meidan Emam, Esfahan",
       "url": "https://whc.unesco.org/en/list/115/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Meidan Emam construction by Abbas I early seventeenth century.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "hot",
       "label": "Iranica · Ashraf Ghilzay",
       "url": "https://www.iranicaonline.org/articles/asraf-gilzay-the-afghan-chief-who-ruled-as-shah-over-part-of-iran-from-1137-1725-to-1142-1729/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Specialist entry for Ashraf Ghilzay 1725–1729 in parts of Iran.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "aq",
       "label": "Iranica · Aq Qoyunlu",
       "url": "https://www.iranicaonline.org/articles/aq-qoyunlu/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Aq Qoyunlu confederation and Safavid conquest in 1501–03; regional residual dates differ from conquest convention.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "neo",
       "label": "Iranica · Neolithic age in Iran",
       "url": "https://www.iranicaonline.org/articles/neolithic-age-in-iran/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Neolithic archaeological periodization and origins of agriculture; not exact dates for every site.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "khorr",
       "label": "UNESCO · Prehistoric Sites of the Khorramabad Valley",
       "url": "https://whc.unesco.org/en/list/1744",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "UNESCO documents human occupation back approximately 63,000 years; atlas uses rounded 61,000 BCE bin.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "paleo",
       "label": "Iranica · Paleolithic Age in Iran",
       "url": "https://www.iranicaonline.org/articles/paleolithic-age/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Paleolithic/Epipaleolithic archaeology; broad conventional chronology.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "zarzi",
       "label": "Central Zagros Archaeological Project · Zarzi",
       "url": "https://www.czap.org/HESDIK/zarzi/en",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Excavation project estimates mobile hunter-gatherer occupation 18,000–14,000 years ago; not exact BCE endpoints.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "obsidian",
       "label": "Frahm et al. · Zarzi cave obsidian",
       "url": "https://www.sciencedirect.com/science/article/pii/S2352409X18304395",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "limited-access-or-evidence",
+      "reviewStage": 6,
+      "supports": "Search-indexed abstract identifies two Zarzi obsidian artifacts from Nemrut Dağ; publisher page blocked; only abstract-level evidence."
     },
     {
       "id": "pasargadae",
       "label": "UNESCO · Pasargadae",
       "url": "https://whc.unesco.org/en/list/1106/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "First Achaemenid dynastic capital, established by Cyrus II in sixth century BCE.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "pasargadaeMap",
       "label": "UNESCO · Pasargadae coordinates",
       "url": "https://whc.unesco.org/en/list/1106/maps/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "UNESCO property coordinates 53°10′2.244″ E, 30°11′37.788″ N.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "bisotun",
       "label": "UNESCO · Bisotun",
       "url": "https://whc.unesco.org/en/list/1222/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "UNESCO inscription context c. 521 BCE; not evidence of throne accession in 521 rather than 522.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "bisotunMap",
       "label": "UNESCO · Bisotun coordinates",
       "url": "https://whc.unesco.org/en/list/1222/maps/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "UNESCO property coordinates 47°26′12″ E, 34°23′18″ N.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "farsSites",
       "label": "UNESCO · Sassanid Archaeological Landscape of Fars Region",
       "url": "https://whc.unesco.org/en/list/1568/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Sasanian sites at Firuzabad, Bishapur and Sarvestan; UNESCO uses broader local chronology than the dynasty date.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "farsMap",
       "label": "UNESCO · Fars component coordinates",
       "url": "https://whc.unesco.org/en/list/1568/maps/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "UNESCO eight component locators; not all component coordinates individually compared to atlas.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "takht",
       "label": "UNESCO · Takht-e Soleyman",
       "url": "https://whc.unesco.org/en/list/1077/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Sasanian sanctuary and Ilkhanid reuse documented.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "takhtMap",
       "label": "UNESCO · Takht-e Soleyman coordinates",
       "url": "https://whc.unesco.org/en/list/1077/maps/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "UNESCO property coordinates 47°14′6″ E, 36°36′14″ N.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "gonbad",
       "label": "UNESCO · Gonbad-e Qabus",
       "url": "https://whc.unesco.org/en/list/1398/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Tower constructed for Qabus in 1006 CE.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "gonbadMap",
       "label": "UNESCO · Gonbad-e Qabus coordinates",
       "url": "https://whc.unesco.org/en/list/1398/maps/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "UNESCO property coordinates 55°10′8.4″ E, 37°15′28.9″ N.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "solt",
       "label": "UNESCO · Soltaniyeh",
       "url": "https://whc.unesco.org/en/list/1188/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Oljaytu mausoleum construction 1302–1312; Ilkhanid capital.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "soltMap",
       "label": "UNESCO · Soltaniyeh coordinates",
       "url": "https://whc.unesco.org/en/list/1188/maps/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "UNESCO dome coordinates 48°47′45.70″ E, 36°26′2.30″ N.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "bam",
       "label": "UNESCO · Bam and its Cultural Landscape",
       "url": "https://whc.unesco.org/en/list/1208/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Bam's origins traceable to Achaemenid period; major medieval trade center.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "bamMap",
       "label": "UNESCO · Bam coordinates",
       "url": "https://whc.unesco.org/en/list/1208/maps/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "UNESCO cultural landscape coordinates 58°22′ E, 29°7′0.588″ N.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "royalRoad",
       "label": "Iranica · Commerce in the Achaemenid period",
       "url": "https://www.iranicaonline.org/articles/commerce-ii/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Sardis–Susa Royal Road, roughly 2400 km; schematic atlas connectors are not surveyed routes.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "satrapies",
       "label": "Iranica · Achaemenid satrapies",
       "url": "https://www.iranicaonline.org/articles/achaemenid-satrapies/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Achaemenid administrative units and terminology; does not establish exact satrapy polygons.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "medieval",
       "label": "Iranica · Iranian identity in the medieval Islamic period",
       "url": "https://www.iranicaonline.org/articles/iranian-identity-iii-medieval-islamic-period/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Medieval Iranian identity overview; contextual support, no independent fixed boundaries.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "medEconomy",
       "label": "Iranica · Economy from the Arab conquest to the Ilkhanids",
       "url": "https://www.iranicaonline.org/articles/economy-v-from-the-arab-conquest-to-the-end-of-the-il-khanids/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Economic history through Ilkhanate; contextual only.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "ziyar",
       "label": "Iranica · Ziyarids",
       "url": "https://www.iranicaonline.org/articles/ziyarids/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Voshmgir 935–967, Qabus 978–981 and 997–1012; tributary status in 1040s; survival to c. 1090.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "ghaz",
       "label": "Iranica · Ghaznavids",
       "url": "https://www.iranicaonline.org/articles/ghaznavids/",
       "status": "content-checked",
-      "supports": "Qarakhanid frontier raids and Ghaznavid regional relations."
+      "reviewStage": 5,
+      "supports": "Qarakhanid frontier raids and Ghaznavid regional relations.",
+      "scope": "Carried forward from Stage 5; not independently re-certified in Stage 6."
     },
     {
       "id": "khurasanGhaz",
       "label": "Iranica · Khorasan from the Ghaznavids to the Mongol conquest",
       "url": "https://www.iranicaonline.org/articles/khorasan-vii-history-from-the-ghaznavids-to-the-mongol-conquest/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Regional Ghaznavid and subsequent Khorasan history; no fixed borders inferred.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "safavid",
       "label": "Iranica · Safavid dynasty",
       "url": "https://www.iranicaonline.org/articles/safavids/",
       "status": "content-checked",
-      "supports": "Safavid political context; Kandahar crisis."
+      "reviewStage": 5,
+      "supports": "Safavid political context; Kandahar crisis.",
+      "scope": "Carried forward from Stage 5; not independently re-certified in Stage 6."
     },
     {
       "id": "ilkhan",
       "label": "Iranica · Ilkhanid dynastic history",
       "url": "https://www.iranicaonline.org/articles/il-khanids-i-dynastic-history/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Specialist dynastic survey; Ilkhanid succession context.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "qajarChron",
       "label": "Iranica · Chronology of Iranian history, part 2",
       "url": "https://www.iranicaonline.org/articles/chronology-of-iranian-history-part-2/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Chronology includes 1834 accession of Mohammad Shah; no certification of all modern records.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "chaldiran",
       "label": "Iranica · Battle of Chaldiran",
       "url": "https://www.iranicaonline.org/articles/calderan-battle/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "23 August 1514 battle near Khoy and ruler dates.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "caravan",
       "label": "UNESCO · Persian Caravanserai",
       "url": "https://whc.unesco.org/en/list/1668",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "UNESCO Persian Caravanserai serial property; historical route network, not individual surveyed paths.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "saffar",
       "label": "Iranica · Saffarids",
       "url": "https://www.iranicaonline.org/articles/saffarids/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "First Saffarid dynasty 861–1003; broad political context.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "biruni",
       "label": "Iranica · Biruni, life",
       "url": "https://www.iranicaonline.org/articles/biruni-abu-rayhan-index/biruni-abu-rayhan-i-life/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Specialist life entry for polymath; chronology is approximate.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "biruniDates",
       "label": "Iranica · Biruni",
       "url": "https://www.iranicaonline.org/articles/biruni-abu-rayhan-index/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Iranica headword gives 973 to after 1050; activity interval not lifespan.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "saadi",
       "label": "Iranica · Saʿdi",
       "url": "https://www.iranicaonline.org/articles/sadi-sirazi/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Approximate life 1210–1291/92, specialist works context.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "hafez",
       "label": "Iranica · Hafez",
       "url": "https://www.iranicaonline.org/articles/hafez/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Approximate 1315–1390 life dates.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "khayyam",
       "label": "Iranica · Omar Khayyam as mathematician",
       "url": "https://www.iranicaonline.org/articles/khayyam-omar/khayyam-omar-xiv-as-mathematician/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Three surviving mathematical treatises including Euclid commentary; dates require detailed examination.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "fortification",
       "label": "Iranica · Persepolis Elamite tablets",
       "url": "https://www.iranicaonline.org/articles/persepolis-elamite-tablets/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Elamite administrative archives of Achaemenid government under Darius, Xerxes and Artaxerxes.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "cylinder",
       "label": "Metropolitan Museum · Cyrus Cylinder and ancient Persia",
       "url": "https://www.metmuseum.org/exhibitions/listings/2013/cyrus-cylinder",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Met exhibition on Cyrus Cylinder and ancient Persia; not a border source.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "cylinderText",
       "label": "Iranica · Cyrus cylinder",
       "url": "https://www.iranicaonline.org/articles/cyrus-iv/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Specialist Cyrus Cylinder entry; historical context.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "alexander",
       "label": "Iranica · Alexander the Great",
       "url": "https://www.iranicaonline.org/articles/alexander-the-great/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Specialist Alexander biography; replaces duplicated general chronology citation.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "seljukMovement",
       "label": "Iranica · Chaghri Beg",
       "url": "https://www.iranicaonline.org/articles/cagri-beg-dawud-b/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Specialist Chaghri Beg entry; early Seljuk migration context.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "shahSafi",
       "label": "Iranica · Shah Safi I",
       "url": "https://www.iranicaonline.org/articles/%E1%B9%A3afi-i-shah/",
       "status": "content-checked",
-      "supports": "1638 transfer of Kandahar; 1639 Zohab; 1642 succession."
+      "reviewStage": 5,
+      "supports": "1638 transfer of Kandahar; 1639 Zohab; 1642 succession.",
+      "scope": "Carried forward from Stage 5; not independently re-certified in Stage 6."
     },
     {
       "id": "abbasII",
       "label": "Iranica · Abbas II",
       "url": "https://www.iranicaonline.org/articles/abbas-ii/",
       "status": "content-checked",
-      "supports": "Kandahar reconquest in February 1649."
+      "reviewStage": 5,
+      "supports": "Kandahar reconquest in February 1649.",
+      "scope": "Carried forward from Stage 5; not independently re-certified in Stage 6."
     },
     {
       "id": "bukharaFrontier",
       "label": "Iranica · Khanate of Bukhara and Khorasan",
       "url": "https://www.iranicaonline.org/articles/bukhara-iv/",
       "status": "content-checked",
-      "supports": "Political divergence and Safavid-Uzbek rivalry in Khorasan."
+      "reviewStage": 5,
+      "supports": "Political divergence and Safavid-Uzbek rivalry in Khorasan.",
+      "scope": "Carried forward from Stage 5; not independently re-certified in Stage 6."
     },
     {
       "id": "ottomanDates",
       "label": "Oxford History of Science Museum · Ottoman Empire (1299–1922)",
       "url": "https://www.hsm.ox.ac.uk/files/courtauldexhibitionevacontenttrademamluks02pdf",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "limited-access-or-evidence",
+      "reviewStage": 6,
+      "supports": "Oxford museum document unavailable; separate museum chronology added for conventional endpoints."
     },
     {
       "id": "ottomanBorder",
       "label": "Iranica · Boundaries with the Ottoman Empire",
       "url": "https://www.iranicaonline.org/articles/boundaries-i/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Changing Ottoman–Iranian boundary, not a fixed line.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "ottomanSafavid",
       "label": "Iranica · Iraq: relations in the Safavid period",
       "url": "https://www.iranicaonline.org/articles/iraq-iv-safavid-period/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Safavid-era Iraq relations.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "ottomanAfsharZand",
       "label": "Iranica · Ottoman-Persian relations: Afsharid and Zand periods",
       "url": "https://www.iranicaonline.org/articles/ottoman-persian-relations-ii-afsharid-and-zand-periods/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Ottoman–Iranian diplomatic and military context during Afshar and Zand periods.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "mughalDates",
       "label": "Oxford Research Encyclopedia · The Mughal Empire",
       "url": "https://doi.org/10.1093/acrefore/9780190277727.013.357",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "limited-access-or-evidence",
+      "reviewStage": 6,
+      "supports": "DOI destination unavailable; added Saint Louis Art Museum date reference."
     },
     {
       "id": "kandaharFrontier",
       "label": "Iranica · Kandahar: from the Mongol invasion through the Safavid era",
       "url": "https://www.iranicaonline.org/articles/kandahar-from-the-mongol-invasion-through-the-safavid-era/",
       "status": "content-checked",
-      "supports": "1709 uprising and loss of Safavid control in Kandahar."
+      "reviewStage": 5,
+      "supports": "1709 uprising and loss of Safavid control in Kandahar.",
+      "scope": "Carried forward from Stage 5; not independently re-certified in Stage 6."
     },
     {
       "id": "bukharaDates",
       "label": "Journal of General Turkish History · Political history of the Bukharan Khanate",
       "url": "https://dergipark.org.tr/en/pub/gttad/article/1109741",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Journal abstract gives founding 1500 and Astrakhanids 1599–1785; subsequent Manghit rule to 1920, distinguish polity from dynastic label.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "khorasanFrontier",
       "label": "Iranica · Khorasan in the Safavid and Afsharid periods",
       "url": "https://www.iranicaonline.org/articles/khorasan-x-history-in-the-safavid-and-afsharid-periods/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Sixteenth-century Uzbek/Safavid changes in control of Khorasan.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "centralAsia",
       "label": "Iranica · Central Asia in the 16th–18th centuries",
       "url": "https://www.iranicaonline.org/articles/central-asia-vi/",
       "status": "content-checked",
-      "supports": "Safavid-Uzbek frontier and recovery of Khorasan."
+      "reviewStage": 5,
+      "supports": "Safavid-Uzbek frontier and recovery of Khorasan.",
+      "scope": "Carried forward from Stage 5; not independently re-certified in Stage 6."
     },
     {
       "id": "russianDates",
       "label": "Getty Thesaurus of Geographic Names · Russian Empire",
       "url": "https://www.getty.edu/vow/TGNFullDisplay?english=Y&find=7142511&nation=&place=&subjectid=8711816",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "limited-access-or-evidence",
+      "reviewStage": 6,
+      "supports": "Getty gazetteer identifies Russian Empire as former polity; dates in record require detailed verification."
     },
     {
       "id": "russianBorder",
       "label": "Iranica · Boundaries with Russia",
       "url": "https://www.iranicaonline.org/articles/boundaries-ii/",
       "status": "content-checked",
-      "supports": "Georgia annexation 1801; Golestan 1813; Turkmenchay 1828."
+      "reviewStage": 5,
+      "supports": "Georgia annexation 1801; Golestan 1813; Turkmenchay 1828.",
+      "scope": "Carried forward from Stage 5; not independently re-certified in Stage 6."
     },
     {
       "id": "afghanHistory",
       "label": "Iranica · Afghanistan: political history",
       "url": "https://www.iranicaonline.org/articles/afghanistan-x-political-history/",
       "status": "content-checked",
-      "supports": "Hotak uprising, Durrani political history."
+      "reviewStage": 5,
+      "supports": "Hotak uprising, Durrani political history.",
+      "scope": "Carried forward from Stage 5; not independently re-certified in Stage 6."
     },
     {
       "id": "afghanBorder",
       "label": "Iranica · Boundaries of Afghanistan",
       "url": "https://www.iranicaonline.org/articles/boundaries-iii/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Specialist boundary history; not a precise polygon source.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "afghanSistan",
       "label": "Iranica · Helmand River in the late 19th and 20th centuries",
       "url": "https://www.iranicaonline.org/articles/helmand-river-iv/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Helmand River dispute and later boundary context.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "afghanQajar",
       "label": "Iranica · Anglo-Iranian relations in the Qajar period",
       "url": "https://www.iranicaonline.org/articles/anglo-iranian-relations-ii/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Anglo-Iranian Qajar-era context, not independent exact boundary.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "elamHistory",
       "label": "Iranica · Elam: history",
       "url": "https://www.iranicaonline.org/articles/elam-i/",
       "status": "content-checked",
-      "supports": "Elamite-Assyrian-Babylonian conflicts, late Elamite chronology."
+      "reviewStage": 5,
+      "supports": "Elamite-Assyrian-Babylonian conflicts, late Elamite chronology.",
+      "scope": "Carried forward from Stage 5; not independently re-certified in Stage 6."
     },
     {
       "id": "assyriaOld",
       "label": "Metropolitan Museum of Art · Old Assyrian period",
       "url": "https://www.metmuseum.org/pt/essays/the-old-assyrian-period",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Old Assyrian period approximately 2000–1600 BCE.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "assyriaMiddle",
       "label": "Metropolitan Museum of Art · Assyria, 1365–609 BCE",
       "url": "https://www.metmuseum.org/essays/assyria-1365-609-b-c",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Middle and Neo-Assyrian history 1365–609 BCE; loss of independence around 1400 BCE underlines state-series caveat.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "babyloniaHistory",
       "label": "Iranica · History of Babylonia",
       "url": "https://www.iranicaonline.org/articles/babylonia/babylonia-i/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Babylonia early second millennium through conquest in 539 BCE.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "mesopotamiaIran",
       "label": "Iranica · Iranians in ancient Mesopotamia",
       "url": "https://www.iranicaonline.org/articles/mesopotamia-01-iranians/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Assyrian contacts and raids into Median regions, northern and western Iranian context.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "egyptNew",
       "label": "Metropolitan Museum of Art · Egypt in the New Kingdom",
       "url": "https://www.metmuseum.org/de/essays/egypt-in-the-new-kingdom-ca-1550-1070-b-c",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "New Kingdom Egypt c. 1550–1070 BCE.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "hittiteHistory",
       "label": "Metropolitan Museum of Art · The Hittites",
       "url": "https://www.metmuseum.org/ko/essays/the-hittites",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Hittite Anatolian history; broad late Bronze Age context.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "mauryaDates",
       "label": "Metropolitan Museum of Art · Mauryan Empire",
       "url": "https://www.metmuseum.org/essays/mauryan-empire-ca-323-185-b-c",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Text gives dynasty c. 321–185 BCE (title c. 323–185 BCE).",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "indiaFrontier",
       "label": "Iranica · Relations with India in Seleucid, Parthian and Sasanian periods",
       "url": "https://www.iranicaonline.org/articles/india-iv-relations/",
       "status": "content-checked",
-      "supports": "Seleucid–Indian political relations and frontier context."
+      "reviewStage": 5,
+      "supports": "Seleucid–Indian political relations and frontier context.",
+      "scope": "Carried forward from Stage 5; not independently re-certified in Stage 6."
     },
     {
       "id": "romanDates",
       "label": "Metropolitan Museum of Art · Roman Empire",
       "url": "https://www.metmuseum.org/de/essays/the-roman-empire-27-b-c-393-a-d",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Roman imperial art/historical overview; title ends 393, not evidence for a specific 395 division alone.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "euphratesFrontier",
       "label": "Iranica · Euphrates",
       "url": "https://www.iranicaonline.org/articles/euphrates/",
       "status": "content-checked",
-      "supports": "Roman-Parthian frontier and late antique conflict context."
+      "reviewStage": 5,
+      "supports": "Roman-Parthian frontier and late antique conflict context.",
+      "scope": "Carried forward from Stage 5; not independently re-certified in Stage 6."
     },
     {
       "id": "preIslamicIran",
       "label": "Iranica · Iranian history, pre-Islamic times",
       "url": "https://www.iranicaonline.org/articles/iran-ii1-pre-islamic-times/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "General pre-Islamic chronology, including 423–404 BCE for Darius II and 404–359 BCE for Artaxerxes II.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "kushanHistory",
       "label": "Iranica · Kushan dynastic history",
       "url": "https://www.iranicaonline.org/articles/kushan-dynasty-i-history/",
       "status": "content-checked",
-      "supports": "Kushan chronology and Sasanian expansion; uncertainty remains."
+      "reviewStage": 5,
+      "supports": "Kushan chronology and Sasanian expansion; uncertainty remains.",
+      "scope": "Carried forward from Stage 5; not independently re-certified in Stage 6."
     },
     {
       "id": "centralAsiaAncient",
       "label": "Iranica · Central Asia in pre-Islamic times",
       "url": "https://www.iranicaonline.org/articles/central-asia-iii/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Pre-Islamic Central Asian evidence and limits of textual chronology.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "armenianHistory",
       "label": "Iranica · Arsacid dynasty of Armenia",
       "url": "https://www.iranicaonline.org/articles/arsacids-vii/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Arsacid Armenian dynasty and competing Roman/Iranian influence; early succession is complex.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "armenianRelations",
       "label": "Iranica · Armeno-Iranian relations",
       "url": "https://www.iranicaonline.org/articles/armeno-iranian-relations-in-the-pre-islamic-period/",
       "status": "content-checked",
-      "supports": "Armenian political relations with Rome and pre-Islamic Iran."
+      "reviewStage": 5,
+      "supports": "Armenian political relations with Rome and pre-Islamic Iran.",
+      "scope": "Carried forward from Stage 5; not independently re-certified in Stage 6."
     },
     {
       "id": "mamlukDates",
       "label": "Metropolitan Museum of Art · Mamluk period",
       "url": "https://www.metmuseum.org/pt/essays/the-art-of-the-mamluk-period-1250-1517",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Mamluk period 1250–1517.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "hulaguFrontier",
       "label": "Iranica · Hulagu Khan",
       "url": "https://www.iranicaonline.org/articles/hulagu-khan/",
       "status": "content-checked",
-      "supports": "Mamluk advance to Euphrates, Golden Horde conflicts."
+      "reviewStage": 5,
+      "supports": "Mamluk advance to Euphrates, Golden Horde conflicts.",
+      "scope": "Carried forward from Stage 5; not independently re-certified in Stage 6."
     },
     {
       "id": "goldenDates",
       "label": "Cambridge History of the Mongol Empire · Golden Horde c. 1260–1502",
       "url": "https://www.cambridge.org/core/books/abs/cambridge-history-of-the-mongol-empire/golden-horde-c-12601502/194D20494453E0AC8373BE9ADFB8B8D6",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "limited-access-or-evidence",
+      "reviewStage": 6,
+      "supports": "Cambridge chapter title gives conventional c. 1260–1502; full chapter not reviewed."
     },
     {
       "id": "goldenFrontier",
       "label": "Iranica · Golden Horde",
       "url": "https://www.iranicaonline.org/articles/golden-horde/",
       "status": "content-checked",
-      "supports": "Wars with Ilkhanids from about 1261."
+      "reviewStage": 5,
+      "supports": "Wars with Ilkhanids from about 1261.",
+      "scope": "Carried forward from Stage 5; not independently re-certified in Stage 6."
     },
     {
       "id": "jochi",
       "label": "Iranica · Joči",
       "url": "https://www.iranicaonline.org/articles/joci/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Jochi and lineage of Golden Horde khans.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "sovietRelations",
       "label": "Iranica · Iranian–Soviet relations, 1917–1991",
       "url": "https://www.iranicaonline.org/articles/russia-ii-iranian-soviet-relations-1917-1991/",
       "status": "content-checked",
-      "supports": "Diplomatic relations and Soviet-Iranian political context."
+      "reviewStage": 5,
+      "supports": "Diplomatic relations and Soviet-Iranian political context.",
+      "scope": "Carried forward from Stage 5; not independently re-certified in Stage 6."
     },
     {
       "id": "sovietDates",
       "label": "Associated Press · Establishment and dissolution of the USSR",
       "url": "https://apnews.com/article/8fa5aea0ca2e2ca795103524f9d56547",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "limited-access-or-evidence",
+      "reviewStage": 6,
+      "supports": "AP historical anniversary article located; title corroborates establishment, not independent detailed dissolution date check."
     },
     {
       "id": "turkeyBorder",
       "label": "Iranica · Boundaries with Turkey",
       "url": "https://www.iranicaonline.org/articles/boundaries-v/",
       "status": "content-checked",
-      "supports": "Ottoman/Turkish frontier, boundary disputes and Iraqi state formation."
+      "reviewStage": 5,
+      "supports": "Ottoman/Turkish frontier, boundary disputes and Iraqi state formation.",
+      "scope": "Carried forward from Stage 5; not independently re-certified in Stage 6."
     },
     {
       "id": "iraqBorder",
       "label": "Iranica · Boundaries with Iraq",
       "url": "https://www.iranicaonline.org/articles/boundaries-iv/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Iraq became state under mandate in 1921; inherited Ottoman frontier dispute.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "modernBorders",
       "label": "Independent archive · CIA World Factbook Iran land boundaries, 1990–2025",
       "url": "https://www.thefactbook.org/iran/land-boundaries?marks=1",
       "status": "content-checked",
-      "supports": "Archived 1990–2025 land-border entries, including seven modern land neighbors."
+      "reviewStage": 5,
+      "supports": "Archived 1990–2025 land-border entries, including seven modern land neighbors.",
+      "scope": "Carried forward from Stage 5; not independently re-certified in Stage 6."
     },
     {
       "id": "modernBorders1990",
       "label": "Independent archive · CIA World Factbook Iran land boundaries, 1990–2025",
       "url": "https://www.thefactbook.org/iran/land-boundaries?edition=2022",
       "status": "content-checked",
-      "supports": "Archived USSR-era and contemporary border entries."
+      "reviewStage": 5,
+      "supports": "Archived USSR-era and contemporary border entries.",
+      "scope": "Carried forward from Stage 5; not independently re-certified in Stage 6."
     },
     {
       "id": "unMembers",
       "label": "United Nations · Member States",
       "url": "https://www.un.org/about-us/member-states",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "limited-access-or-evidence",
+      "reviewStage": 6,
+      "supports": "UN member-state list could not be opened; accession dates not independently checked here."
     },
     {
       "id": "ottomanEarly",
       "label": "Iranica · Ottoman–Persian relations under Selim I and Ismail I",
       "url": "https://www.iranicaonline.org/articles/ottoman-persian-relations-i-under-sultan-selim-i-and-shah-esmail-i/",
       "status": "content-checked",
-      "supports": "Safavid-Ottoman frontier relations under Selim I and Ismail I."
+      "reviewStage": 5,
+      "supports": "Safavid-Ottoman frontier relations under Selim I and Ismail I.",
+      "scope": "Carried forward from Stage 5; not independently re-certified in Stage 6."
     },
     {
       "id": "hotakKandahar",
       "label": "Iranica · Judeo-Persian communities, medieval to late 18th century",
       "url": "https://www.iranicaonline.org/articles/judeo-persian-communities-iv-medieval-to-late-18th-century/",
       "status": "content-checked",
-      "supports": "1709 capture of Kandahar; this broad article differs on the earlier reconquest date; use Abbas II for 1649."
+      "reviewStage": 5,
+      "supports": "1709 capture of Kandahar; this broad article differs on the earlier reconquest date; use Abbas II for 1649.",
+      "scope": "Carried forward from Stage 5; not independently re-certified in Stage 6."
     },
     {
       "id": "kandaharGeo",
       "label": "Iranica · Kandahar historical geography",
       "url": "https://www.iranicaonline.org/articles/kandahar-historical-geography-to-1979/",
-      "status": "not-independently-checked-in-stage-5",
-      "supports": null
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Historical-geography specialist entry; not a polygon reconstruction.",
+      "scope": "Targeted source-level check, not validation of every associated claim."
     },
     {
       "id": "qarakhanids",
       "label": "Iranica · Qarakhanids",
       "url": "https://www.iranicaonline.org/articles/qarakhanid/",
       "status": "content-checked",
-      "supports": "Samanid division in 999; Khorasan campaigns 1006/1008; western khanate end 1212–13."
+      "reviewStage": 5,
+      "supports": "Samanid division in 999; Khorasan campaigns 1006/1008; western khanate end 1212–13.",
+      "scope": "Carried forward from Stage 5; not independently re-certified in Stage 6."
     },
     {
       "id": "bogra",
       "label": "Iranica · Boḡrā Khan",
       "url": "https://www.iranicaonline.org/articles/bogra-khan-abu-musa-harun-or-hasan-b/",
       "status": "content-checked",
-      "supports": "Esfijab 990 and Bukhara 992."
+      "reviewStage": 5,
+      "supports": "Esfijab 990 and Bukhara 992.",
+      "scope": "Carried forward from Stage 5; not independently re-certified in Stage 6."
     },
     {
       "id": "centralAsiaIslam",
       "label": "Iranica · Central Asia in the Islamic period up to the Mongols",
       "url": "https://www.iranicaonline.org/articles/central-asia-iv/",
       "status": "content-checked",
-      "supports": "Qarakhanid conquest of Transoxiana and Ghaznavid succession south of Oxus."
+      "reviewStage": 5,
+      "supports": "Qarakhanid conquest of Transoxiana and Ghaznavid succession south of Oxus.",
+      "scope": "Carried forward from Stage 5; not independently re-certified in Stage 6."
     },
     {
       "id": "golestan",
       "label": "Iranica · Golestan treaty",
       "url": "https://www.iranicaonline.org/articles/golestan-treaty/",
       "status": "content-checked",
-      "supports": "Treaty text and geopolitical context."
+      "reviewStage": 5,
+      "supports": "Treaty text and geopolitical context.",
+      "scope": "Carried forward from Stage 5; not independently re-certified in Stage 6."
+    },
+    {
+      "id": "nobel2003",
+      "label": "Norwegian Nobel Committee · Shirin Ebadi, 2003 Nobel Peace Prize",
+      "url": "https://www.nobelpeaceprize.org/laureates/2003",
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Official 2003 prize record names Shirin Ebadi and award motivation."
+    },
+    {
+      "id": "dariusIII",
+      "label": "Iranica · Darius III",
+      "url": "https://www.iranicaonline.org/articles/darius-v/",
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Specialist biography identifies Darius III and war with Alexander."
+    },
+    {
+      "id": "artaxerxesI",
+      "label": "Iranica · Artaxerxes I",
+      "url": "https://www.iranicaonline.org/articles/artaxerxes-i/",
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Specialist entry describes disputed 425–424 versus 424–423 BCE death dating."
+    },
+    {
+      "id": "artaxerxesII",
+      "label": "Iranica · Artaxerxes II",
+      "url": "https://www.iranicaonline.org/articles/artaxerxes-ii-achaemenid-king/",
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Specialist accession discussion uses 405–404 BCE, underscoring disagreement with Darius II specialist end date."
+    },
+    {
+      "id": "georgiaHistory",
+      "label": "Iranica · History of Iranian–Georgian relations",
+      "url": "https://www.iranicaonline.org/articles/georgia-ii-history/",
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Annexation of eastern Georgia in 1801 and Golestan settlement in 1813."
+    },
+    {
+      "id": "sitePersepolisUNESCO",
+      "label": "UNESCO · Persepolis geographical data",
+      "url": "https://whc.unesco.org/en/list/114/maps/",
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "UNESCO locator 52°53′25.008″ E, 29°56′3.984″ N agrees with rounded atlas coordinate."
+    },
+    {
+      "id": "mughalMuseum",
+      "label": "Saint Louis Art Museum · Mughal dynasty, 1526–1858",
+      "url": "https://www.slam.org/collection/constituents/2084/",
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Museum authority record gives 1526–1858."
+    },
+    {
+      "id": "ottomanMuseum",
+      "label": "Islam Museum · Ottoman Empire, 1299–1922",
+      "url": "https://www.islam.museum/en/polity/ottoman-empire/",
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Museum polity entry gives 1299–1922."
+    },
+    {
+      "id": "cliopatria",
+      "label": "Bennett et al. (2025) · Cliopatria, Scientific Data 12, 247",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11822181/",
+      "status": "content-checked",
+      "reviewStage": 6,
+      "supports": "Peer-reviewed dataset methodology, open licensing, historical limitations; no individual geometry imported."
+    },
+    {
+      "id": "cliopatriaAligned",
+      "label": "UC Merced GIS Center · aligned Cliopatria data release",
+      "url": "https://github.com/ucmerced-giscenter/cliopatria",
+      "status": "limited-access-or-evidence",
+      "reviewStage": 6,
+      "supports": "Aligned release description, CC BY 4.0 and documented extraction API; coordinate queries failed."
+    },
+    {
+      "id": "modernCatalog",
+      "label": "Library of Congress · Iran: A Country Study (2008), catalogue record",
+      "url": "https://www.loc.gov/item/2008011784/",
+      "status": "limited-access-or-evidence",
+      "reviewStage": 6,
+      "supports": "Bibliographic metadata for LOC 2008 edition, not full-text historical verification."
+    },
+    {
+      "id": "primerArchive",
+      "label": "PBS FRONTLINE · Iran Primer political timeline (2010)",
+      "url": "https://www.pbs.org/wgbh/pages/frontline/tehranbureau/2010/11/iran-primer-timeline-of-irans-political-events.html",
+      "status": "limited-access-or-evidence",
+      "reviewStage": 6,
+      "supports": "PBS republication of Iran Primer timeline identified; not exhaustive content review."
     }
   ]
 }

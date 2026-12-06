@@ -173,7 +173,8 @@
     ],
     "sources": [
       "dyn",
-      "chron"
+      "chron",
+      "artaxerxesI"
     ],
     "alias": "",
     "period": "period-acha"
@@ -234,18 +235,20 @@
     ],
     "reigns": [
       [
-        -424,
+        -423,
         -404
       ]
     ],
     "life": null,
     "bio": [
-      "Known as Ochus before accession, Darius emerged from the succession struggle following the death of Artaxerxes I.",
-      "داریوش که پیش از پادشاهی اُخُس نام داشت، از کشمکش جانشینی پس از مرگ اردشیر یکم پیروز بیرون آمد."
+      "Known as Ochus before accession, Darius emerged from the succession struggle after Artaxerxes I. The atlas adopts 423–404 BCE following Iranica's general chronology; the specialist entry dates the reign February 423–March 403 BCE. The year bins are a convention, not a resolution of the disputed end date.",
+      "داریوش که پیش از پادشاهی اُخُس نام داشت، از کشمکش جانشینی پس از اردشیر یکم پیروز بیرون آمد. اطلس بر پایهٔ گاه‌شماری عمومی ایرانیکا بازهٔ ۴۲۳–۴۰۴ پ.م. را برگزیده است؛ مدخل تخصصی فوریهٔ ۴۲۳ تا مارس ۴۰۳ پ.م. را ذکر می‌کند. بازه‌های سالانه قراردادی‌اند و اختلاف تاریخ پایان را حل نمی‌کنند."
     ],
     "sources": [
       "d2",
-      "chron"
+      "chron",
+      "preIslamicIran",
+      "artaxerxesII"
     ],
     "alias": "",
     "period": "period-acha"
@@ -269,7 +272,8 @@
     ],
     "sources": [
       "dyn",
-      "chron"
+      "chron",
+      "artaxerxesII"
     ],
     "alias": "",
     "period": "period-acha"
@@ -341,7 +345,8 @@
     ],
     "sources": [
       "gau",
-      "chron"
+      "chron",
+      "dariusIII"
     ],
     "alias": "",
     "period": "period-acha"
@@ -365,7 +370,7 @@
     ],
     "sources": [
       "chron",
-      "chron"
+      "alexander"
     ],
     "period": "period-mac"
   },
@@ -387,7 +392,6 @@
       "بازگشت او به بابل مبدأ گاه‌شماری سلوکی شد."
     ],
     "sources": [
-      "chron",
       "chron"
     ],
     "period": "period-seleucid"
@@ -410,7 +414,6 @@
       "پسر سلوکوس و آپامه پس از فرمانروایی در سرزمین‌های شرقی جانشین پدر شد."
     ],
     "sources": [
-      "chron",
       "chron"
     ],
     "period": "period-seleucid"
@@ -433,7 +436,6 @@
       "بنیان‌گذار دودمان اشکانی. گاه‌شماری آغازین تقریبی است."
     ],
     "sources": [
-      "chron",
       "chron"
     ],
     "period": "period-arsacid"
@@ -456,7 +458,6 @@
       "در دورهٔ او قدرت اشکانی به ماد و بابل گسترش یافت."
     ],
     "sources": [
-      "chron",
       "chron"
     ],
     "period": "period-arsacid"
@@ -531,7 +532,6 @@
       "دوران او با اصلاحات مالیاتی، اداری و نظامی پیوند دارد."
     ],
     "sources": [
-      "chron",
       "chron"
     ],
     "period": "period-sasanian"
@@ -554,7 +554,6 @@
       "آخرین شاه ساسانی با از دست رفتن استان‌های غربی به شرق رفت."
     ],
     "sources": [
-      "chron",
       "chron"
     ],
     "period": "period-sasanian"
@@ -672,7 +671,6 @@
       "امیر سامانی قدرت خود را در فرارود و خراسان تثبیت کرد."
     ],
     "sources": [
-      "chron",
       "chron"
     ],
     "period": "period-saman",
@@ -699,7 +697,9 @@
     ],
     "sources": [
       "ox",
-      "chron"
+      "chron",
+      "ziyar",
+      "islam"
     ],
     "period": "period-ziyar"
   },
@@ -744,7 +744,6 @@
       "لشکرکشی‌ها و دربار او غزنه، خراسان و شمال هند را به هم پیوند داد."
     ],
     "sources": [
-      "chron",
       "chron"
     ],
     "period": "period-ghaz",
@@ -770,7 +769,6 @@
       "در ۱۰۵۵ وارد بغداد شد و توازن قدرت در دربار خلافت را دگرگون کرد."
     ],
     "sources": [
-      "chron",
       "chron"
     ],
     "period": "period-seljuk"
@@ -793,7 +791,6 @@
       "برادرزادهٔ طغرل قدرت سلجوقیان را به سوی قفقاز و آناتولی گسترش داد."
     ],
     "sources": [
-      "chron",
       "chron"
     ],
     "period": "period-seljuk"
@@ -816,7 +813,6 @@
       "پسر آلب ارسلان بر قلمروی فرمان راند که دربارش از نجوم و دیوان‌سالاری حمایت می‌کرد."
     ],
     "sources": [
-      "chron",
       "chron"
     ],
     "period": "period-seljuk"
@@ -839,7 +835,6 @@
       "قلمرو او از ۱۲۱۹ با یورش مغول روبه‌رو شد."
     ],
     "sources": [
-      "chron",
       "chron"
     ],
     "period": "period-khwar"
@@ -862,7 +857,6 @@
       "ایلخانان را بنیان گذاشت و در ۱۲۵۸ بغداد را گرفت."
     ],
     "sources": [
-      "chron",
       "chron"
     ],
     "period": "period-ilkhan"
@@ -885,7 +879,6 @@
       "پسر هولاکو و جانشین او در مقام ایلخان."
     ],
     "sources": [
-      "chron",
       "chron"
     ],
     "period": "period-ilkhan"
@@ -908,7 +901,6 @@
       "فتوحات او آسیای میانه، ایران و سرزمین‌های همسایه را زیر فرمان درباری لشکرکش قرار داد."
     ],
     "sources": [
-      "chron",
       "chron"
     ],
     "period": "period-timur",
@@ -960,7 +952,6 @@
       "در تبریز به شاهی رسید و دولت صفوی را بنیاد گذاشت."
     ],
     "sources": [
-      "chron",
       "chron"
     ],
     "period": "period-safavid",
@@ -987,7 +978,6 @@
       "پسر اسماعیل یکم بود؛ از نگارگری پشتیبانی کرد و مقر شاهی را به قزوین برد."
     ],
     "sources": [
-      "chron",
       "chron"
     ],
     "period": "period-safavid"
@@ -1086,7 +1076,8 @@
     ],
     "sources": [
       "modern",
-      "chron"
+      "chron",
+      "modernCatalog"
     ],
     "period": "period-qajar"
   },
@@ -1109,7 +1100,8 @@
     ],
     "sources": [
       "modern",
-      "chron"
+      "chron",
+      "modernCatalog"
     ],
     "period": "period-qajar",
     "places": [
@@ -1134,7 +1126,8 @@
       "در ۱۹۰۶ فرمان مشروطیت را امضا کرد."
     ],
     "sources": [
-      "modern"
+      "modern",
+      "modernCatalog"
     ],
     "period": "period-qajar"
   },
@@ -1156,7 +1149,8 @@
       "نخستین شاه پهلوی قدرت دولت مرکزی را گسترش داد و هنگام اشغال متفقین کناره گرفت."
     ],
     "sources": [
-      "modern"
+      "modern",
+      "modernCatalog"
     ],
     "period": "period-pahlavi"
   },
@@ -1178,7 +1172,8 @@
       "در ۱۹۴۱ جانشین پدر شد. خروج او در ۱۹۷۹ پیش از پایان سلطنت بود."
     ],
     "sources": [
-      "modern"
+      "modern",
+      "modernCatalog"
     ],
     "period": "period-pahlavi"
   },
@@ -1200,7 +1195,8 @@
       "رهبر انقلاب ۱۳۵۷ و نخستین رهبر جمهوری اسلامی."
     ],
     "sources": [
-      "primer"
+      "primer",
+      "primerArchive"
     ],
     "period": "period-republic"
   },
@@ -1363,7 +1359,7 @@
       "حقوق‌دان ایرانی و برندهٔ جایزهٔ صلح نوبل در ۲۰۰۳."
     ],
     "sources": [
-      "nobel"
+      "nobel2003"
     ],
     "approx": false
   },

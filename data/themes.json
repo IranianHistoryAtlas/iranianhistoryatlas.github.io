@@ -233,7 +233,7 @@
       "ناحیهٔ خزری زیاریان"
     ],
     "start": 935,
-    "end": 1043,
+    "end": 1090,
     "coord": [
       54.5,
       36.9
@@ -241,8 +241,8 @@
     "period": "period-ziyar",
     "precision": "regional",
     "bio": [
-      "Regional presence in the southern Caspian area; authority varied and was contested.",
-      "حضور منطقه‌ای در جنوب دریای خزر؛ دامنهٔ فرمانروایی متغیر و مورد مناقشه بود."
+      "Regional dynastic presence in the southern Caspian area; authority was intermittent and contested, including tributary status under the Ghaznavids and Seljuks. The late eleventh-century endpoint is approximate, not a continuous sovereign border.",
+      "حضور دودمانی در جنوب خزر؛ قدرت متغیر و مورد مناقشه، از جمله تابعیت غزنویان و سلجوقیان. پایان سدهٔ یازدهم تقریبی است و مرز حاکمیت مستقل و پیوسته را نشان نمی‌دهد."
     ],
     "sources": [
       "ziyar",
@@ -436,5 +436,54 @@
       "persepolis",
       "darius"
     ]
+  },
+  {
+    "id": "regional-kandahar-1715",
+    "type": "regional",
+    "name": [
+      "Hotak Kandahar (local evidence)",
+      "قندهار هوتکی (شاهد محلی)"
+    ],
+    "start": 1715,
+    "end": 1715,
+    "coord": [
+      65.7,
+      31.6
+    ],
+    "precision": "regional",
+    "bio": [
+      "Kandahar was no longer under effective Safavid rule after the 1709 uprising. This regional locator records the documented political situation in 1715; it does not reconstruct the extent of the Hotak state or any border.",
+      "پس از قیام ۱۷۰۹، قندهار دیگر زیر حاکمیت مؤثر صفوی نبود. این نشانگر منطقه‌ای وضعیت سیاسی مستند در ۱۷۱۵ را نشان می‌دهد، نه گسترهٔ دولت هوتکی یا مرز آن."
+    ],
+    "sources": [
+      "kandaharFrontier",
+      "afghanHistory"
+    ],
+    "links": []
+  },
+  {
+    "id": "regional-tbilisi-1815",
+    "type": "regional",
+    "name": [
+      "Russian-held Tbilisi (local evidence)",
+      "تفلیس زیر حاکمیت روسیه (شاهد محلی)"
+    ],
+    "start": 1815,
+    "end": 1815,
+    "coord": [
+      44.8,
+      41.7
+    ],
+    "precision": "regional",
+    "bio": [
+      "Russia annexed eastern Georgia in 1801, and Persia recognized the changed political position under the 1813 Treaty of Golestan. This locator identifies the city context in 1815, not a surveyed territorial boundary.",
+      "روسیه گرجستان شرقی را در ۱۸۰۱ ضمیمه کرد و ایران در عهدنامهٔ گلستان ۱۸۱۳ وضعیت سیاسی تغییر یافته را به رسمیت شناخت. این نشانگر وضعیت شهر در ۱۸۱۵ را مشخص می‌کند، نه مرز سرزمینی نقشه‌برداری‌شده."
+    ],
+    "sources": [
+      "georgiaHistory",
+      "golestan",
+      "russianBorder"
+    ],
+    "links": []
   }
 ]

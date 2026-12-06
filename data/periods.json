@@ -310,17 +310,20 @@
   {
     "id": "period-ziyar",
     "start": 928,
-    "end": 1043,
+    "end": 1090,
     "name": [
       "Ziyarids",
       "زیاریان"
     ],
     "bio": [
-      "This Caspian dynasty competed with neighboring powers for Gurgan and Tabaristan.",
-      "این دودمان کرانهٔ خزر بر سر گرگان و طبرستان با همسایگان خود رقابت کرد."
+      "The Ziyarids established power in northern Iran in the late 920s/early 930s. The dynasty survived in the Caspian provinces until approximately 1090, often as tributaries of stronger powers; Seljuk suzerainty in the 1040s did not terminate the dynasty. The start and end are approximate conventions.",
+      "زیاریان در اواخر دههٔ ۹۲۰ و اوایل دههٔ ۹۳۰ میلادی در شمال ایران قدرت یافتند. دودمان تا حدود ۱۰۹۰ در ولایت‌های خزری، اغلب به‌صورت تابع قدرت‌های بزرگ‌تر، باقی ماند؛ تابعیت سلجوقیان در دههٔ ۱۰۴۰ به معنی پایان دودمان نبود. آغاز و پایان تقریبی‌اند."
     ],
     "sources": [
-      "ox"
+      "ox",
+      "ziyar",
+      "islam",
+      "chron"
     ],
     "color": "#8273a1"
   },
@@ -592,7 +595,8 @@
       "شاهان قاجار تهران را مقر خود کردند. در ۱۹۰۶ مشروطه‌خواهان به تشکیل مجلس و تدوین قانون اساسی دست یافتند."
     ],
     "sources": [
-      "modern"
+      "modern",
+      "modernCatalog"
     ],
     "color": "#5c7889"
   },
@@ -609,7 +613,8 @@
       "دو شاه پهلوی تمرکز قدرت و نوسازی دولتی را پی گرفتند. انقلاب ۱۹۷۹ به سلطنت پایان داد."
     ],
     "sources": [
-      "modern"
+      "modern",
+      "modernCatalog"
     ],
     "color": "#9c7348"
   },
@@ -626,7 +631,8 @@
       "انقلاب به استقرار نظامی با قانون اساسی جدید انجامید. جنگ، انتخابات، جنبش‌های اجتماعی و مباحث حقوقی دهه‌های بعد را شکل دادند."
     ],
     "sources": [
-      "primer"
+      "primer",
+      "primerArchive"
     ],
     "color": "#598076"
   }

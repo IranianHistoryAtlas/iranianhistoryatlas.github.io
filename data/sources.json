@@ -502,5 +502,53 @@
   "golestan": [
     "Iranica · Golestan treaty",
     "https://www.iranicaonline.org/articles/golestan-treaty/"
+  ],
+  "nobel2003": [
+    "Norwegian Nobel Committee · Shirin Ebadi, 2003 Nobel Peace Prize",
+    "https://www.nobelpeaceprize.org/laureates/2003"
+  ],
+  "dariusIII": [
+    "Iranica · Darius III",
+    "https://www.iranicaonline.org/articles/darius-v/"
+  ],
+  "artaxerxesI": [
+    "Iranica · Artaxerxes I",
+    "https://www.iranicaonline.org/articles/artaxerxes-i/"
+  ],
+  "artaxerxesII": [
+    "Iranica · Artaxerxes II",
+    "https://www.iranicaonline.org/articles/artaxerxes-ii-achaemenid-king/"
+  ],
+  "georgiaHistory": [
+    "Iranica · History of Iranian–Georgian relations",
+    "https://www.iranicaonline.org/articles/georgia-ii-history/"
+  ],
+  "sitePersepolisUNESCO": [
+    "UNESCO · Persepolis geographical data",
+    "https://whc.unesco.org/en/list/114/maps/"
+  ],
+  "mughalMuseum": [
+    "Saint Louis Art Museum · Mughal dynasty, 1526–1858",
+    "https://www.slam.org/collection/constituents/2084/"
+  ],
+  "ottomanMuseum": [
+    "Islam Museum · Ottoman Empire, 1299–1922",
+    "https://www.islam.museum/en/polity/ottoman-empire/"
+  ],
+  "cliopatria": [
+    "Bennett et al. (2025) · Cliopatria, Scientific Data 12, 247",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11822181/"
+  ],
+  "cliopatriaAligned": [
+    "UC Merced GIS Center · aligned Cliopatria data release",
+    "https://github.com/ucmerced-giscenter/cliopatria"
+  ],
+  "modernCatalog": [
+    "Library of Congress · Iran: A Country Study (2008), catalogue record",
+    "https://www.loc.gov/item/2008011784/"
+  ],
+  "primerArchive": [
+    "PBS FRONTLINE · Iran Primer political timeline (2010)",
+    "https://www.pbs.org/wgbh/pages/frontline/tehranbureau/2010/11/iran-primer-timeline-of-irans-political-events.html"
   ]
 }

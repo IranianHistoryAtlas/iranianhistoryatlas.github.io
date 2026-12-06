@@ -153,3 +153,43 @@ class HistoricalData(unittest.TestCase):
         self.assertEqual(item['referenceYear'],s['year'])
         self.assertEqual(item['valid'],s['valid'])
         self.assertEqual(item['status']=='withheld',bool(s.get('excluded')))
+
+ def test_stage6_historical_corrections(self):
+    people={p['id']:p for p in load('people')}
+    periods={p['id']:p for p in load('periods')}
+    events={e['id']:e for e in load('events')}
+    themes={t['id']:t for t in load('themes')}
+    self.assertEqual(people['darius2']['reigns'],[[-423,-404]])
+    self.assertIn('artaxerxesII',people['darius2']['sources'])
+    self.assertEqual(periods['period-ziyar']['end'],1090)
+    self.assertEqual(themes['regional-ziyar']['end'],1090)
+    self.assertEqual(people['ebadi']['sources'],['nobel2003'])
+    self.assertEqual(events['peace03']['sources'],['nobel2003'])
+    self.assertEqual(themes['regional-kandahar-1715']['precision'],'regional')
+    self.assertEqual(themes['regional-tbilisi-1815']['precision'],'regional')
+    self.assertEqual(themes['regional-kandahar-1715']['start'],1715)
+    self.assertEqual(themes['regional-tbilisi-1815']['start'],1815)
+    review=json.loads((ROOT/'docs/source-review.json').read_text())
+    self.assertEqual({r['id'] for r in review['sources']},set(load('sources')))
+    from collections import Counter
+    self.assertEqual(dict(Counter(r['status'] for r in review['sources'])),review['summary'])
+    for item in review['sources']:
+        self.assertIn(item['status'],['content-checked','limited-access-or-evidence','unreviewed'])
+        self.assertEqual([item['label'],item['url']],load('sources')[item['id']])
+
+ def test_withheld_geometry_regression(self):
+    # Reproduce the original contradictions on the archived geometry, not a redrawn map.
+    def ring_contains(ring,x,y):
+        inside=False
+        for (x1,y1),(x2,y2) in zip(ring,ring[1:]+ring[:1]):
+            if (y1>y)!=(y2>y) and x<(x2-x1)*(y-y1)/(y2-y1)+x1:
+                inside=not inside
+        return inside
+    def contains(geometry,x,y):
+        polys=[geometry['coordinates']] if geometry['type']=='Polygon' else geometry['coordinates']
+        return any(ring_contains(p[0],x,y) and not any(ring_contains(h,x,y) for h in p[1:]) for p in polys)
+    maps=load('widegeo_modern')
+    snaps={s['year']:s for s in load('snapshots')}
+    for year,x,y,wrong in [(1715,65.7,31.6,'Safavid Empire'),(1815,44.8,41.7,'Persia')]:
+        self.assertTrue(snaps[year]['excluded'])
+        self.assertTrue(any(f['properties']['NAME']==wrong and contains(f['geometry'],x,y) for f in maps[snaps[year]['geometry']]['features']))

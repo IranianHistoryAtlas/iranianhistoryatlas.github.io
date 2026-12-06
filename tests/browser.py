@@ -65,6 +65,9 @@ with sync_playwright() as pw:
         }""")
         assert not boundaries['issues'],boundaries
         print('Transition boundary audit:',boundaries,flush=True)
+    assert page.evaluate("!historicalStateAt(-424).activeRulers.some(r=>r.id==='darius2') && historicalStateAt(-423).activeRulers.some(r=>r.id==='darius2')")
+    assert page.evaluate("historicalStateAt(1080).activePeriods.some(r=>r.id==='period-ziyar')")
+    assert page.evaluate("!historicalStateAt(1091).activePeriods.some(r=>r.id==='period-ziyar')")
     # Mandatory Safavid transition regression, desktop and narrow viewport.
     assert page.evaluate("[-550,-539,-525,-330,1709,1715,1722,1801,1813,1815,1828].every(n=>resolveMapReference(n)===null)")
     assert page.evaluate("!datedMaps.some(s=>s.excluded)")
