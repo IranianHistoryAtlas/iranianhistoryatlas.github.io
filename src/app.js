@@ -36,10 +36,11 @@ function render(){
  $('lineLegend').textContent=(mode==='gene'?tr('━ Parent–child   ··· Marriage','━ والد و فرزند   ··· ازدواج'):tr('⇢ Political successor','⇢ جانشین سیاسی'))+tr('   |   Thick bar: reign   ·   Thin: lifespan   ·   ◆ Event','   |   ضخیم: پادشاهی   ·   نازک: طول عمر   ·   ◆ رویداد');
  renderMap();renderTimeline();
 }
-function show(heading,html){stop();panel=heading;$('dialogKind').textContent=heading;$('body').innerHTML=html;if(!$('modal').open)$('modal').showModal();$('play').textContent=tr('▷ Play','▷ پخش')}
+function show(heading,html,dock=false){stop();panel=heading;const dialog=$('modal');if(dialog.open&&dialog.classList.contains('record-dock')!==dock)dialog.close();dialog.classList.toggle('record-dock',dock);$('dialogKind').textContent=heading;$('body').innerHTML=html;if(!dialog.open){if(dock)dialog.show();else dialog.showModal()}$('play').textContent=tr('▷ Play','▷ پخش')}
 function refs(ids){return '<ul>'+ids.map(k=>'<li><a target="_blank" rel="noopener" href="'+sources[k][1]+'">'+sources[k][0]+'</a></li>').join('')+'</ul>'}
 function openRecord(id,jump=true){
  const r=byId[id];if(!r)return;
+ selectedRecord=id;
  stop();cancelAnimationFrame(momentum);
  if(jump){if(periods.includes(r)){selectPeriod(r)}else if(events.includes(r)){preferredPeriod=null;if(r.place)placeFocus(r.place);navigate(r.year,r.place)}else if(people.includes(r)){preferredPeriod=r.period??null;navigate(anchor(r))}else{placeFocus(id);navigate(clamp(year,r.start,r.end??LAST),id)}}
  let html='<h2>'+local(r.name)+'</h2><small>'+r.name[lang==='fa'?0:1]+'</small><p>'+local(r.bio)+'</p>';
@@ -66,7 +67,8 @@ function openRecord(id,jump=true){
  for(const e of relationships.filter(e=>e.a===id||e.b===id)){const first=e.a===id,other=byId[first?e.b:e.a],label=e.kind==='parent'?(first?tr('Child','فرزند'):tr('Parent','والد')):e.kind==='succession'?(first?tr('Successor','جانشین'):tr('Predecessor','پیشین')):local(names.marriage);
  html+=button(other.id,label+' · '+local(other.name))}
  for(const linked of [...(r.people||[]),...(r.place?[r.place]:[]),...events.filter(e=>e.place===id||e.people.includes(id)).map(e=>e.id)])html+=button(linked,local(byId[linked].name));
- show(kind(r),html+'<details><summary>'+tr('Historical sources','منابع تاریخی')+'</summary>'+refs(r.sources)+'</details>');
+ if(!jump)render();
+ show(kind(r),html+'<details><summary>'+tr('Historical sources','منابع تاریخی')+'</summary>'+refs(r.sources)+'</details>',true);
  if($('focusFamily'))$('focusFamily').onclick=()=>{
   branchRoot=id;mode='gene';layers.figures=true;layers.kin=true;layers.life=true;
   const ranges=[...familyMembers(id)].map(k=>byId[k].life||byId[k].reigns[0]||byId[k].activity);
@@ -99,8 +101,8 @@ function searchPanel(){
 }
 function layerPanel(){
  const labels={periods:['Period and dynasty bands','نوار دوره‌ها و دودمان‌ها'],figures:['People and reigns','چهره‌ها و فرمانروایان'],kin:['Relationship lines','خطوط پیوند'],cities:['Cities and royal centers','شهرها و مراکز شاهی'],borders:['Dated political territories','قلمروهای سیاسی تاریخ‌دار'],modern:['Modern reference borders','مرزهای امروزی'],relief:['Shaded relief','ناهمواری‌ها'],events:['Event markers','نشان‌های رویداد'],life:['Lifespans','طول عمر']};
- show(tr('Atlas layers','لایه‌های اطلس'),Object.entries(labels).map(([k,v])=>'<label><input type="checkbox" data-layer="'+k+'" '+(layers[k]?'checked':'')+'> '+local(v)+'</label>').join('')+'<hr><label>'+tr('Map height','ارتفاع نقشه')+' <input id="size" type="range" min="260" max="630" value="'+$('map').clientHeight+'"></label>');
- $('size').oninput=e=>{document.documentElement.style.setProperty('--map-height',e.target.value+'px');remember('height',e.target.value)};
+ show(tr('Atlas layers','لایه‌های اطلس'),Object.entries(labels).map(([k,v])=>'<label><input type="checkbox" data-layer="'+k+'" '+(layers[k]?'checked':'')+'> '+local(v)+'</label>').join('')+'<hr><label>'+tr('Timeline height','ارتفاع گاه‌شمار')+' <input id="size" type="range" min="95" max="320" value="'+Number(pref('timeline-height','180'))+'"></label>');
+ $('size').oninput=e=>{document.documentElement.style.setProperty('--timeline-limit',e.target.value+'px');remember('timeline-height',e.target.value)};
 }
 function notes(){show(tr('Sources & editorial notes','منابع و یادداشت‌ها'),'<h2>'+tr('Reading the atlas','راهنمای اطلس')+'</h2><p>'+tr('Years run from Paleolithic Zagros sites to contemporary Iran. Colored timeline bands can overlap. Map shading uses a dated reconstruction in the applicable historical interval. In archaeological periods, site markers convey settlement evidence. City display intervals indicate coverage in this edition.','گاه‌شمار از محوطه‌های پارینه‌سنگی زاگرس تا ایران معاصر را در بر می‌گیرد. نوارهای رنگی دوره‌های هم‌زمان را نشان می‌دهند. مرزها از بازسازی تاریخ‌دار در بازهٔ مربوط گرفته شده‌اند. برای دوره‌های باستان‌شناختی، محوطه‌های مستند نمایش داده می‌شوند.')+'</p><button data-year="-500">'+date(-500)+'</button><button data-year="-400">'+date(-400)+'</button><p>'+tr('A reign may touch another in the same year. The sequence in 424 BCE follows Greek accounts; Babylonian records differ. Genealogical lines connect people at available dates and do not date a birth or wedding.','دو دورهٔ پادشاهی ممکن است در یک سال به هم برسند. توالی ۴۲۴ پ.م. بر پایهٔ روایت یونانی است و اسناد بابلی تفاوت دارند. خطوط خویشاوندی تاریخ تولد یا ازدواج را تعیین نمی‌کنند.')+'</p>'+refs(Object.keys(sources)))}
 document.addEventListener('click',e=>{if(suppressClick)return;const target=e.target.closest('[data-record],[data-year],[data-edge]');if(!target)return;
@@ -143,6 +145,24 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('g[
  if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();stop();navigate(advance(year,(e.key==='ArrowRight'?1:-1)*(e.shiftKey?10:1)))}if(e.key==='/'){e.preventDefault();searchPanel()}});
 try{Object.assign(layers,JSON.parse(pref('layers','{}')))}catch{}
 document.documentElement.toggleAttribute('data-dark',pref('dark','false')==='true');
-document.documentElement.style.setProperty('--map-height',pref('height','365')+'px');
-new ResizeObserver(()=>{renderMap();renderTimeline()}).observe($('map'));
-render();
+document.documentElement.style.setProperty('--timeline-limit',pref('timeline-height','180')+'px');
+const compactAtlas=matchMedia('(max-width:800px)');
+$('contextDetails').open=!compactAtlas.matches;
+compactAtlas.addEventListener('change',e=>{$('contextDetails').open=!e.matches});
+function updateWorkspace(){
+ const style=document.documentElement.style;
+ for(const [id,key,pad] of [['hud','--hud-height',12],['timePane','--timeline-height',12],['contextPane','--context-height',0]]){
+   const value=Math.ceil($(id).getBoundingClientRect().height+pad)+'px';
+   if(style.getPropertyValue(key)!==value)style.setProperty(key,value);
+ }
+}
+let resizeFrame=0;
+function scheduleWorkspace(){
+ cancelAnimationFrame(resizeFrame);
+ resizeFrame=requestAnimationFrame(()=>{updateWorkspace();renderMap()});
+}
+const workspaceObserver=new ResizeObserver(scheduleWorkspace);
+for(const id of ['hud','timePane','contextPane'])workspaceObserver.observe($(id));
+new ResizeObserver(()=>{updateWorkspace();renderMap();renderTimeline()}).observe($('map'));
+render();updateWorkspace();renderMap();
+
