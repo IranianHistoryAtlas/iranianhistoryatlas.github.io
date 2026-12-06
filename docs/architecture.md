@@ -15,3 +15,5 @@ The map is a full-stage SVG, with the navigation, chronological network, context
 ## Thematic integration
 
 The shared record index now includes themed geographic features and associated places. A record selection highlights related map markers and timeline items; clicking a territorial polygon opens its period at the current year instead of forcing a date jump. Date comparison uses a distinct outline from a second coherent dated snapshot, not an interpolation or mixed-year political map. Independent map layers expose schematic routes, administrative and regional reference markers, archaeological sites, heritage, battles and water features.
+
+The adaptive camera computes geometry bounds once from source vectors, then derives a scale from the usable map rectangle. Map-frame changes, reconstruction changes and comparison changes update the fit. Manual navigation uses the same coordinate system and freezes the scale until a new reference/period is selected or the user restores Auto. A compact, keyboard-operable popover preserves map space; it does not change the historical state. Site labels use simple collision suppression while map markers remain interactive.
