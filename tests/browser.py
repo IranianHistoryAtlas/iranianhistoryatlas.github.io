@@ -12,6 +12,14 @@ with sync_playwright() as pw:
     page.goto((ROOT/'dist/index.html').as_uri())
     assert page.locator('#year').inner_text()=='500'
     assert page.locator('#map [data-record]').count()==5 and 'Approx.' in page.locator('#legend').inner_text()
+    map_box=page.locator('#map').bounding_box()
+    chart_box=page.locator('#chart').bounding_box()
+    assert abs(map_box['y']+map_box['height']-chart_box['y'])<=2
+    badge=page.locator('.mapDate').bounding_box()
+    assert abs((badge['x']+badge['width']/2)-(chart_box['x']+chart_box['width']/2))<2
+    page.locator('#later').click()
+    assert page.locator('#year').inner_text()=='499' and 'uncharted' in page.locator('#legend').inner_text()
+    page.locator('#earlier').click()
     page.locator('#map [data-record="susa"]').click()
     assert page.locator('dialog h2').inner_text()=='Susa'
     page.locator('#close').click()

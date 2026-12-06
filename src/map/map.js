@@ -1,5 +1,5 @@
 let view={x:494,y:249,zoom:1};
-const coastColor='#dedbc5',water='#b9cfcd';
+const coastColor='#f2e8cc',water='#bdd9d9';
 const entityNames={'Achaemenid Empire':['Achaemenid Empire','شاهنشاهی هخامنشی'],'Meroe':['Meroë','مروئه'],'Greek city-states':['Greek city-states','دولت‌شهرهای یونان'],'Saba':['Saba','سبا'],'Magadha':['Magadha','مگده']};
 const geoPath=geometry=>{
  const lines={Polygon:()=>geometry.coordinates,MultiPolygon:()=>geometry.coordinates.flat(),LineString:()=>[geometry.coordinates],MultiLineString:()=>geometry.coordinates}[geometry.type]();
@@ -10,18 +10,24 @@ const paths=(layer,attrs)=>mapPaths[layer].map(f=>'<path d="'+f.path+'" '+attrs+
 const mapLabel=(x,y,label,cls)=>'<text class="'+cls+'" x="'+coords.x(x)+'" y="'+coords.y(y)+'" text-anchor="middle">'+label+'</text>';
 function placeFocus(id){if(!id)return;focusPlace=id;const [x,y]=byId[id].coord;view.x=coords.x(x);view.y=coords.y(y)}
 function renderMap(){
- const map=$('map'),w=map.clientWidth,h=map.clientHeight,unit=Math.min(1168/w,838/h,Math.max(850/w,456/h))/view.zoom;
+ const map=$('map'),w=map.clientWidth,h=map.clientHeight,unit=Math.min(1168/w,838/h,Math.max((w<540?605:850)/w,456/h))/view.zoom;
  const vw=w*unit,vh=h*unit;
+ map.style.setProperty('--city-label',Math.max(12,unit*11.5)+'px');
+ map.style.setProperty('--water-label',Math.max(12,unit*10.5)+'px');
  map.setAttribute('viewBox',[view.x-vw/2,view.y-vh/2,vw,vh].join(' '));
  map.setAttribute('aria-label',tr('Historical map, ','نقشهٔ تاریخی، ')+date(year));
  const snap=DATA.snapshots.find(s=>s.year===year)?.geometry,known=layers.borders&&!!mapPaths[snap];
- let s='<rect x="-2000" y="-2000" width="5000" height="5000" fill="'+water+'"/>'+paths('land','fill="'+coastColor+'" stroke="#8faaa0" stroke-width=".8"');
- if(layers.relief)s+='<image x="'+coords.x(13)+'" y="'+coords.y(55)+'" width="1168" height="838.5" preserveAspectRatio="none" href="'+RELIEF+'" style="mix-blend-mode:multiply" opacity=".58"/>';
- if(known)s+=mapPaths[snap].map(f=>'<path d="'+f.path+'" fill="'+(f.name==='Achaemenid Empire'?'#699977':'#c6a363')+'" fill-opacity=".41" stroke="#647d61" stroke-width="1.1" stroke-dasharray="4 3"><title>'+local(entityNames[f.name])+'</title></path>').join('');
+ const land=paths('land','');
+ let s='<defs><clipPath id="continental">'+land+'</clipPath></defs>';
+ s+='<rect x="-2000" y="-2000" width="5000" height="5000" fill="'+water+'"/>'+paths('land','fill="'+coastColor+'" stroke="#8baaa0" stroke-width=".9"');
+ if(layers.relief)s+='<image x="'+coords.x(13)+'" y="'+coords.y(55)+'" width="1168" height="838.5" preserveAspectRatio="none" href="'+RELIEF+'" clip-path="url(#continental)" style="mix-blend-mode:multiply" opacity=".39"/>';
+ for(let lon=20;lon<=80;lon+=10)s+='<path class="graticule" d="M'+coords.x(lon)+' -300v1500"/>';
+ for(let lat=20;lat<=50;lat+=10)s+='<path class="graticule" d="M-400 '+coords.y(lat)+'h2200"/>';
+ if(known)s+=mapPaths[snap].map(f=>'<path d="'+f.path+'" fill="'+(f.name==='Achaemenid Empire'?'#4c9c81':'#c6a363')+'" fill-opacity=".38" stroke="#507660" stroke-width="1.1" stroke-dasharray="4 3"><title>'+local(entityNames[f.name])+'</title></path>').join('');
  if(layers.modern)s+=paths('earth','fill="none" stroke="#706771" stroke-width=".85" stroke-dasharray="2 2"');
  s+=paths('rivers','fill="none" stroke="#789d9b" stroke-width=".95"')+paths('lakes','fill="'+water+'" stroke="#91aaa1"');
  s+=mapLabel(35,43,tr('Black Sea','دریای سیاه'),'region')+mapLabel(51,41,tr('Caspian Sea','دریای خزر'),'region')+mapLabel(55,26,tr('Persian Gulf','خلیج فارس'),'region')+mapLabel(25,33,tr('Mediterranean','مدیترانه'),'region');
- if(known)s+=mapLabel(56,36,tr('ACHAEMENID EMPIRE','شاهنشاهی هخامنشی'),'realm');
+ if(known)s+=mapLabel(62,37,tr('ACHAEMENID EMPIRE','شاهنشاهی هخامنشی'),'realm');
  for(const p of places.filter(p=>year>=p.start)){
  const ev=layers.events&&events.find(e=>e.place===p.id&&e.year===year&&(category==='all'||category===e.category));
  if(!layers.cities&&!ev)continue;
@@ -33,8 +39,15 @@ function renderMap(){
  }
  map.innerHTML=s;
  const keys=[...new Set(places.filter(p=>layers.cities&&year>=p.start).flatMap(p=>p.control.filter(([a,b])=>inside(year,[a,b])).map(v=>v[2])))];
- $('legend').textContent=(known?tr('▧ Approx. realm · ochre = neighboring polities','▧ قلمرو تقریبی · اُخرایی = همسایگان'):tr('Frontiers uncharted for this year','مرزهای این سال بازسازی نشده‌اند'))+(layers.cities?tr('   ◆ Royal center   ● City','   ◆ مرکز شاهی   ● شهر'):'')+(layers.modern?tr(' · Modern borders',' · مرزهای امروز'):'');
- if(keys.length)$('legend').insertAdjacentHTML('beforeend','<br>'+keys.map(k=>'<span style="color:'+DATA.polities[k].color+'">◉</span> '+local(DATA.polities[k].name)).join(' · '));
+ const key=(symbol,label,color='')=>'<div class="keyitem"><i class="swatch '+symbol+'" style="--symbol:'+color+'"></i><span>'+label+'</span></div>';
+ const items=[];
+ if(known)items.push(key('territory',tr('Approx. imperial extent','گسترهٔ تقریبی شاهنشاهی')),key('neighbor',tr('Neighboring polities','قلمروهای همسایه')));
+ else if(layers.borders)items.push('<p class="mapnote">'+tr('Frontiers uncharted for this year','مرزهای این سال بازسازی نشده‌اند')+'</p>');
+ if(layers.cities)items.push(key('capital',tr('Royal center','مرکز شاهی')),key('city',tr('City','شهر')));
+ for(const k of keys)items.push(key('affiliation',local(DATA.polities[k].name),DATA.polities[k].color));
+ if(layers.modern)items.push(key('modern',tr('Modern border','مرز امروزی')));
+ $('legend').innerHTML=items.join('');
+
 }
 function mapZoom(f){view.zoom=clamp(view.zoom*f,.8,4);renderMap()}
 function resetMap(){view={x:494,y:249,zoom:1};renderMap()}

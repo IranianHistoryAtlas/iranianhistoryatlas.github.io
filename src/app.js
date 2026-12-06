@@ -2,10 +2,12 @@ let panel=null;
 const names={conquest:['Conquest','فتوحات'],building:['Architecture','معماری'],succession:['Succession','جانشینی'],all:['All events','همهٔ رویدادها'],parent:['Parent → child','والد ← فرزند'],marriage:['Marriage','ازدواج']};
 function render(){
  document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';
- const labels={brand:['Iranian History Atlas','اطلس تاریخ ایران'],brandSub:['اطلس تاریخ ایران','Iranian History Atlas'],search:['⌕  Search','⌕  جستجو'],language:['فارسی','English'],sources:['Sources & notes','منابع و یادداشت‌ها'],period:['Ancient Iran  /  550–330 BCE','ایران باستان  /  ۵۵۰–۳۳۰ پ.م.'],title:['The Achaemenid Empire','شاهنشاهی هخامنشی'],maptitle:['Historical geography','جغرافیای تاریخی'],layers:['Layers','لایه‌ها'],selected:['Selected year','سال انتخابی'],contextLabel:['On the throne','بر تخت شاهی'],timeLabel:['Chronology','گاه‌شماری'],timeTitle:['Dynasty & descent','شاهان و تبارها'],gene:['Family ties','پیوندهای خانوادگی'],succession:['Political succession','جانشینی سیاسی'],eventLabel:['Nearest recorded event','نزدیک‌ترین رویداد ثبت‌شده'],dragHint:['Drag to travel · ← → one year','برای حرکت بکشید · ← → یک سال'],openProfile:['Explore profile ›','مشاهدهٔ زندگی‌نامه ‹']};
+ const labels={brand:['Iranian History Atlas','اطلس تاریخ ایران'],brandSub:['اطلس تاریخ ایران','Iranian History Atlas'],search:['⌕  Search','⌕  جستجو'],language:['فارسی','English'],sources:['Sources & notes','منابع و یادداشت‌ها'],period:['Ancient Iran  /  550–330 BCE','ایران باستان  /  ۵۵۰–۳۳۰ پ.م.'],title:['The Achaemenid Empire','شاهنشاهی هخامنشی'],legendTitle:['Map key','راهنمای نقشه'],layers:['Layers','لایه‌ها'],contextLabel:['On the throne','بر تخت شاهی'],gene:['Family ties','پیوندهای خانوادگی'],succession:['Political succession','جانشینی سیاسی'],eventLabel:['Nearest recorded event','نزدیک‌ترین رویداد ثبت‌شده'],dragHint:['Drag to travel · ← → one year','برای حرکت بکشید · ← → یک سال'],openProfile:['Explore profile ›','مشاهدهٔ زندگی‌نامه ‹']};
  for(const [id,pair] of Object.entries(labels))$(id).textContent=local(pair);
- for(const [id,en,fa] of [['theme','Appearance','روشنایی'],['mplus','Zoom map in','بزرگ‌نمایی نقشه'],['mminus','Zoom map out','کوچک‌نمایی نقشه'],['reset','Reset map','بازنشانی نقشه'],['expandMap','Full-screen map','نقشهٔ تمام‌صفحه'],['expandTime','Full-screen timeline','گاه‌شمار تمام‌صفحه'],['tplus','Zoom timeline in','بزرگ‌نمایی زمان'],['tminus','Zoom timeline out','کوچک‌نمایی زمان'],['editYear','Go to year','رفتن به سال'],['category','Filter events','فیلتر رویدادها'],['close','Close','بستن'],['chart','Interactive timeline','گاه‌شمار تعاملی']]){$(id).title=tr(en,fa);$(id).setAttribute('aria-label',tr(en,fa))}
+ for(const [id,en,fa] of [['theme','Appearance','روشنایی'],['mplus','Zoom map in','بزرگ‌نمایی نقشه'],['mminus','Zoom map out','کوچک‌نمایی نقشه'],['reset','Reset map','بازنشانی نقشه'],['expandMap','Full-screen atlas','اطلس تمام‌صفحه'],['tplus','Zoom timeline in','بزرگ‌نمایی زمان'],['tminus','Zoom timeline out','کوچک‌نمایی زمان'],['earlier','Previous year','سال قبل'],['later','Next year','سال بعد'],['editYear','Go to year','رفتن به سال'],['category','Filter events','فیلتر رویدادها'],['close','Close','بستن'],['chart','Interactive timeline','گاه‌شمار تعاملی']]){$(id).title=tr(en,fa);$(id).setAttribute('aria-label',tr(en,fa))}
  $('year').textContent=number(year);$('era').textContent=tr('BCE','پ.م.');
+ $('earlier').disabled=year===-550;
+ $('later').disabled=year===-330;
  const rulers=active();$('who').textContent=rulers.map(p=>local(p.name)).join(' / ');
  $('desc').textContent=rulers.length===1?local(rulers[0].bio):tr('Several reigns meet in this calendar year. Explore the succession for individual accounts.','در این سال چند پادشاهی به هم می‌رسند. برای جزئیات، جانشینی‌ها را بررسی کنید.');
  const ev=[...events].filter(e=>category==='all'||category===e.category).sort((a,b)=>Math.abs(a.year-year)-Math.abs(b.year-year))[0];
@@ -62,8 +64,14 @@ $('theme').onclick=()=>{remember('dark',document.documentElement.toggleAttribute
 $('gene').onclick=()=>{mode='gene';render()};$('succession').onclick=()=>{mode='succession';render()};
 $('category').onchange=e=>{category=e.target.value;render()};
 $('mplus').onclick=()=>mapZoom(1.25);$('mminus').onclick=()=>mapZoom(.8);$('reset').onclick=resetMap;
-$('tplus').onclick=()=>timelineZoom(.65);$('tminus').onclick=()=>timelineZoom(1/.65);
-for(const [id,pane] of [['expandMap','mapPane'],['expandTime','timePane']])$(id).onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if($(pane).requestFullscreen)$(pane).requestFullscreen();else $(pane).classList.toggle('expanded')};
+for(const [id,delta] of [['earlier',-1],['later',1]])$(id).onclick=()=>{stop();cancelAnimationFrame(momentum);navigate(year+delta)};
+ $('tplus').onclick=()=>timelineZoom(.65);$('tminus').onclick=()=>timelineZoom(1/.65);
+$('expandMap').onclick=()=>{
+ const atlas=$('atlas');
+ if(document.fullscreenElement)document.exitFullscreen();
+ else if(atlas.requestFullscreen)atlas.requestFullscreen();
+ else atlas.classList.toggle('expanded');
+};
 $('play').onclick=()=>{if(timer)stop();else{if(year===-330)navigate(-550);timer=setInterval(()=>{if(year>=-330){stop();render()}else navigate(year+1)},520)}render()};
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('g[tabindex]')){e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));return}if($('modal').open||/input|select|button/i.test(e.target.tagName))return;
  if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();stop();navigate(year+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?10:1))}if(e.key==='/'){e.preventDefault();searchPanel()}});
