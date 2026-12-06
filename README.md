@@ -61,3 +61,7 @@ Drag the upper chronology grip up or down to reveal more rows without changing t
 The hosted atlas is an installable progressive web app. Use the menu's **Install / add to home screen** option. On iOS/iPadOS use Safari's Share → Add to Home Screen. New launches start at the initial 500 BCE view; the explicit **Atlas home** action reloads that view while preserving display preferences. A running app may resume instead of launching anew, depending on the operating system. After successful online caching, the embedded atlas and its credits work offline. The standalone HTML remains usable without installation.
 
 Independent project by [Pouya Hosseini](https://drpouyahosseini.github.io/projects.html). See [NOTICE.txt](NOTICE.txt), [LICENSE](LICENSE) and [credits](docs/credits.md). The existing GPL-3.0 and CC BY 4.0 grants are preserved; they do not confer project endorsement or authorship.
+
+## Mobile map-first workspace
+
+On phones, the atlas begins with a nearly full-screen map. The compact logo opens navigation and the period selector sits beside it. Floating Rulers, Key and Tools buttons open one temporary panel at a time; tap the same button, close control or outside the panel to dismiss it. The fixed date bar retains year navigation; Timeline opens the full resizable chronology, including playback and filters. Record details open in a dismissible dock. Dated border references remain visible, and the automatic camera fits the unobstructed map area. The desktop workspace remains unchanged.

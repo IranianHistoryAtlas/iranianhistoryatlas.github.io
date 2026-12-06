@@ -73,8 +73,19 @@ function currentFitSignature(){return [nearestTerritorialMap(year)?.id||currentP
 function mapFrame(){
  const map=$('map'),w=Math.max(1,map.clientWidth),h=Math.max(1,map.clientHeight);
  const box=map.getBoundingClientRect(),hud=$('hud').getBoundingClientRect(),timeline=$('timePane').getBoundingClientRect(),context=$('contextPane').getBoundingClientRect();
- const compact=matchMedia('(max-width:800px)').matches,inspector=$('modal'),dockOpen=inspector.open&&inspector.classList.contains('record-dock'),dock=dockOpen?inspector.getBoundingClientRect():context;
+ const compact=mobileLayout.matches,inspector=$('modal'),dockOpen=inspector.open&&inspector.classList.contains('record-dock'),dock=dockOpen?inspector.getBoundingClientRect():context;
  const rightDock=lang!=='fa',margin=18;
+ if(compact){
+  // Temporary panels overlay the map; only the permanent header, shortcut rail and chronology reserve camera space.
+  const rail=$('mobileRail').getBoundingClientRect();
+  const bottom=clamp(timeline.top-box.top-10,Math.min(70,h-8),h-8);
+  let left=12,right=w-12,top=clamp(hud.bottom-box.top+42,0,Math.max(0,bottom-55));
+  const railBottom=rail.bottom-box.top+8;
+  if(bottom-railBottom>=135)top=Math.max(top,railBottom);
+  else if(w>=230){if(rightDock)right=Math.min(right,rail.left-box.left-5);else left=Math.max(left,rail.right-box.left+5)}
+  if(right-left<120){left=12;right=w-12}
+  return {w,h,left,right,top,bottom,cx:(left+right)/2,cy:(top+bottom)/2,safeW:Math.max(100,right-left),safeH:Math.max(55,bottom-top)};
+ }
  let left=margin,right=w-margin;
  if(!compact){if(rightDock)right=Math.min(right,dock.left-box.left-15);else left=Math.max(left,dock.right-box.left+15)}
  if(right-left<120){left=margin;right=w-margin}

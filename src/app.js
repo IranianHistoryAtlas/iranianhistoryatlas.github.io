@@ -1,4 +1,4 @@
-let panel=null;
+let panel=null,mobilePanel=null;
 const names={culture:['Culture & science','فرهنگ و دانش'],society:['Society & politics','جامعه و سیاست'],conquest:['Conquest','فتوحات'],building:['Architecture','معماری'],succession:['Succession','جانشینی'],all:['All events','همهٔ رویدادها'],parent:['Parent → child','والد ← فرزند'],marriage:['Marriage','ازدواج']};
 function render(){
  document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';
@@ -11,6 +11,9 @@ function render(){
  $('travelLabel').textContent=tr('Travel through history','سفر در تاریخ');$('theme').textContent=document.documentElement.hasAttribute('data-dark')?tr('☀ Light appearance','☀ نمای روشن'):tr('◐ Dark appearance','◐ نمای تیره');$('menuToggle').setAttribute('aria-label',tr('Iranian History Atlas · menu','اطلس تاریخ ایران · منو'));
  $('period').textContent=date(period.start)+' – '+date(period.end);
  $('browseLabel').textContent=tr('Explore a period','انتخاب دوره');
+ $('mobileRail').setAttribute('aria-label',tr('Map shortcuts','میان‌برهای نقشه'));
+ for(const [id,en,fa,labelEn,labelFa] of [['mobileContext','Rulers and historical context','فرمانروایان و زمینهٔ تاریخی','Rulers','فرمانروایان'],['mobileLegend','Map key','راهنمای نقشه','Key','راهنما'],['mobileTools','Map controls and layers','کنترل‌ها و لایه‌های نقشه','Tools','ابزار']]){$(id).setAttribute('aria-label',tr(en,fa));$(id).title=tr(en,fa);$(id+'Label').textContent=tr(labelEn,labelFa)}
+ $('mobileContextClose').setAttribute('aria-label',tr('Close panel','بستن پنل'));updateMobileTimelineLabel();
  $('browse').innerHTML=periods.map(p=>'<option value="'+p.id+'" '+(p===period?'selected':'')+'>'+local(p.name)+' · '+date(p.start)+'</option>').join('');
  $('whole').textContent=tr('Whole timeline','تمام گاه‌شمار');
  $('beginDate').textContent=date(FIRST);$('endDate').textContent=date(LAST);
@@ -45,7 +48,7 @@ function render(){
  $('lineLegend').textContent=(mode==='gene'?tr('━ Parent–child   ··· Marriage','━ والد و فرزند   ··· ازدواج'):tr('⇢ Political successor','⇢ جانشین سیاسی'))+tr('   |   Thick bar: reign   ·   Thin: lifespan   ·   ◆ Event','   |   ضخیم: پادشاهی   ·   نازک: طول عمر   ·   ◆ رویداد');
  renderMap();renderTimeline();
 }
-function show(heading,html,dock=false){stop();panel=heading;const dialog=$('modal');if(dialog.open&&dialog.classList.contains('record-dock')!==dock)dialog.close();dialog.classList.toggle('record-dock',dock);$('dialogKind').textContent=heading;$('body').innerHTML=html;if(!dialog.open){if(dock)dialog.show();else dialog.showModal()}updatePlaybackControls();if(dock){if(matchMedia('(max-width:800px)').matches)$('timePane').classList.add('compact-time');scheduleWorkspace()}}
+function show(heading,html,dock=false){stop();if(mobileLayout.matches)setMobilePanel(null);panel=heading;const dialog=$('modal');if(dialog.open&&dialog.classList.contains('record-dock')!==dock)dialog.close();dialog.classList.toggle('record-dock',dock);$('dialogKind').textContent=heading;$('body').innerHTML=html;if(!dialog.open){if(dock)dialog.show();else dialog.showModal()}updatePlaybackControls();if(dock){if(mobileLayout.matches)setMobileTimeline(false);scheduleWorkspace()}}
 function refs(ids){return '<ul>'+ids.map(k=>'<li><a target="_blank" rel="noopener" href="'+sources[k][1]+'">'+sources[k][0]+'</a></li>').join('')+'</ul>'}
 function openRecord(id,jump=true){
  const r=byId[id];if(!r)return;
@@ -130,10 +133,10 @@ function selectPeriod(p){
  span=clamp((ordinal(p.end)-ordinal(p.start))*1.4,25,ordinal(LAST)-ordinal(FIRST));enableAutoFit();
  navigate(historical(Math.round((ordinal(p.start)+ordinal(p.end))/2)));
 }
-$('browse').onchange=e=>selectPeriod(byId[e.target.value]);
+$('browse').onchange=e=>{if(mobileLayout.matches)setMobilePanel(null);selectPeriod(byId[e.target.value])};
 $('travel').oninput=e=>{stop();cancelAnimationFrame(momentum);preferredPeriod=null;navigate(historical(+e.target.value))};
 $('clearBranch').onclick=()=>{branchRoot=null;render()};
-$('whole').onclick=()=>{toggleMenu(false);branchRoot=null;stop();cancelAnimationFrame(momentum);preferredPeriod=null;span=(ordinal(LAST)-ordinal(FIRST))*1.04;navigate(historical(Math.round((ordinal(FIRST)+ordinal(LAST))/2)))};
+$('whole').onclick=()=>{toggleMenu(false);if(mobileLayout.matches)setMobileTimeline(true);branchRoot=null;stop();cancelAnimationFrame(momentum);preferredPeriod=null;span=(ordinal(LAST)-ordinal(FIRST))*1.04;navigate(historical(Math.round((ordinal(FIRST)+ordinal(LAST))/2)))};
 $('editYear').onclick=()=>{
  show(tr('Go to year','رفتن به سال'),'<form id="yearForm"><label>'+tr('Year','سال')+'<input id="yearInput" type="number" min="1" required value="'+Math.abs(year)+'"></label><select aria-label="'+tr('Era','مبدأ')+'" id="yearEra"><option value="-1">'+tr('BCE','پیش از میلاد')+'</option><option value="1">'+tr('CE','میلادی')+'</option></select><button>'+tr('Go','برو')+'</button></form>');
  $('yearEra').value=year<0?-1:1;
@@ -150,6 +153,7 @@ function comparisonPanel(){
 $('compare').onclick=comparisonPanel;
 $('toggleTimeline').onclick=()=>{$('timePane').classList.toggle('compact-time');render();scheduleWorkspace()};
 function toggleMenu(open){
+ if(open&&mobileLayout.matches)setMobilePanel(null);
  $('atlasMenu').hidden=!open;$('menuToggle').setAttribute('aria-expanded',String(open));
 }
 $('menuToggle').onclick=()=>toggleMenu($('atlasMenu').hidden);
@@ -177,9 +181,57 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('g[
 try{Object.assign(layers,JSON.parse(pref('layers','{}')))}catch{}
 document.documentElement.toggleAttribute('data-dark',pref('dark','false')==='true');
 syncTimelineHeight();
-const compactAtlas=matchMedia('(max-width:800px)');
-$('contextDetails').open=!compactAtlas.matches;
-compactAtlas.addEventListener('change',e=>{$('contextDetails').open=!e.matches});
+function setMobilePanel(next){
+ mobilePanel=mobileLayout.matches?next:null;
+ const atlas=$('atlas');
+ if(mobilePanel)atlas.dataset.mobilePanel=mobilePanel;else delete atlas.dataset.mobilePanel;
+ for(const [name,id] of [['context','mobileContext'],['legend','mobileLegend'],['tools','mobileTools']])$(id).setAttribute('aria-expanded',String(mobilePanel===name));
+ if(mobileLayout.matches)$('contextDetails').open=mobilePanel==='context'||mobilePanel==='legend';
+}
+function updateMobileTimelineLabel(){
+ const open=mobileLayout.matches&&!$('timePane').classList.contains('mobile-timeline-closed');
+ $('mobileTimeline').setAttribute('aria-expanded',String(open));
+ $('mobileTimeline').setAttribute('aria-label',open?tr('Close timeline','بستن گاه‌شمار'):tr('Open timeline','بازکردن گاه‌شمار'));
+ $('mobileTimeline').title=$('mobileTimeline').getAttribute('aria-label');
+ $('mobileTimelineLabel').textContent=open?tr('Close','بستن'):tr('Timeline','گاه‌شمار');
+}
+function setMobileTimeline(open){
+ const time=$('timePane');
+ time.classList.toggle('mobile-timeline-closed',mobileLayout.matches&&!open);
+ if(open&&mobileLayout.matches)time.classList.remove('compact-time');
+ updateMobileTimelineLabel();syncTimelineHeight();
+ // A full rerender keeps chronology, accessible labels and camera in sync.
+ render();scheduleWorkspace();
+}
+for(const [name,id] of [['context','mobileContext'],['legend','mobileLegend'],['tools','mobileTools']]){
+ $(id).onclick=()=>{toggleMenu(false);if($('modal').open&&$('modal').classList.contains('record-dock'))$('modal').close();setMobilePanel(mobilePanel===name?null:name)};
+}
+$('mobileContextClose').onclick=()=>{const id=mobilePanel==='legend'?'mobileLegend':'mobileContext';setMobilePanel(null);$(id).focus()};
+$('mobileTimeline').onclick=()=>{setMobilePanel(null);setMobileTimeline($('timePane').classList.contains('mobile-timeline-closed'))};
+$('contextDetails').addEventListener('toggle',()=>{if(mobileLayout.matches&&mobilePanel==='context'&&!$('contextDetails').open)setMobilePanel(null)});
+document.addEventListener('pointerdown',e=>{
+ if(!mobileLayout.matches||!mobilePanel)return;
+ if(e.target.closest('#mobileRail'))return;
+ const insidePanel=mobilePanel==='tools'?e.target.closest('#mapControls'):e.target.closest('#contextPane');
+ if(!insidePanel)setMobilePanel(null);
+});
+document.addEventListener('click',e=>{
+ if(!mobileLayout.matches||!$('modal').open||!$('modal').classList.contains('record-dock'))return;
+ if(e.target.closest('#modal,[data-record],[data-territory],[data-map-entity],[data-edge],#mobileRail'))return;
+ if(e.target.closest('#map'))$('modal').close();
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&mobilePanel){const id={context:'mobileContext',legend:'mobileLegend',tools:'mobileTools'}[mobilePanel];setMobilePanel(null);$(id).focus()}
+});
+function applyMobileLayout(){
+ setMobilePanel(null);$('contextDetails').open=!mobileLayout.matches;
+ $('timePane').classList.toggle('mobile-timeline-closed',mobileLayout.matches);
+ if(!mobileLayout.matches)$('timePane').classList.remove('compact-time');
+ updateMobileTimelineLabel();render();scheduleWorkspace();
+}
+mobileLayout.addEventListener('change',applyMobileLayout);
+$('contextDetails').open=!mobileLayout.matches;
+$('timePane').classList.toggle('mobile-timeline-closed',mobileLayout.matches);
 function updateWorkspace(){
  syncTimelineHeight();
  const style=document.documentElement.style;

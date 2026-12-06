@@ -1,4 +1,5 @@
 const $=id=>document.getElementById(id);
+const mobileLayout=matchMedia('(max-width:800px), (max-width:1000px) and (max-height:540px) and (pointer:coarse)');
 const {people,places,events,relationships,sources,periods,themes=[]}=DATA;
 const records=[...people,...places,...events,...periods,...themes], byId=Object.fromEntries(records.map(r=>[r.id,r]));
 const pref=(key,defaultValue)=>{try{return localStorage.getItem('atlas-'+key)??defaultValue}catch{return defaultValue}};
