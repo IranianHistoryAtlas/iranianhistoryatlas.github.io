@@ -11,8 +11,9 @@
     </div>
     <div id="timePane">
       <div class="mapDate" dir="ltr"><button class="yearStep" id="earlier">‹</button><button id="editYear"><span id="year"></span> <small id="era"></small><span class="chevron" aria-hidden="true">⌄</span></button><button class="yearStep" id="later">›</button></div>
+      <div class="timeline-resize-bar"><div id="timelineResize" role="separator" aria-orientation="horizontal" aria-controls="chart" tabindex="0"><span class="resize-grip" aria-hidden="true"></span><span id="resizeLabel"></span></div><button id="wideFigures" hidden aria-pressed="false"></button><button id="fitRows"></button></div>
       <div id="chart" tabindex="0" role="group" dir="ltr"></div>
-      <div class="toolshelf"><div class="tabs"><button id="gene"></button><button id="succession"></button><button id="clearBranch" hidden></button><button id="toggleTimeline"></button></div><div class="controls"><button id="play"></button><button id="tminus">−</button><button id="tplus">+</button><select id="category"></select></div></div>
+      <div class="toolshelf"><div class="tabs"><button id="gene"></button><button id="succession"></button><button id="clearBranch" hidden></button><button id="toggleTimeline"></button></div><div class="controls"><button id="play" aria-pressed="false"></button><select id="playSpeed" aria-label="Playback speed"></select><span id="playRate" hidden></span><button id="tminus">−</button><button id="tplus">+</button><select id="category"></select></div></div>
       <div class="timelinefoot"><span id="lineLegend"></span><span id="dragHint"></span></div>
     </div>
   </div>
