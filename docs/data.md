@@ -21,3 +21,7 @@ Cyrus’s reign starts before the 550 BCE scope of this atlas. During 522 BCE th
 ## Full chronology records
 
 periods.json holds bilingual period names, scope, approximate historical intervals, sources and colors. Each political figure can reference a period independently of overlapping reigns. Individual records can carry a dated activity instead of an unknown lifespan. Profile images refer to museum objects through permanent record IDs. Modern periods describe governments and offices. A plotted end at the edition boundary is a coverage limit.
+
+## Thematic map evidence
+
+**themes.json** stores source-linked schematic roads, administrative references, and regional political locators. Each record has a display interval, a representative coordinate, two language versions, sources, precision, and optional record links or period. Route line vertices are endpoint connectors, not a reconstruction of historical alignment. Regional circles represent a reference location, never a political boundary. Do not mix polygons from different reconstruction years to claim contemporaneous coverage. Compare mode distinguishes a second dated outline. New place types distinguish cities, archaeological sites, surviving monuments and approximate battle regions; surviving heritage visibility does not imply continuous historical occupation. People may link to documented places without implying their continuous physical presence. Use source-specific coordinates when available and state approximation explicitly.
