@@ -27,6 +27,9 @@ def build(output):
     html=template.replace('/*STYLE*/',(ROOT/'styles/atlas.css').read_text()).replace('/*DATA*/',encoded).replace('/*APP*/','\n'.join((ROOT/i).read_text() for i in scripts))
     output.parent.mkdir(exist_ok=True,parents=True)
     html=html.replace('/*PWA*/',(ROOT/'pwa/client.js').read_text(encoding='utf-8'))
+    ambient=ROOT/'audio'/'ambient.mp3'
+    has_ambient=output.name=='index.html' and ambient.is_file()
+    html=html.replace('/*AMBIENT*/',(ROOT/'pwa/ambient.js').read_text(encoding='utf-8').replace('/*AVAILABLE*/','true' if has_ambient else 'false'))
     output.write_text(html,encoding='utf-8')
     # The canonical build is index.html; the custom single-file output remains portable.
     if output.name!='index.html':return
@@ -37,6 +40,11 @@ def build(output):
         png_icon(icons/name,size,maskable)
     for source,dest in [('pwa/manifest.webmanifest','manifest.webmanifest'),('NOTICE.txt','NOTICE.txt'),('LICENSE','LICENSE.txt'),('docs/credits.md','CREDITS.md')]:
         shutil.copyfile(ROOT/source,out/dest)
+    if has_ambient:
+        (out/'audio').mkdir(exist_ok=True)
+        shutil.copyfile(ambient,out/'audio/ambient.mp3')
+    elif (out/'audio/ambient.mp3').exists():
+        (out/'audio/ambient.mp3').unlink()
     worker=(ROOT/'pwa/sw.js').read_text(encoding='utf-8')
     digest=hashlib.sha256(worker.encode())
     for path in sorted([output,out/'manifest.webmanifest',out/'NOTICE.txt',out/'LICENSE.txt',out/'CREDITS.md',*icons.iterdir()]):digest.update(path.read_bytes())

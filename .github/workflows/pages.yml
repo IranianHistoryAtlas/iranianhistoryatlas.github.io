@@ -25,6 +25,8 @@ jobs:
           name: mobile-preview
           path: mobile-preview
           if-no-files-found: ignore
+      - name: Test opt-in ambient sound
+        run: CHROMIUM="$(command -v google-chrome)" python tests/ambient.py
       - name: Test hosted PWA, home reset and offline launch
         if: ${{ !cancelled() }}
         run: CHROMIUM="$(command -v google-chrome)" python tests/pwa.py

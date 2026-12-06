@@ -2,6 +2,10 @@
 
 Explore Iran and the wider Iranian historical world from the Paleolithic Zagros to 2026 CE, in English or Persian. The initial view opens at 500 BCE. Drag the chronological network to move through time. Its vertical cursor controls the map, city affiliations, rulers and event context. Switch between family ties and political succession to read the same dates through different relationships.
 
+## Optional background sound
+
+Open the logo menu and select Background sound to listen to the original ambient composition by Pouya Hosseini. It is intentionally quiet, loops with soft fades, pauses when the app is hidden and starts off on each new launch. The recording is loaded only after opt-in and is not part of the required offline cache. See [soundtrack rights](audio/README.md) and [NOTICE.txt](NOTICE.txt). The recording has separate reserved rights.
+
 ## Run locally
 
 Requires Python 3.9+ to build. The delivered HTML can be opened directly and works offline.
