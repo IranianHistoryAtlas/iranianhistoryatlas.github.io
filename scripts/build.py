@@ -3,6 +3,9 @@ from pathlib import Path
 import base64
 import json
 import sys
+import hashlib
+import shutil
+from icons import png_icon
 ROOT=Path(__file__).resolve().parents[1]
 def datasets(folder):
     return {f.stem:json.loads(f.read_text()) for f in (ROOT/folder).glob('*.json')}
@@ -23,5 +26,19 @@ def build(output):
     template=(ROOT/'index.template.html').read_text()
     html=template.replace('/*STYLE*/',(ROOT/'styles/atlas.css').read_text()).replace('/*DATA*/',encoded).replace('/*APP*/','\n'.join((ROOT/i).read_text() for i in scripts))
     output.parent.mkdir(exist_ok=True,parents=True)
-    output.write_text(html)
+    html=html.replace('/*PWA*/',(ROOT/'pwa/client.js').read_text(encoding='utf-8'))
+    output.write_text(html,encoding='utf-8')
+    # The canonical build is index.html; the custom single-file output remains portable.
+    if output.name!='index.html':return
+    out=output.parent
+    icons=out/'icons';icons.mkdir(exist_ok=True)
+    shutil.copyfile(ROOT/'pwa/icon.svg',icons/'icon.svg')
+    for name,size,maskable in [('icon-192.png',192,False),('icon-512.png',512,False),('maskable-512.png',512,True),('apple-touch-icon.png',180,False)]:
+        png_icon(icons/name,size,maskable)
+    for source,dest in [('pwa/manifest.webmanifest','manifest.webmanifest'),('NOTICE.txt','NOTICE.txt'),('LICENSE','LICENSE.txt'),('docs/credits.md','CREDITS.md')]:
+        shutil.copyfile(ROOT/source,out/dest)
+    worker=(ROOT/'pwa/sw.js').read_text(encoding='utf-8')
+    digest=hashlib.sha256(worker.encode())
+    for path in sorted([output,out/'manifest.webmanifest',out/'NOTICE.txt',out/'LICENSE.txt',out/'CREDITS.md',*icons.iterdir()]):digest.update(path.read_bytes())
+    (out/'sw.js').write_text(worker.replace('/*VERSION*/',digest.hexdigest()[:20]),encoding='utf-8')
 if __name__=='__main__':build(Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/'dist/index.html')

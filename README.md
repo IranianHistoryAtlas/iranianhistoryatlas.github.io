@@ -55,3 +55,9 @@ The compact compass-rosette brand opens a vertical navigation menu. Search, lang
 ## Chronology height and playback
 
 Drag the upper chronology grip up or down to reveal more rows without changing the year or horizontal zoom. Use Fit rows to reveal the network within the available screen space; scroll vertically for any remaining rows. Keyboard: focus the grip and use Up/Down (Shift for larger increments), Home or End. Double-click the grip to fit rows. For very broad time ranges, Show figures enables detailed records instead of the default summary view. Choose 1×, 2×, 3×, 4×, 5× or Adaptive next to Play. Fixed speeds show every year; Adaptive accelerates long periods while stopping at recorded milestones. Height and speed preferences are saved locally.
+
+## Install and attribution
+
+The hosted atlas is an installable progressive web app. Use the menu's **Install / add to home screen** option. On iOS/iPadOS use Safari's Share → Add to Home Screen. New launches start at the initial 500 BCE view; the explicit **Atlas home** action reloads that view while preserving display preferences. A running app may resume instead of launching anew, depending on the operating system. After successful online caching, the embedded atlas and its credits work offline. The standalone HTML remains usable without installation.
+
+Independent project by [Pouya Hosseini](https://drpouyahosseini.github.io/projects.html). See [NOTICE.txt](NOTICE.txt), [LICENSE](LICENSE) and [credits](docs/credits.md). The existing GPL-3.0 and CC BY 4.0 grants are preserved; they do not confer project endorsement or authorship.

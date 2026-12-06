@@ -238,3 +238,8 @@ html.resizing-timeline,html.resizing-timeline *{cursor:ns-resize!important;user-
 }
 
 #chart{scrollbar-gutter:stable}
+
+/* Match secondary navigation to the existing menu, including RTL and keyboard use. */
+#atlasMenu a{display:block;color:var(--ink);font-size:14px;text-decoration:none;text-align:start;padding:9px 10px;min-height:39px;border:1px solid transparent;border-radius:6px;overflow-wrap:anywhere;box-sizing:border-box}
+#atlasMenu a:hover,#atlasMenu a:focus-visible{border-color:var(--line);background:var(--soft)}
+#atlasMenu .atlas-copyright{font-size:11px;line-height:1.45;padding:3px 10px;color:var(--ink);opacity:.82}

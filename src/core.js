@@ -3,7 +3,7 @@ const {people,places,events,relationships,sources,periods,themes=[]}=DATA;
 const records=[...people,...places,...events,...periods,...themes], byId=Object.fromEntries(records.map(r=>[r.id,r]));
 const pref=(key,defaultValue)=>{try{return localStorage.getItem('atlas-'+key)??defaultValue}catch{return defaultValue}};
 function remember(key,value){try{localStorage.setItem('atlas-'+key,value)}catch{}}
-let lang=pref('language','en'),year=-500,span=130,category='all',mode='gene',focusPlace=null,timer=null;
+let lang=pref('language','en')==='fa'?'fa':'en',year=-500,span=130,category='all',mode='gene',focusPlace=null,timer=null;
 let layers={cities:true,borders:true,modern:false,relief:true,events:true,life:true,periods:true,figures:true,kin:true,archaeology:true,heritage:true,route:false,admin:false,regional:true,battle:true,hydrology:true,migration:false,campaign:false,evidence:false};
 const FIRST=periods[0].start,LAST=periods.at(-1).end;
 const ordinal=n=>n<0?n:n-1;

@@ -1,0 +1,24 @@
+Iranian History Atlas · اطلس تاریخ ایران
+Independent project by Pouya Hosseini
+https://drpouyahosseini.github.io/projects.html
+Canonical atlas: https://persianmusicscales.github.io/iranian-history-atlas/
+
+Copyright © 2026 Pouya Hosseini, to the extent of his copyrightable original contributions.
+Other contributors and third-party rights holders retain their respective rights.
+
+Original application code: GNU GPL version 3 (see LICENSE.txt).
+Original bilingual editorial prose: Creative Commons Attribution 4.0 International
+(https://creativecommons.org/licenses/by/4.0/). Attribute the Iranian History Atlas
+contributors and identify changes. Preserve existing source and author credits.
+Modified Historical Basemaps: GPL-3.0; André Ourednik and contributors.
+Natural Earth physical layers: public domain. Cleveland Museum collection images:
+CC0 as documented in the source records. See CREDITS.md for further source details.
+
+No claim is made to exclusive ownership of historical facts, general ideas,
+public-domain assets or third-party contributions. Existing licenses continue to
+apply, including for previously distributed versions. Nothing in this notice
+limits rights granted by those licenses or applicable law.
+
+The atlas identity identifies this independent project. Do not falsely imply
+authorship, official status or endorsement. Rights not granted under the
+applicable licenses or otherwise required by law are reserved to their holders.
