@@ -6,15 +6,15 @@
   <div class="plate">
     <div id="mapPane">
       <svg id="map" role="group" tabindex="0"></svg>
-      <div class="maphead"><div class="mapHeading"><button id="layers"></button><span id="borderDate" hidden></span></div><span class="compass" aria-hidden="true">N<br>✦</span></div>
+      <div class="maphead"><div class="mapHeading"><button id="layers"></button><button id="compare"></button><span id="borderDate" hidden></span><span id="comparisonDate" hidden></span></div><span class="compass" aria-hidden="true">N<br>✦</span></div>
       <div class="maptools"><button id="mplus">+</button><button id="mminus">−</button><button id="reset">⌖</button><button id="expandMap">⛶</button></div>
     </div>
     <div id="timePane">
       <div class="mapDate" dir="ltr"><button class="yearStep" id="earlier">‹</button><button id="editYear"><span id="year"></span> <small id="era"></small><span class="chevron" aria-hidden="true">⌄</span></button><button class="yearStep" id="later">›</button></div>
       <div id="chart" tabindex="0" role="group" dir="ltr"></div>
-      <div class="toolshelf"><div class="tabs"><button id="gene"></button><button id="succession"></button><button id="clearBranch" hidden></button></div><div class="controls"><button id="play"></button><button id="tminus">−</button><button id="tplus">+</button><select id="category"></select></div></div>
+      <div class="toolshelf"><div class="tabs"><button id="gene"></button><button id="succession"></button><button id="clearBranch" hidden></button><button id="toggleTimeline"></button></div><div class="controls"><button id="play"></button><button id="tminus">−</button><button id="tplus">+</button><select id="category"></select></div></div>
       <div class="timelinefoot"><span id="lineLegend"></span><span id="dragHint"></span></div>
     </div>
   </div>
-  <aside id="contextPane"><details id="contextDetails" open><summary><span class="eyebrow" id="contextLabel"></span><h2 id="who"></h2></summary><div class="contextBody"><p id="desc"></p><button class="more" id="openProfile"></button><hr><div class="eyebrow" id="eventLabel"></div><button id="nearEvent"></button><hr><div class="eyebrow" id="legendTitle"></div><div id="legend"></div></div></details></aside>
+  <aside id="contextPane"><details id="contextDetails" open><summary><span class="eyebrow" id="contextLabel"></span><h2 id="who"></h2></summary><div class="contextBody"><p id="desc"></p><button class="more" id="openProfile"></button><hr><div class="eyebrow" id="eventLabel"></div><button id="nearEvent"></button><hr><div class="eyebrow" id="legendTitle"></div><div id="legend"></div><hr><div class="eyebrow" id="relatedLabel"></div><div id="relatedMap"></div></div></details></aside>
 <dialog id="modal"><div class="dialogtop"><span class="eyebrow" id="dialogKind"></span><button id="close" aria-label="Close">×</button></div><article id="body"></article></dialog></section></main><script>/*DATA*/</script><script>/*APP*/</script></html>
