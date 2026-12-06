@@ -27,6 +27,8 @@ function updatePlaybackControls(){
  play.textContent=timer!==null?tr('Ⅱ Pause','Ⅱ مکث'):tr('▷ Play','▷ پخش');
  play.setAttribute('aria-pressed',String(timer!==null));
  speed.value=playSpeed;
+ $('mobilePlay').textContent=timer!==null?tr('Ⅱ Pause','Ⅱ مکث'):tr('▷ Play','▷ پخش');
+ $('mobilePlay').setAttribute('aria-pressed',String(timer!==null));$('mobileSpeed').value=playSpeed;
  rate.textContent=playSpeed==='adaptive'?tr('Up to ','تا ')+number(playbackStride())+tr(' yr/step',' سال/گام'):'';
  rate.hidden=playSpeed!=='adaptive';
 }
@@ -35,9 +37,11 @@ function renderPlaybackControls(){
  if(speed.dataset.language!==lang){
   speed.innerHTML=options.map(([id,label])=>'<option value="'+id+'">'+label+'</option>').join('');
   speed.dataset.language=lang;
+  $('mobileSpeed').innerHTML=speed.innerHTML;
  }
  speed.title=tr('Fixed speeds advance every year. Adaptive accelerates long periods and pauses on recorded milestones.','سرعت‌های ثابت سال‌به‌سال هستند؛ حالت تطبیقی در دوره‌های طولانی سریع‌تر است و بر نقاط عطف ثبت‌شده مکث می‌کند.');
  speed.setAttribute('aria-label',tr('Playback speed','سرعت پخش'));
+ $('mobileSpeed').setAttribute('aria-label',speed.getAttribute('aria-label'));$('mobileSpeed').title=speed.title;$('mobilePlayback').setAttribute('aria-label',tr('Timeline playback and sound','پخش گاه‌شمار و صدا'));
  updatePlaybackControls();
 }
 function schedulePlayback(){
@@ -65,7 +69,7 @@ function timelineMaxHeight(){
  const mobile=mobileLayout.matches;
  const controls=$('timePane').querySelector('.toolshelf').offsetHeight;
  const footer=$('timePane').querySelector('.timelinefoot').offsetHeight;
- return Math.max(95,Math.floor(atlas.bottom-hud.bottom-controls-footer-$('timelineResize').parentElement.offsetHeight-(mobile?165:205)));
+ return Math.max(95,Math.floor(atlas.bottom-hud.bottom-controls-footer-$('timelineResize').parentElement.offsetHeight-(mobile?205:205)));
 }
 function syncTimelineHeight(){
  const max=timelineMaxHeight(),actual=Math.round(clamp(timelineHeight,95,max)),style=document.documentElement.style;
@@ -129,6 +133,7 @@ resizeHandle.addEventListener('keydown',e=>{
 $('fitRows').onclick=fitTimelineRows;
 $('wideFigures').onclick=()=>{showWideFigures=!showWideFigures;renderTimeline();if(showWideFigures)fitTimelineRows()};
 $('playSpeed').onchange=e=>changePlaybackSpeed(e.target.value);
+$('mobilePlay').onclick=togglePlayback;$('mobileSpeed').onchange=e=>changePlaybackSpeed(e.target.value);
 
 function renderTimeline(){
  const w=Math.max(1,$('chart').clientWidth),origin=ordinal(year)-span/2,left=historical(Math.floor(origin)),right=historical(Math.ceil(origin+span)),x=n=>(ordinal(n)-origin)*w/span;

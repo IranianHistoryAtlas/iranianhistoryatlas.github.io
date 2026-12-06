@@ -12,7 +12,7 @@ server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,dire
 threading.Thread(target=server.serve_forever,daemon=True).start()
 try:
     with sync_playwright() as pw:
-        browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM') or None,args=['--no-sandbox'])
+        browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM') or None,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
         for width in (390,1380):
             page=browser.new_page(viewport={'width':width,'height':844},has_touch=width<500)
             requests=[];errors=[]
@@ -26,20 +26,22 @@ try:
             page.goto(f'http://127.0.0.1:{server.server_port}/')
             page.locator('#menuToggle').click()
             toggle=page.locator('#ambientToggle')
-            assert not any('/audio/ambient.mp3' in u for u in requests)
+            page.wait_for_function('window.testAmbient && !testAmbient.paused && testAmbient.currentTime>0',timeout=20000)
             if not asset.exists():
                 assert toggle.is_hidden()
                 assert not errors,errors
                 page.close()
                 continue
             assert (ROOT/'dist/audio/ambient.mp3').read_bytes()==asset.read_bytes()
-            assert toggle.is_visible() and toggle.get_attribute('aria-pressed')=='false'
-            toggle.click()
-            page.wait_for_function('window.testAmbient && !testAmbient.paused && testAmbient.currentTime>0',timeout=20000)
+            assert toggle.is_visible() and toggle.get_attribute('aria-pressed')=='true'
             assert page.evaluate('testAmbient.loop')
             assert any('/audio/ambient.mp3' in u for u in requests)
             assert toggle.get_attribute('aria-pressed')=='true'
-            toggle.click()
+            if width<500:
+                page.locator('#menuToggle').click()
+                page.locator('#mobileSound').click()
+                page.locator('#menuToggle').click()
+            else:toggle.click()
             assert page.evaluate('testAmbient.paused')
             assert toggle.get_attribute('aria-pressed')=='false'
             page.locator('#language').click()
@@ -48,6 +50,10 @@ try:
             page.reload()
             page.locator('#menuToggle').click()
             assert toggle.get_attribute('aria-pressed')=='false'
+            assert page.evaluate('!window.testAmbient || testAmbient.paused')
+            toggle.click()
+            page.wait_for_function('window.testAmbient && !testAmbient.paused && testAmbient.currentTime>0',timeout=20000)
+            toggle.click()
             assert not errors,errors
             page.close()
         browser.close()

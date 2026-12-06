@@ -13,6 +13,7 @@ function render(){
  $('browseLabel').textContent=tr('Explore a period','انتخاب دوره');
  $('mobileRail').setAttribute('aria-label',tr('Map shortcuts','میان‌برهای نقشه'));
  for(const [id,en,fa,labelEn,labelFa] of [['mobileContext','Rulers and historical context','فرمانروایان و زمینهٔ تاریخی','Rulers','فرمانروایان'],['mobileLegend','Map key','راهنمای نقشه','Key','راهنما'],['mobileTools','Map controls and layers','کنترل‌ها و لایه‌های نقشه','Tools','ابزار']]){$(id).setAttribute('aria-label',tr(en,fa));$(id).title=tr(en,fa);$(id+'Label').textContent=tr(labelEn,labelFa)}
+ $('mobileMoreContext').textContent=tr('Events & context','رویدادها و زمینهٔ تاریخی');
  $('mobileContextClose').setAttribute('aria-label',tr('Close panel','بستن پنل'));updateMobileTimelineLabel();
  $('browse').innerHTML=periods.map(p=>'<option value="'+p.id+'" '+(p===period?'selected':'')+'>'+local(p.name)+' · '+date(p.start)+'</option>').join('');
  $('whole').textContent=tr('Whole timeline','تمام گاه‌شمار');
@@ -35,6 +36,11 @@ function render(){
   $('contextLabel').textContent=tr('Rulers & political leaders','فرمانروایان و رهبران سیاسی');
   if(rulers.length>1)$('desc').textContent=tr('These recorded terms include the selected year. Open a profile to explore succession and regional rule.','دورهٔ فرمانروایی این افراد سال انتخابی را در بر می‌گیرد. برای بررسی جانشینی و قلمرو، زندگی‌نامه را باز کنید.');
  }
+ const rulerRecords=rulers.length?rulers:[period];
+ const chip=$('mobileRulerName');chip.textContent=local(rulerRecords[0].name)+(rulerRecords.length>1?' +'+number(rulerRecords.length-1):'');
+ chip.title=rulerRecords.map(p=>local(p.name)).join(' / ');chip.setAttribute('aria-label',tr('Explore: ','بررسی: ')+chip.title);
+ const list=$('mobileRulerList');const signature=lang+'|'+rulerRecords.map(p=>p.id).join('|');
+ if(list.dataset.records!==signature){list.replaceChildren(...rulerRecords.map(p=>{const b=document.createElement('button');b.type='button';b.textContent=local(p.name)+' ›';b.onclick=()=>openRecord(p.id,false);return b}));list.dataset.records=signature}
  const ev=[...events].filter(e=>category==='all'||category===e.category).sort((a,b)=>Math.abs(a.year-year)-Math.abs(b.year-year))[0];
  $('nearEvent').textContent=ev?date(ev.year)+' · '+local(ev.name):tr('No matching event','رویداد مرتبطی نیست');$('nearEvent').onclick=ev?()=>openRecord(ev.id):null;
  const connected=[...events.filter(e=>e.year===year&&(category==='all'||category===e.category)),...themes.filter(t=>inside(year,[t.start,t.end])&&layers[t.type])];
@@ -185,7 +191,9 @@ function setMobilePanel(next){
  mobilePanel=mobileLayout.matches?next:null;
  const atlas=$('atlas');
  if(mobilePanel)atlas.dataset.mobilePanel=mobilePanel;else delete atlas.dataset.mobilePanel;
+ delete atlas.dataset.moreContext;$('mobileMoreContext').setAttribute('aria-expanded','false');
  for(const [name,id] of [['context','mobileContext'],['legend','mobileLegend'],['tools','mobileTools']])$(id).setAttribute('aria-expanded',String(mobilePanel===name));
+ $('mobileRulerName').setAttribute('aria-expanded',String(mobilePanel==='context'));
  if(mobileLayout.matches)$('contextDetails').open=mobilePanel==='context'||mobilePanel==='legend';
 }
 function updateMobileTimelineLabel(){
@@ -204,8 +212,10 @@ function setMobileTimeline(open){
  render();scheduleWorkspace();
 }
 for(const [name,id] of [['context','mobileContext'],['legend','mobileLegend'],['tools','mobileTools']]){
- $(id).onclick=()=>{toggleMenu(false);if($('modal').open&&$('modal').classList.contains('record-dock'))$('modal').close();setMobilePanel(mobilePanel===name?null:name)};
+ $(id).onclick=()=>{toggleMenu(false);if($('modal').open&&$('modal').classList.contains('record-dock'))$('modal').close();const next=mobilePanel===name?null:name;if(next&&next!=='tools'&&!$('timePane').classList.contains('mobile-timeline-closed'))setMobileTimeline(false);setMobilePanel(next)};
 }
+$('mobileRulerName').onclick=()=>$('mobileContext').click();
+$('mobileMoreContext').onclick=()=>{const a=$('atlas'),open=a.dataset.moreContext!=='true';if(open)a.dataset.moreContext='true';else delete a.dataset.moreContext;$('mobileMoreContext').setAttribute('aria-expanded',String(open))};
 $('mobileContextClose').onclick=()=>{const id=mobilePanel==='legend'?'mobileLegend':'mobileContext';setMobilePanel(null);$(id).focus()};
 $('mobileTimeline').onclick=()=>{setMobilePanel(null);setMobileTimeline($('timePane').classList.contains('mobile-timeline-closed'))};
 $('contextDetails').addEventListener('toggle',()=>{if(mobileLayout.matches&&mobilePanel==='context'&&!$('contextDetails').open)setMobilePanel(null)});
