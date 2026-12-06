@@ -11,7 +11,9 @@ with sync_playwright() as pw:
     page.on('pageerror',lambda e: errors.append(str(e)))
     page.goto((ROOT/'dist/index.html').as_uri())
     assert page.locator('#year').inner_text()=='500'
-    assert page.locator('#map [data-record]').count()>=5 and 'Approx.' in page.locator('#legend').inner_text()
+    page.wait_for_function("document.querySelectorAll('#map [data-record]').length >= 5")
+    assert 'Approx.' in page.locator('#legend').text_content(), (width, page.locator('#legend').text_content(), errors)
+    print(f'Initial map and catalogue rendered at {width}px', flush=True)
     map_box=page.locator('#map').bounding_box()
     chart_box=page.locator('#chart').bounding_box()
     assert map_box['y'] < chart_box['y'] and map_box['y']+map_box['height'] >= chart_box['y']+chart_box['height']
