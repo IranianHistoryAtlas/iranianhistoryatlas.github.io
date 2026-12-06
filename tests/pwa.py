@@ -24,6 +24,10 @@ with TemporaryDirectory() as temp:
                 page.on('pageerror',lambda e: errors.append(str(e)))
                 page.goto(base)
                 assert page.locator('#year').inner_text()=='500'
+                icon=page.request.get(base+'icons/icon.svg')
+                assert icon.ok and 'iranAtlasMap' in icon.text()
+                assert page.locator('.atlas-logo #iranAtlasMap').count()==1
+                assert 'iranAtlasMap' in page.evaluate("decodeURIComponent(document.querySelector('link[rel=icon]').href)")
                 manifest=page.request.get(base+'manifest.webmanifest')
                 assert manifest.ok
                 data=manifest.json()

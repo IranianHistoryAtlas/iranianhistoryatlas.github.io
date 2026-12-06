@@ -5,6 +5,7 @@ import json
 import sys
 import hashlib
 import shutil
+from urllib.parse import quote
 from icons import png_icon
 ROOT=Path(__file__).resolve().parents[1]
 def datasets(folder):
@@ -25,6 +26,8 @@ def build(output):
     scripts=['src/core.js','src/map/map.js','src/timeline/timeline.js','src/app.js']
     template=(ROOT/'index.template.html').read_text()
     html=template.replace('/*STYLE*/',(ROOT/'styles/atlas.css').read_text()).replace('/*DATA*/',encoded).replace('/*APP*/','\n'.join((ROOT/i).read_text() for i in scripts))
+    icon=(ROOT/'pwa/icon.svg').read_text(encoding='utf-8').strip()
+    html=html.replace('/*ICON_DATA*/','data:image/svg+xml,'+quote(icon,safe='')).replace('/*BRAND_ICON*/',icon.replace('<svg ', '<svg class="atlas-logo" aria-hidden="true" ',1))
     output.parent.mkdir(exist_ok=True,parents=True)
     html=html.replace('/*PWA*/',(ROOT/'pwa/client.js').read_text(encoding='utf-8'))
     ambient=ROOT/'audio'/'ambient.mp3'

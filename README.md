@@ -75,3 +75,7 @@ On phones, the atlas begins with a nearly full-screen map. The compact logo open
 ## Address migration
 
 The official website is https://iranianhistoryatlas.github.io/. The repository was transferred to its own organization with its development history intact. An installed PWA from the former domain cannot be transferred automatically between origins; reinstall it from the official website. Language, appearance and other local preferences may need to be selected again. All existing licenses remain in force.
+
+## Visual identity
+
+The map-and-timeline mark combines a simplified present-day Iran outline (Natural Earth, public domain) with abstract historical layers and a chronological axis. It does not represent a particular dynasty, historical frontier or political emblem. The SVG is the shared source for the inline brand and favicon; platform PNGs use the matching geometry.
