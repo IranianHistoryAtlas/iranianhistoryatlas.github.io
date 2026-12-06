@@ -439,5 +439,194 @@
     "sources": [
       "hot"
     ]
+  },
+  {
+    "id": "mardavij-succession-voshmgir",
+    "a": "mardavij",
+    "b": "voshmgir",
+    "kind": "succession",
+    "sources": [
+      "ziyar"
+    ]
+  },
+  {
+    "id": "sebuk-succession-mahmud",
+    "a": "sebuk",
+    "b": "mahmud",
+    "kind": "succession",
+    "sources": [
+      "ghaz"
+    ]
+  },
+  {
+    "id": "mahmud-succession-masud1",
+    "a": "mahmud",
+    "b": "masud1",
+    "kind": "succession",
+    "sources": [
+      "ghaz"
+    ]
+  },
+  {
+    "id": "ghazan-succession-oljaytu",
+    "a": "ghazan",
+    "b": "oljaytu",
+    "kind": "succession",
+    "sources": [
+      "ilkhan"
+    ]
+  },
+  {
+    "id": "oljaytu-succession-abu-said",
+    "a": "oljaytu",
+    "b": "abu-said",
+    "kind": "succession",
+    "sources": [
+      "ilkhan"
+    ]
+  },
+  {
+    "id": "abbas-succession-shah-safi",
+    "a": "abbas",
+    "b": "shah-safi",
+    "kind": "succession",
+    "sources": [
+      "safavid"
+    ]
+  },
+  {
+    "id": "shah-safi-succession-abbas2",
+    "a": "shah-safi",
+    "b": "abbas2",
+    "kind": "succession",
+    "sources": [
+      "safavid"
+    ]
+  },
+  {
+    "id": "abbas2-succession-soleyman1",
+    "a": "abbas2",
+    "b": "soleyman1",
+    "kind": "succession",
+    "sources": [
+      "safavid"
+    ]
+  },
+  {
+    "id": "soleyman1-succession-soltan-hoseyn",
+    "a": "soleyman1",
+    "b": "soltan-hoseyn",
+    "kind": "succession",
+    "sources": [
+      "safavid"
+    ]
+  },
+  {
+    "id": "fath-succession-mohammad-qajar",
+    "a": "fath",
+    "b": "mohammad-qajar",
+    "kind": "succession",
+    "sources": [
+      "qajarChron"
+    ]
+  },
+  {
+    "id": "mohammad-qajar-succession-naser-qajar",
+    "a": "mohammad-qajar",
+    "b": "naser-qajar",
+    "kind": "succession",
+    "sources": [
+      "qajarChron"
+    ]
+  },
+  {
+    "id": "naser-qajar-succession-mozaffar",
+    "a": "naser-qajar",
+    "b": "mozaffar",
+    "kind": "succession",
+    "sources": [
+      "qajarChron"
+    ]
+  },
+  {
+    "id": "voshmgir-parent-qabus",
+    "a": "voshmgir",
+    "b": "qabus",
+    "kind": "parent",
+    "sources": [
+      "ziyar"
+    ]
+  },
+  {
+    "id": "sebuk-parent-mahmud",
+    "a": "sebuk",
+    "b": "mahmud",
+    "kind": "parent",
+    "sources": [
+      "ghaz"
+    ]
+  },
+  {
+    "id": "mahmud-parent-masud1",
+    "a": "mahmud",
+    "b": "masud1",
+    "kind": "parent",
+    "sources": [
+      "ghaz"
+    ]
+  },
+  {
+    "id": "oljaytu-parent-abu-said",
+    "a": "oljaytu",
+    "b": "abu-said",
+    "kind": "parent",
+    "sources": [
+      "ilkhan"
+    ]
+  },
+  {
+    "id": "shah-safi-parent-abbas2",
+    "a": "shah-safi",
+    "b": "abbas2",
+    "kind": "parent",
+    "sources": [
+      "safavid"
+    ]
+  },
+  {
+    "id": "abbas2-parent-soleyman1",
+    "a": "abbas2",
+    "b": "soleyman1",
+    "kind": "parent",
+    "sources": [
+      "safavid"
+    ]
+  },
+  {
+    "id": "soleyman1-parent-soltan-hoseyn",
+    "a": "soleyman1",
+    "b": "soltan-hoseyn",
+    "kind": "parent",
+    "sources": [
+      "safavid"
+    ]
+  },
+  {
+    "id": "mohammad-qajar-parent-naser-qajar",
+    "a": "mohammad-qajar",
+    "b": "naser-qajar",
+    "kind": "parent",
+    "sources": [
+      "qajarChron"
+    ]
+  },
+  {
+    "id": "naser-qajar-parent-mozaffar",
+    "a": "naser-qajar",
+    "b": "mozaffar",
+    "kind": "parent",
+    "sources": [
+      "qajarChron"
+    ]
   }
 ]
