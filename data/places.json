@@ -30,7 +30,8 @@
       ]
     ],
     "end": -330,
-    "region": "susiana"
+    "region": "susiana",
+    "type": "city"
   },
   {
     "id": "persepolis",
@@ -62,7 +63,8 @@
       ]
     ],
     "end": -330,
-    "region": "plateau"
+    "region": "plateau",
+    "type": "city"
   },
   {
     "id": "babylon",
@@ -104,7 +106,8 @@
       ]
     ],
     "end": -330,
-    "region": "mesop"
+    "region": "mesop",
+    "type": "city"
   },
   {
     "id": "memphis",
@@ -161,7 +164,8 @@
       ]
     ],
     "end": -330,
-    "region": "nile"
+    "region": "nile",
+    "type": "city"
   },
   {
     "id": "ecbatana",
@@ -193,7 +197,8 @@
       ]
     ],
     "end": -330,
-    "region": "zagros"
+    "region": "zagros",
+    "type": "city"
   },
   {
     "id": "ganj",
@@ -217,7 +222,8 @@
       "early",
       "neo"
     ],
-    "region": "zagros"
+    "region": "zagros",
+    "type": "archaeology"
   },
   {
     "id": "burnt",
@@ -240,7 +246,8 @@
     "sources": [
       "sokhta"
     ],
-    "region": "east"
+    "region": "east",
+    "type": "archaeology"
   },
   {
     "id": "dur",
@@ -263,7 +270,8 @@
     "sources": [
       "ziggurat"
     ],
-    "region": "susiana"
+    "region": "susiana",
+    "type": "archaeology"
   },
   {
     "id": "ctes",
@@ -299,7 +307,8 @@
         637
       ]
     ],
-    "region": "mesop"
+    "region": "mesop",
+    "type": "city"
   },
   {
     "id": "baghdad",
@@ -338,7 +347,8 @@
         1258
       ]
     ],
-    "region": "mesop"
+    "region": "mesop",
+    "type": "city"
   },
   {
     "id": "bukhara",
@@ -373,7 +383,8 @@
         999
       ]
     ],
-    "region": "east"
+    "region": "east",
+    "type": "city"
   },
   {
     "id": "tus",
@@ -396,7 +407,8 @@
     "sources": [
       "epic"
     ],
-    "region": "east"
+    "region": "east",
+    "type": "city"
   },
   {
     "id": "ghazna",
@@ -431,7 +443,8 @@
         1150
       ]
     ],
-    "region": "east"
+    "region": "east",
+    "type": "city"
   },
   {
     "id": "maragha",
@@ -466,7 +479,8 @@
         1265
       ]
     ],
-    "region": "plateau"
+    "region": "plateau",
+    "type": "city"
   },
   {
     "id": "herat",
@@ -501,7 +515,8 @@
         1447
       ]
     ],
-    "region": "east"
+    "region": "east",
+    "type": "city"
   },
   {
     "id": "tabriz",
@@ -537,7 +552,8 @@
         1548
       ]
     ],
-    "region": "plateau"
+    "region": "plateau",
+    "type": "city"
   },
   {
     "id": "isfahan",
@@ -583,7 +599,8 @@
         1729
       ]
     ],
-    "region": "plateau"
+    "region": "plateau",
+    "type": "city"
   },
   {
     "id": "shiraz",
@@ -618,7 +635,8 @@
         1779
       ]
     ],
-    "region": "plateau"
+    "region": "plateau",
+    "type": "city"
   },
   {
     "id": "tehran",
@@ -664,7 +682,8 @@
         2026
       ]
     ],
-    "region": "plateau"
+    "region": "plateau",
+    "type": "city"
   },
   {
     "id": "nishapur",
@@ -687,7 +706,8 @@
     "sources": [
       "islam"
     ],
-    "region": "east"
+    "region": "east",
+    "type": "city"
   },
   {
     "id": "khorr",
@@ -710,7 +730,8 @@
     "sources": [
       "khorr"
     ],
-    "region": "zagros"
+    "region": "zagros",
+    "type": "archaeology"
   },
   {
     "id": "zarzi",
@@ -734,6 +755,268 @@
       "zarzi",
       "obsidian"
     ],
+    "region": "zagros",
+    "type": "archaeology"
+  },
+  {
+    "id": "pasargadae",
+    "name": [
+      "Pasargadae",
+      "پاسارگاد"
+    ],
+    "coord": [
+      53.167,
+      30.194
+    ],
+    "start": -550,
+    "end": 2026,
+    "royal": null,
+    "control": [],
+    "type": "heritage",
+    "bio": [
+      "Royal complex associated with Cyrus II, including his tomb and garden remains. Display begins approximately with the early empire; later visibility denotes surviving heritage.",
+      "مجموعهٔ شاهی وابسته به کوروش بزرگ، شامل آرامگاه و بقایای باغ‌ها. آغاز نمایش تقریبی است و نمایش در دوره‌های بعد به معنای بقای میراث است."
+    ],
+    "sources": [
+      "pasargadae",
+      "pasargadaeMap"
+    ],
+    "region": "plateau",
+    "seats": [
+      [
+        -550,
+        -522
+      ]
+    ]
+  },
+  {
+    "id": "bisotun",
+    "name": [
+      "Bisotun",
+      "بیستون"
+    ],
+    "coord": [
+      47.435,
+      34.388
+    ],
+    "start": -521,
+    "end": 2026,
+    "royal": null,
+    "control": [],
+    "type": "heritage",
+    "bio": [
+      "Darius I commissioned a multilingual royal inscription and relief here. The monument provides a major primary source for the early Achaemenid period.",
+      "داریوش یکم دستور ساخت نقش‌برجسته و کتیبهٔ چندزبانهٔ شاهی را در اینجا داد. این اثر از منابع دست‌اول مهم دورهٔ آغازین هخامنشی است."
+    ],
+    "sources": [
+      "bisotun",
+      "bisotunMap"
+    ],
     "region": "zagros"
+  },
+  {
+    "id": "firuzabad",
+    "name": [
+      "Ardashir Khurreh, Firuzabad",
+      "اردشیرخوره، فیروزآباد"
+    ],
+    "coord": [
+      52.533,
+      28.852
+    ],
+    "start": 224,
+    "end": 2026,
+    "royal": null,
+    "control": [],
+    "type": "archaeology",
+    "bio": [
+      "Circular urban complex associated with Ardashir I and early Sasanian state formation. The start of this display interval is approximate.",
+      "مجموعهٔ شهری مدور وابسته به اردشیر یکم و شکل‌گیری دولت ساسانی؛ آغاز بازهٔ نمایش تقریبی است."
+    ],
+    "sources": [
+      "farsSites",
+      "farsMap"
+    ],
+    "region": "plateau"
+  },
+  {
+    "id": "bishapur",
+    "name": [
+      "Bishapur",
+      "بیشاپور"
+    ],
+    "coord": [
+      51.57,
+      29.777
+    ],
+    "start": 250,
+    "end": 2026,
+    "royal": null,
+    "control": [],
+    "type": "archaeology",
+    "bio": [
+      "Sasanian urban and monumental remains associated with Shapur I. The display start is a rounded third-century date.",
+      "بقایای شهری و یادمانی ساسانی وابسته به شاپور یکم؛ تاریخ آغاز نمایش تقریبی و مربوط به سدهٔ سوم میلادی است."
+    ],
+    "sources": [
+      "farsSites",
+      "farsMap"
+    ],
+    "region": "plateau"
+  },
+  {
+    "id": "takht-soleyman",
+    "name": [
+      "Takht-e Soleyman",
+      "تخت سلیمان"
+    ],
+    "coord": [
+      47.235,
+      36.604
+    ],
+    "start": 500,
+    "end": 2026,
+    "royal": null,
+    "control": [],
+    "type": "heritage",
+    "bio": [
+      "A major Sasanian religious complex later reused and rebuilt in the Ilkhanid period. The display begins at an approximate sixth-century reference.",
+      "مجموعهٔ مذهبی مهم ساسانی که در دورهٔ ایلخانی بازسازی و استفاده شد. آغاز نمایش، مرجع تقریبی سدهٔ ششم است."
+    ],
+    "sources": [
+      "takht",
+      "takhtMap"
+    ],
+    "region": "plateau"
+  },
+  {
+    "id": "gonbad-qabus",
+    "name": [
+      "Gonbad-e Qabus",
+      "گنبد قابوس"
+    ],
+    "coord": [
+      55.169,
+      37.258
+    ],
+    "start": 1006,
+    "end": 2026,
+    "royal": null,
+    "control": [],
+    "type": "heritage",
+    "bio": [
+      "Brick tower constructed for the Ziyarid ruler Qabus, an important monument of medieval Iranian architecture.",
+      "برج آجری ساخته‌شده برای قابوس فرمانروای زیاری و از بناهای مهم معماری ایران در قرون میانه."
+    ],
+    "sources": [
+      "gonbad",
+      "gonbadMap"
+    ],
+    "region": "plateau"
+  },
+  {
+    "id": "soltaniyeh",
+    "name": [
+      "Soltaniyeh",
+      "سلطانیه"
+    ],
+    "coord": [
+      48.796,
+      36.434
+    ],
+    "start": 1302,
+    "end": 2026,
+    "royal": null,
+    "control": [],
+    "type": "heritage",
+    "bio": [
+      "Ilkhanid capital and the site of Oljaytu’s mausoleum, built in 1302–1312. Display begins with the documented construction interval.",
+      "پایتخت ایلخانی و محل آرامگاه اولجایتو که در سال‌های ۱۳۰۲ تا ۱۳۱۲ ساخته شد. نمایش از آغاز بازهٔ مستند ساخت است."
+    ],
+    "sources": [
+      "solt",
+      "soltMap"
+    ],
+    "region": "plateau",
+    "seats": [
+      [
+        1304,
+        1316
+      ]
+    ]
+  },
+  {
+    "id": "bam-fort",
+    "name": [
+      "Bam citadel",
+      "ارگ بم"
+    ],
+    "coord": [
+      58.368,
+      29.117
+    ],
+    "start": 1000,
+    "end": 2026,
+    "royal": null,
+    "control": [],
+    "type": "heritage",
+    "bio": [
+      "Fortified settlement linked to caravan trade and earthen building traditions. The medieval display threshold is not a foundation date.",
+      "سکونتگاه مستحکم وابسته به تجارت کاروانی و سنت معماری خشتی؛ آستانهٔ نمایش قرون میانه به معنای تاریخ بنیان‌گذاری نیست."
+    ],
+    "sources": [
+      "bam",
+      "bamMap"
+    ],
+    "region": "plateau"
+  },
+  {
+    "id": "sardis",
+    "name": [
+      "Sardis",
+      "سارد"
+    ],
+    "coord": [
+      28.04,
+      38.49
+    ],
+    "start": -546,
+    "end": -330,
+    "royal": null,
+    "control": [],
+    "type": "city",
+    "bio": [
+      "Lydian center and western terminus of the documented Achaemenid royal road. Coordinate is a representative site location.",
+      "مرکز لیدی و پایانهٔ غربی راه شاهی هخامنشی؛ مختصات نشان‌دهندهٔ موقعیت تقریبی محوطه است."
+    ],
+    "sources": [
+      "royalRoad",
+      "satrapies"
+    ],
+    "region": "anatolia"
+  },
+  {
+    "id": "chaldiran-area",
+    "name": [
+      "Chaldiran region (approx.)",
+      "منطقهٔ چالدران (تقریبی)"
+    ],
+    "coord": [
+      44.8,
+      39.05
+    ],
+    "start": 1514,
+    "end": 1514,
+    "royal": null,
+    "control": [],
+    "type": "battle",
+    "bio": [
+      "Regional locator for the 1514 encounter near Khoy; the pin is not a surveyed battlefield coordinate.",
+      "نشانگر منطقه‌ای برای رویارویی سال ۱۵۱۴ نزدیک خوی؛ نقطه، مختصات دقیق میدان نبرد نیست."
+    ],
+    "sources": [
+      "chaldiran"
+    ],
+    "region": "plateau"
   }
 ]
