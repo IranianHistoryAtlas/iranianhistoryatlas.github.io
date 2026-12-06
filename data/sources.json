@@ -250,5 +250,45 @@
   "saffar": [
     "Iranica · Saffarids",
     "https://www.iranicaonline.org/articles/saffarids/"
+  ],
+  "biruni": [
+    "Iranica · Biruni, life",
+    "https://www.iranicaonline.org/articles/biruni-abu-rayhan-index/biruni-abu-rayhan-i-life/"
+  ],
+  "biruniDates": [
+    "Iranica · Biruni",
+    "https://www.iranicaonline.org/articles/biruni-abu-rayhan-index/"
+  ],
+  "saadi": [
+    "Iranica · Saʿdi",
+    "https://www.iranicaonline.org/articles/sadi-sirazi/"
+  ],
+  "hafez": [
+    "Iranica · Hafez",
+    "https://www.iranicaonline.org/articles/hafez/"
+  ],
+  "khayyam": [
+    "Iranica · Omar Khayyam as mathematician",
+    "https://www.iranicaonline.org/articles/khayyam-omar/khayyam-omar-xiv-as-mathematician/"
+  ],
+  "fortification": [
+    "Iranica · Persepolis Elamite tablets",
+    "https://www.iranicaonline.org/articles/persepolis-elamite-tablets/"
+  ],
+  "cylinder": [
+    "Metropolitan Museum · Cyrus Cylinder and ancient Persia",
+    "https://www.metmuseum.org/exhibitions/listings/2013/cyrus-cylinder"
+  ],
+  "cylinderText": [
+    "Iranica · Cyrus cylinder",
+    "https://www.iranicaonline.org/articles/cyrus-iv/"
+  ],
+  "alexander": [
+    "Iranica · Alexander the Great",
+    "https://www.iranicaonline.org/articles/alexander-the-great/"
+  ],
+  "seljukMovement": [
+    "Iranica · Chaghri Beg",
+    "https://www.iranicaonline.org/articles/cagri-beg-dawud-b/"
   ]
 }
