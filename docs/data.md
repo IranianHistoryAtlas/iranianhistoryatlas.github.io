@@ -33,3 +33,6 @@ neighbors.json contains independent stable polity identities, conventional exist
 
 ## Stage 4: map review controls
 A snapshot with excluded=true is omitted from both date resolution and comparison; its licensed geometry remains unchanged for future investigation. reviewNote and reviewSources document the specific conflict or restriction. map-snapshot-inventory.json records all 39 reference maps and their source feature labels; inventory-only is explicitly not independent validation. Transition guards reject cross-event extrapolation, not arbitrary mixing of borders. Modern neighboring-state bars are chronological context only; the atlas does not contain modern neighboring-state historical polygons.
+
+## Stage 5 release review
+Adaptive playback includes contextual relationship and territorial transition boundaries. The same resolved state is passed to the map and timeline during a full render; per-component redraws resolve the same current year. Map DOM exposes selected/reference year and reconstruction status. Source-review.json tracks targeted source-content checks separately from syntactic/source-key tests; unreviewed records remain explicitly identified. See docs/release-review.md for acceptance criteria and remaining blockers.

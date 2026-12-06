@@ -136,9 +136,11 @@ function declutterLabels(map,unit,frame){
   }
  }
 }
-function renderMap(){
+function renderMap(state=historicalStateAt(year,preferredPeriod)){
  const map=$('map');
- const reference=layers.borders?nearestTerritorialMap(year):null;
+ const reference=layers.borders?state.mapReference:null;
+ map.dataset.selectedYear=String(state.selectedYear);map.dataset.referenceYear=reference?String(reference.year):'';
+ map.dataset.reconstructionStatus=layers.borders?state.mapStatus:'disabled';
  const compareRef=comparisonYear!==null&&layers.borders?territorialMaps.find(s=>s.year===comparisonYear):null;
  const sig=currentFitSignature();
  // Manual exploration remains fixed within the current reconstruction; crossing a
@@ -228,6 +230,7 @@ function renderMap(){
  if(reference){items.push('<p class="mapnote">'+tr('Approx. extent','گسترهٔ تقریبی')+' · '+date(reference.year)+(reference.year!==year?' · '+tr('Different from selected year; not verified for this date.','متفاوت با سال انتخابی؛ برای این تاریخ تأیید نشده است.'):'')+'</p>');for(const name of new Set(mapPaths[reference.geometry].map(f=>f.name)))items.push(key('territory',local(entityLabel(name)),territoryColor(name,reference)))}
  if(compareRef)items.push(key('compare-line',tr('Comparison outline','خط مقایسه')+' · '+date(compareRef.year)));
  if(!reference&&layers.borders)items.push('<p class="mapnote">'+tr('Sites shown; no compatible dated political reconstruction for this year.','مکان‌ها نمایش داده شده‌اند؛ برای این سال بازسازی سیاسی تاریخ‌دار سازگار در دست نیست.')+'</p>');
+ if(reference?.reviewNote)items.push('<p class="mapnote">'+local(reference.reviewNote)+'</p>');
  if(layers.cities)items.push(key('capital',tr('Capital / royal center','پایتخت / مرکز شاهی')),key('city',tr('City / site','شهر / محوطه')));
  for(const k of keys)items.push(key('affiliation',local(DATA.polities[k].name),DATA.polities[k].color));
  if(layers.archaeology)items.push(key('archaeo-key',tr('Archaeological site','محوطهٔ باستان‌شناسی')));

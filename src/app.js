@@ -52,7 +52,7 @@ function render(){
  $('clearBranch').textContent=tr('Show all families','نمایش همهٔ خاندان‌ها');
  $('gene').setAttribute('aria-pressed',mode==='gene');$('succession').setAttribute('aria-pressed',mode!=='gene');
  $('lineLegend').textContent=(mode==='gene'?tr('━ Parent–child   ··· Marriage','━ والد و فرزند   ··· ازدواج'):tr('⇢ Political successor','⇢ جانشین سیاسی'))+tr('   |   Thick bar: reign   ·   Thin: lifespan   ·   ◆ Event','   |   ضخیم: پادشاهی   ·   نازک: طول عمر   ·   ◆ رویداد');
- renderMap();renderTimeline();
+ renderMap(state);renderTimeline(state);
 }
 function show(heading,html,dock=false){stop();if(mobileLayout.matches)setMobilePanel(null);panel=heading;const dialog=$('modal');if(dialog.open&&dialog.classList.contains('record-dock')!==dock)dialog.close();dialog.classList.toggle('record-dock',dock);$('dialogKind').textContent=heading;$('body').innerHTML=html;if(!dialog.open){if(dock)dialog.show();else dialog.showModal()}updatePlaybackControls();if(dock){if(mobileLayout.matches)setMobileTimeline(false);scheduleWorkspace()}}
 function refs(ids){return '<ul>'+ids.map(k=>'<li><a target="_blank" rel="noopener" href="'+sources[k][1]+'">'+sources[k][0]+'</a></li>').join('')+'</ul>'}
@@ -182,7 +182,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('atlasMenu').hid
 $('search').onclick=()=>{toggleMenu(false);searchPanel()};$('sources').onclick=()=>{toggleMenu(false);notes()};$('layers').onclick=layerPanel;
 $('close').onclick=()=>$('modal').close();
 $('modal').addEventListener('close',()=>{if(!$('modal').open&&$('modal').classList.contains('record-dock')){$('modal').classList.remove('record-dock');render();scheduleWorkspace()}});
-$('language').onclick=()=>{toggleMenu(false);lang=lang==='fa'?'en':'fa';remember('language',lang);render()};
+$('language').onclick=()=>{toggleMenu(false);lang=lang==='fa'?'en':'fa';remember('language',lang);const r=byId[selectedRecord];if($('modal').open&&$('modal').classList.contains('record-dock')&&neighbors.includes(r))openNeighbor(r);else render()};
 $('theme').onclick=()=>{remember('dark',document.documentElement.toggleAttribute('data-dark'));render();toggleMenu(false)};
 $('gene').onclick=()=>{mode='gene';render()};$('succession').onclick=()=>{mode='succession';render()};
 $('category').onchange=e=>{category=e.target.value;render()};

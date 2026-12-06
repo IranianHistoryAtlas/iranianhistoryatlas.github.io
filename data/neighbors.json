@@ -561,5 +561,31 @@
       "۱۹۹۱ سال گذار استقلال و ۲۰۲۶ حد پوشش اطلس است؛ بازه‌های سالانه روز دقیق گذار را نشان نمی‌دهند."
     ],
     "coverageEnd": true
+  },
+  {
+    "id": "neighbor-qarakhanid",
+    "name": [
+      "Qarakhanids",
+      "قراخانیان"
+    ],
+    "start": 990,
+    "end": 1213,
+    "color": "#818b56",
+    "region": "east",
+    "category": "dynasty",
+    "bio": [
+      "A Muslim Turkic dynasty in Central Asia. The Qarakhanids took Transoxiana as the Samanid state collapsed and contested the frontier with the Ghaznavids.",
+      "دودمانی ترک و مسلمان در آسیای میانه؛ قراخانیان هنگام فروپاشی سامانیان فرارود را به دست گرفتند و بر سر مرز با غزنویان منازعه داشتند."
+    ],
+    "sources": [
+      "qarakhanids",
+      "centralAsiaIslam"
+    ],
+    "mapNames": [],
+    "coverageStart": true,
+    "uncertainty": [
+      "990 is the start of this atlas's documented frontier coverage, not the dynasty's foundation. The eastern and western khanates ended separately; the western end is dated 1212–13. No polygon is provided.",
+      "۹۹۰ آغاز پوشش مستند مرزی در این اطلس است، نه تأسیس دودمان. خانات شرقی و غربی جداگانه پایان یافتند؛ پایان شاخهٔ غربی در ۱۲۱۲–۱۳ تاریخ‌گذاری شده است. چندضلعی قلمرو موجود نیست."
+    ]
   }
 ]

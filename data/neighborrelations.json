@@ -645,5 +645,55 @@
       "مرز زمینی مستند؛ بازهٔ سالانه به معنی هندسهٔ ثابت مرز در سراسر دوره نیست."
     ],
     "confidenceLevel": "high"
+  },
+  {
+    "id": "adj-saman-qarakhanid",
+    "iranianPolityId": "period-saman",
+    "neighboringPolityId": "neighbor-qarakhanid",
+    "validFrom": 990,
+    "validUntil": 999,
+    "relationshipType": "disputed-frontier",
+    "sources": [
+      "bogra",
+      "qarakhanids"
+    ],
+    "notes": [
+      "The Qarakhanids took Esfijab in 990 and temporarily occupied Bukhara in 992; the Samanid dominions were divided in 999.",
+      "قراخانیان در ۹۹۰ اسفیجاب و در ۹۹۲ موقتاً بخارا را گرفتند؛ قلمرو سامانی در ۹۹۹ تقسیم شد."
+    ],
+    "confidenceLevel": "high"
+  },
+  {
+    "id": "adj-ghaz-qarakhanid",
+    "iranianPolityId": "period-ghaz",
+    "neighboringPolityId": "neighbor-qarakhanid",
+    "validFrom": 999,
+    "validUntil": 1008,
+    "relationshipType": "disputed-frontier",
+    "sources": [
+      "qarakhanids",
+      "ghaz"
+    ],
+    "notes": [
+      "The division of Samanid territory in 999 and unsuccessful Qarakhanid attempts to take Khorasan in 1006 and 1008 document the contested Oxus frontier. This limited window does not assert an end to later interaction.",
+      "تقسیم قلمرو سامانی در ۹۹۹ و تلاش‌های ناکام قراخانیان برای تصرف خراسان در ۱۰۰۶ و ۱۰۰۸ مرز مورد منازعهٔ آمودریا را مستند می‌کنند. پایان این بازه به معنی پایان روابط بعدی نیست."
+    ],
+    "confidenceLevel": "high"
+  },
+  {
+    "id": "adj-khwar-qarakhanid",
+    "iranianPolityId": "period-khwar",
+    "neighboringPolityId": "neighbor-qarakhanid",
+    "validFrom": 1209,
+    "validUntil": 1213,
+    "relationshipType": "disputed-frontier",
+    "sources": [
+      "qarakhanids"
+    ],
+    "notes": [
+      "The Western Qarakhanid ruler surrendered in 1209–10; the Khwarazmshah took Transoxiana and ended the western khanate in 1212–13.",
+      "فرمانروای قراخانی غربی در ۱۲۰۹–۱۰ تسلیم شد؛ خوارزمشاه فرارود را تصرف کرد و در ۱۲۱۲–۱۳ به خانات غربی پایان داد."
+    ],
+    "confidenceLevel": "high"
   }
 ]

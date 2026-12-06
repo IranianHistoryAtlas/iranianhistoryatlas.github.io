@@ -134,3 +134,22 @@ class HistoricalData(unittest.TestCase):
             self.assertTrue(s.get('reviewSources') and set(s['reviewSources'])<=set(sources))
             self.assertTrue(len(s['reviewNote'])==2 and all(s['reviewNote']))
     self.assertEqual({s['year'] for s in load('snapshots') if s.get('excluded')},{1715,1815})
+
+ def test_release_source_and_inventory_integrity(self):
+    from urllib.parse import urlparse
+    sources=load('sources')
+    for key,value in sources.items():
+        self.assertTrue(len(value)==2 and value[0],key)
+        parsed=urlparse(value[1]);self.assertIn(parsed.scheme,('http','https'),key)
+        self.assertTrue(parsed.netloc,key)
+    for dataset in ['people','events','places','periods','themes','neighbors','neighborrelations','maptransitions','snapshots','relationships']:
+        for record in load(dataset):
+            self.assertTrue(record.get('sources') and set(record['sources'])<=set(sources),(dataset,record.get('id')))
+    inventory=json.loads((ROOT/'docs/map-snapshot-inventory.json').read_text())['snapshots']
+    self.assertEqual(len(inventory),39)
+    self.assertEqual({s['id'] for s in inventory},{s['id'] for s in load('snapshots')})
+    for s in load('snapshots'):
+        item=next(i for i in inventory if i['id']==s['id'])
+        self.assertEqual(item['referenceYear'],s['year'])
+        self.assertEqual(item['valid'],s['valid'])
+        self.assertEqual(item['status']=='withheld',bool(s.get('excluded')))

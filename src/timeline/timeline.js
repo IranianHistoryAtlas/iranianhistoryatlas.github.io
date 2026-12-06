@@ -6,7 +6,10 @@ const playbackMilestones=[...new Set([
  ...events.map(e=>ordinal(e.year)),
  ...periods.flatMap(p=>[ordinal(p.start),ordinal(p.end),ordinal(p.end)+1]),
  ...people.flatMap(p=>p.reigns.flatMap(r=>[ordinal(r[0]),ordinal(r[1]),ordinal(r[1])+1])),
- ...DATA.snapshots.flatMap(s=>[ordinal(s.year),ordinal(s.valid[0]),ordinal(s.valid[1])+1])
+ ...DATA.snapshots.filter(s=>!s.excluded).flatMap(s=>[ordinal(s.year),ordinal(s.valid[0]),ordinal(s.valid[1])+1]),
+ ...neighbors.flatMap(p=>[ordinal(p.start),ordinal(p.end),ordinal(p.end)+1]),
+ ...neighborrelations.flatMap(r=>[ordinal(r.validFrom),ordinal(r.validUntil),ordinal(r.validUntil)+1]),
+ ...(DATA.maptransitions||[]).flatMap(t=>[ordinal(t.year),ordinal(t.year)+1])
 ].filter(n=>n>=ordinal(FIRST)&&n<=ordinal(LAST)))].sort((a,b)=>a-b);
 function playbackStride(n=year){
  if(playSpeed!=='adaptive')return 1;
@@ -135,7 +138,8 @@ $('wideFigures').onclick=()=>{showWideFigures=!showWideFigures;renderTimeline();
 $('playSpeed').onchange=e=>changePlaybackSpeed(e.target.value);
 $('mobilePlay').onclick=togglePlayback;$('mobileSpeed').onchange=e=>changePlaybackSpeed(e.target.value);
 
-function renderTimeline(){
+function renderTimeline(state=historicalStateAt(year,preferredPeriod)){
+ $('chart').dataset.selectedYear=String(state.selectedYear);
  const w=Math.max(1,$('chart').clientWidth),origin=ordinal(year)-span/2,left=historical(Math.floor(origin)),right=historical(Math.ceil(origin+span)),x=n=>(ordinal(n)-origin)*w/span;
  const filtered=events.filter(e=>(category==='all'||category===e.category)&&inside(e.year,[left,right]));
  const rows=[],entry=new Map(),family=branchRoot?familyMembers(branchRoot):null;
@@ -165,14 +169,14 @@ function renderTimeline(){
  const step=[1,2,5,10,20,25,50,100,200,500,1000,2000,5000,10000,20000,50000].find(v=>v*w/span>53)||50000;
  for(let n=Math.ceil(left/step)*step;n<=right;n+=step){if(!n||n<FIRST||n>LAST)continue;s+='<path class="grid" d="M'+x(n)+' 22V'+height+'"/><text class="tick" x="'+x(n)+'" y="19" text-anchor="middle">'+(left<0&&right>0?date(n):number(n))+'</text>'}
  for(const {p,a,b,lane} of bands){
-  const y=26+lane*19,label=local(p.name),selected=p.id===currentPeriod()?.id;
+  const y=26+lane*19,label=local(p.name),selected=p.id===state.primaryPeriod?.id;
   s+=actionable(p.id,'<rect x="'+a+'" y="'+y+'" width="'+Math.max(1,b-a)+'" height="16" rx="3" fill="'+p.color+'" '+(selected?'stroke="var(--ink)" stroke-width="1.6"':'')+'><title>'+label+'</title></rect>'+(b-a>label.length*7+9?'<text x="'+(a+5)+'" y="'+(y+12)+'" style="font:11px sans-serif;fill:'+('white')+'">'+label+'</text>':''));
  }
  if(contextPolities.length){
   const top=26+mainBandHeight;
   s+='<text x="5" y="'+(top+13)+'" class="tick" font-weight="bold">'+tr('Neighboring polities · documented relationships','حکومت‌های همسایه · روابط مستند')+'</text>';
   for(const [i,p] of contextPolities.entries())for(const r of contextRelations.filter(v=>v.neighboringPolityId===p.id)){
-   const a=clamp(x(r.validFrom),0,w),b=clamp(x(r.validUntil),0,w),y=top+20+i*19,label=local(p.name),selected=selectedRecord===p.id,active=inside(year,[r.validFrom,r.validUntil]);
+   const a=clamp(x(r.validFrom),0,w),b=clamp(x(r.validUntil),0,w),y=top+20+i*19,label=local(p.name),selected=selectedRecord===p.id,active=state.neighborRelationships.includes(r);
    s+=actionable(p.id,'<rect data-neighbor-relation="'+r.id+'" x="'+a+'" y="'+y+'" width="'+Math.max(1,b-a)+'" height="15" rx="3" fill="'+p.color+'" fill-opacity="'+(active?1:.58)+'" stroke="'+(selected?'var(--ink)':p.color)+'" stroke-width="'+(selected?2:1)+'" stroke-dasharray="3 2"><title>'+label+' · '+date(r.validFrom)+' – '+date(r.validUntil)+' · '+local(byId[r.iranianPolityId].name)+'</title></rect>'+(b-a>label.length*7+9?'<text x="'+(a+5)+'" y="'+(y+11)+'" style="font:11px sans-serif;fill:white">'+label+'</text>':''));
   }
  }

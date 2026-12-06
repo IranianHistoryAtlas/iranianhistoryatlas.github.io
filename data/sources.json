@@ -464,11 +464,11 @@
     "https://www.iranicaonline.org/articles/boundaries-iv/"
   ],
   "modernBorders": [
-    "The Factbook · Archived CIA World Factbook 2025 Iran land boundaries",
-    "https://www.thefactbook.org/iran"
+    "Independent archive · CIA World Factbook Iran land boundaries, 1990–2025",
+    "https://www.thefactbook.org/iran/land-boundaries?marks=1"
   ],
   "modernBorders1990": [
-    "The Factbook · Archived historical CIA land-boundary records",
+    "Independent archive · CIA World Factbook Iran land boundaries, 1990–2025",
     "https://www.thefactbook.org/iran/land-boundaries?edition=2022"
   ],
   "unMembers": [
@@ -486,5 +486,21 @@
   "kandaharGeo": [
     "Iranica · Kandahar historical geography",
     "https://www.iranicaonline.org/articles/kandahar-historical-geography-to-1979/"
+  ],
+  "qarakhanids": [
+    "Iranica · Qarakhanids",
+    "https://www.iranicaonline.org/articles/qarakhanid/"
+  ],
+  "bogra": [
+    "Iranica · Boḡrā Khan",
+    "https://www.iranicaonline.org/articles/bogra-khan-abu-musa-harun-or-hasan-b/"
+  ],
+  "centralAsiaIslam": [
+    "Iranica · Central Asia in the Islamic period up to the Mongols",
+    "https://www.iranicaonline.org/articles/central-asia-iv/"
+  ],
+  "golestan": [
+    "Iranica · Golestan treaty",
+    "https://www.iranicaonline.org/articles/golestan-treaty/"
   ]
 }

@@ -25,7 +25,8 @@ function familyMembers(id){
  return found;
 }
 const periodsAt=n=>periods.filter(p=>p.start<=n&&n<=p.end);
-const currentPeriod=()=>periodsAt(year).find(p=>p.id===preferredPeriod)||periodsAt(year).at(-1);
+const primaryPeriodAt=(n,preferred=null,activePeriods=periodsAt(n))=>activePeriods.find(p=>p.id===preferred)||activePeriods.at(-1);
+const currentPeriod=()=>primaryPeriodAt(year,preferredPeriod);
 const coords={x:n=>(n-19)*16,y:n=>(48-n)*19.5};
 const tr=(en,fa)=>lang==='fa'?fa:en;
 const local=pair=>pair[lang==='fa'?1:0];
@@ -33,7 +34,8 @@ const number=n=>Math.abs(n).toLocaleString(lang==='fa'?'fa-IR':'en-US',{useGroup
 const date=n=>number(n)+' '+(n<0?tr('BCE','پ.م.'):tr('CE','م.'));
 const clamp=(v,a,b)=>Math.max(a,Math.min(v,b));
 const inside=(n,range)=>range[0]<=n&&n<=range[1];
-const active=()=>people.filter(p=>p.reigns.some(r=>inside(year,r)));
+const rulersAt=n=>people.filter(p=>p.reigns.some(r=>inside(n,r)));
+const active=()=>rulersAt(year);
 const anchor=p=>p.year??p.reigns?.[0]?.[0]??p.life?.[0]??p.activity?.[0]??p.start;
 const thematicNames={campaign:['Historical campaigns','لشکرکشی‌های تاریخی'],migration:['Historical migration','مهاجرت تاریخی'],evidence:['Object or inscription evidence','شواهد اشیا و کتیبه‌ها'],route:['Trade and communication routes','راه‌های تجارت و ارتباط'],admin:['Administrative reference','مرجع اداری'],regional:['Regional political presence','حضور سیاسی منطقه‌ای'],heritage:['Monument / heritage','یادمان / میراث'],archaeology:['Archaeological site','محوطهٔ باستان‌شناسی'],battle:['Battle region','منطقهٔ نبرد']};
 const kind=r=>neighbors.includes(r)?tr('Neighboring polity','حکومت همسایه'):thematicNames[r.type]?local(thematicNames[r.type]):periods.includes(r)?tr('Historical period','دورهٔ تاریخی'):people.includes(r)?tr('Historical figure','شخصیت تاریخی'):places.includes(r)?tr('Historical place','مکان تاریخی'):tr('Historical event','رویداد تاریخی');
@@ -57,6 +59,7 @@ const mapPeriodIds=new Map(datedMaps.map(s=>[s.id,[...new Set([
 const mapNeighborIds=new Map(datedMaps.map(s=>[s.id,[...new Set(GEO[s.geometry].features.map(f=>neighborByMapName.get(f.properties.NAME)?.id).filter(Boolean))]]));
 function neighborRelationshipsAt(n){return neighborrelations.filter(r=>inside(n,[r.validFrom,r.validUntil])&&inside(n,[byId[r.iranianPolityId].start,byId[r.iranianPolityId].end])&&inside(n,[byId[r.neighboringPolityId].start,byId[r.neighboringPolityId].end]))}
 function mapCandidateCompatible(s,n){
+ if(s.excluded||!mapPeriodIds.has(s.id)||!mapNeighborIds.has(s.id))return false;
  if(!inside(n,s.valid)||!mapPeriodIds.get(s.id).every(id=>byId[id]&&inside(n,[byId[id].start,byId[id].end])))return false;
  if(!mapNeighborIds.get(s.id).every(id=>inside(n,[byId[id].start,byId[id].end])))return false;
  // A documented change of territorial control prevents borrowing a map
@@ -75,10 +78,10 @@ function resolveMapReference(n){
 }
 function historicalStateAt(n,preferred=null){
  const activePeriods=periodsAt(n);
- const primaryPeriod=activePeriods.find(p=>p.id===preferred)||activePeriods.at(-1);
- const activeRulers=people.filter(p=>p.reigns.some(r=>inside(n,r)));
+ const primaryPeriod=primaryPeriodAt(n,preferred,activePeriods);
+ const activeRulers=rulersAt(n);
  const mapReference=resolveMapReference(n),neighborRelationships=neighborRelationshipsAt(n);
  const activeNeighboringPolities=neighbors.filter(p=>neighborRelationships.some(r=>r.neighboringPolityId===p.id));
  return {selectedYear:n,activePeriods,primaryPeriod,activeRulers,activeNeighboringPolities,neighborRelationships,mapReference,
-  mapReferenceYear:mapReference?.year??null,events:events.filter(e=>e.year===n)};
+  mapReferenceYear:mapReference?.year??null,mapStatus:!mapReference?'unavailable':mapReference.year===n?'dated-reference':'off-year-reference',events:events.filter(e=>e.year===n)};
 }

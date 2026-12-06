@@ -100,5 +100,17 @@
       "Treaty of Turkmenchay moved the northern frontier.",
       "عهدنامهٔ ترکمانچای مرز شمالی را تغییر داد."
     ]
+  },
+  {
+    "year": 1801,
+    "period": "period-qajar",
+    "sources": [
+      "russianBorder",
+      "golestan"
+    ],
+    "note": [
+      "Russia formally annexed Georgia in 1801; an earlier Qajar reference cannot be extrapolated across that change.",
+      "روسیه در ۱۸۰۱ رسماً گرجستان را ضمیمه کرد؛ مرجع پیشین قاجاری نباید به پس از آن تعمیم یابد."
+    ]
   }
 ]
