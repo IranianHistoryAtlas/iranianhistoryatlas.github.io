@@ -1,0 +1,218 @@
+[
+  {
+    "id": "cyrus-parent-cambyses",
+    "a": "cyrus",
+    "b": "cambyses",
+    "kind": "parent",
+    "sources": [
+      "dyn"
+    ]
+  },
+  {
+    "id": "cyrus-parent-atossa",
+    "a": "cyrus",
+    "b": "atossa",
+    "kind": "parent",
+    "sources": [
+      "at"
+    ]
+  },
+  {
+    "id": "atossa-parent-xerxes",
+    "a": "atossa",
+    "b": "xerxes",
+    "kind": "parent",
+    "sources": [
+      "at"
+    ]
+  },
+  {
+    "id": "darius-parent-xerxes",
+    "a": "darius",
+    "b": "xerxes",
+    "kind": "parent",
+    "sources": [
+      "dyn"
+    ]
+  },
+  {
+    "id": "xerxes-parent-arta1",
+    "a": "xerxes",
+    "b": "arta1",
+    "kind": "parent",
+    "sources": [
+      "dyn"
+    ]
+  },
+  {
+    "id": "arta1-parent-xerxes2",
+    "a": "arta1",
+    "b": "xerxes2",
+    "kind": "parent",
+    "sources": [
+      "dyn"
+    ]
+  },
+  {
+    "id": "arta1-parent-sog",
+    "a": "arta1",
+    "b": "sog",
+    "kind": "parent",
+    "sources": [
+      "dyn"
+    ]
+  },
+  {
+    "id": "arta1-parent-darius2",
+    "a": "arta1",
+    "b": "darius2",
+    "kind": "parent",
+    "sources": [
+      "dyn"
+    ]
+  },
+  {
+    "id": "darius2-parent-arta2",
+    "a": "darius2",
+    "b": "arta2",
+    "kind": "parent",
+    "sources": [
+      "dyn"
+    ]
+  },
+  {
+    "id": "arta2-parent-arta3",
+    "a": "arta2",
+    "b": "arta3",
+    "kind": "parent",
+    "sources": [
+      "dyn"
+    ]
+  },
+  {
+    "id": "arta3-parent-arses",
+    "a": "arta3",
+    "b": "arses",
+    "kind": "parent",
+    "sources": [
+      "dyn"
+    ]
+  },
+  {
+    "id": "darius-marriage-atossa",
+    "a": "darius",
+    "b": "atossa",
+    "kind": "marriage",
+    "sources": [
+      "at"
+    ]
+  },
+  {
+    "id": "cyrus-succession-cambyses",
+    "a": "cyrus",
+    "b": "cambyses",
+    "kind": "succession",
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "cambyses-succession-bardiya",
+    "a": "cambyses",
+    "b": "bardiya",
+    "kind": "succession",
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "bardiya-succession-darius",
+    "a": "bardiya",
+    "b": "darius",
+    "kind": "succession",
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "darius-succession-xerxes",
+    "a": "darius",
+    "b": "xerxes",
+    "kind": "succession",
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "xerxes-succession-arta1",
+    "a": "xerxes",
+    "b": "arta1",
+    "kind": "succession",
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "arta1-succession-xerxes2",
+    "a": "arta1",
+    "b": "xerxes2",
+    "kind": "succession",
+    "sources": [
+      "d2"
+    ]
+  },
+  {
+    "id": "xerxes2-succession-sog",
+    "a": "xerxes2",
+    "b": "sog",
+    "kind": "succession",
+    "sources": [
+      "d2"
+    ]
+  },
+  {
+    "id": "sog-succession-darius2",
+    "a": "sog",
+    "b": "darius2",
+    "kind": "succession",
+    "sources": [
+      "d2"
+    ]
+  },
+  {
+    "id": "darius2-succession-arta2",
+    "a": "darius2",
+    "b": "arta2",
+    "kind": "succession",
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "arta2-succession-arta3",
+    "a": "arta2",
+    "b": "arta3",
+    "kind": "succession",
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "arta3-succession-arses",
+    "a": "arta3",
+    "b": "arses",
+    "kind": "succession",
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "arses-succession-darius3",
+    "a": "arses",
+    "b": "darius3",
+    "kind": "succession",
+    "sources": [
+      "chron"
+    ]
+  }
+]

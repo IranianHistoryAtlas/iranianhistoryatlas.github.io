@@ -1,0 +1,62 @@
+{
+  "chron": [
+    "Iranica · Chronology of Iranian History",
+    "https://www.iranicaonline.org/articles/chronology-of-iranian-history-part-1/"
+  ],
+  "met": [
+    "The Metropolitan Museum of Art · The Achaemenid Persian Empire",
+    "https://www.metmuseum.org/essays/the-achaemenid-persian-empire-550-330-b-c"
+  ],
+  "dyn": [
+    "Iranica · Achaemenid dynasty",
+    "https://www.iranicaonline.org/articles/achaemenid-dynasty/"
+  ],
+  "at": [
+    "Iranica · Atossa",
+    "https://www.iranicaonline.org/articles/atossa-achaemenid-queen/"
+  ],
+  "d1": [
+    "Iranica · Darius I",
+    "https://www.iranicaonline.org/articles/darius-iii/"
+  ],
+  "d2": [
+    "Iranica · Darius II",
+    "https://www.iranicaonline.org/articles/darius-iv/"
+  ],
+  "susa": [
+    "Iranica · Susa in the Achaemenid period",
+    "https://www.iranicaonline.org/articles/susa-iii-the-achaemenid-period/"
+  ],
+  "geo": [
+    "Historical Basemaps · A. Ourednik and contributors",
+    "https://github.com/aourednik/historical-basemaps"
+  ],
+  "ne": [
+    "Natural Earth · Physical & cultural vectors",
+    "https://www.naturalearthdata.com/"
+  ],
+  "gau": [
+    "Iranica · Gaugamela",
+    "https://www.iranicaonline.org/articles/gaugamela-/"
+  ],
+  "site-susa": [
+    "Iranohellenica · Šuš",
+    "https://iranohellenica.eie.gr/content/catalogue/sus-susa"
+  ],
+  "site-persepolis": [
+    "ORACC · Persepolis",
+    "https://oracc.museum.upenn.edu/geonames/cbd/qpn/x000002240.html"
+  ],
+  "site-babylon": [
+    "UNESCO · Babylon",
+    "https://whc.unesco.org/en/list/278/maps/"
+  ],
+  "site-memphis": [
+    "Pleiades · Memphis",
+    "https://pleiades.stoa.org/places/736963"
+  ],
+  "site-ecbatana": [
+    "UNESCO · Hegmataneh",
+    "https://whc.unesco.org/en/list/1716/maps/"
+  ]
+}

@@ -1,0 +1,187 @@
+[
+  {
+    "id": "susa",
+    "name": [
+      "Susa",
+      "شوش"
+    ],
+    "coord": [
+      48.25,
+      32.189
+    ],
+    "start": -550,
+    "royal": -520,
+    "bio": [
+      "Darius developed Susa as a royal residence. Its palace inscriptions describe the people and materials assembled for construction.",
+      "داریوش شوش را به یکی از اقامتگاه‌های شاهی بدل کرد. کتیبه‌های کاخ از مردمان و مصالح به‌کاررفته در ساخت آن یاد می‌کنند."
+    ],
+    "sources": [
+      "susa",
+      "chron",
+      "site-susa"
+    ],
+    "alias": "Shush",
+    "control": [
+      [
+        -520,
+        -332,
+        "persia"
+      ]
+    ]
+  },
+  {
+    "id": "persepolis",
+    "name": [
+      "Persepolis",
+      "تخت جمشید"
+    ],
+    "coord": [
+      52.89,
+      29.935
+    ],
+    "start": -518,
+    "royal": -518,
+    "bio": [
+      "Darius began the royal terrace in the late sixth century BCE. Its reliefs depict delegations from across the empire. The starting year shown is approximate.",
+      "داریوش ساخت صفهٔ شاهی را در اواخر سدهٔ ششم پ.م. آغاز کرد. نقش‌برجسته‌ها هیئت‌هایی از سراسر شاهنشاهی را نشان می‌دهند. سال آغاز تقریبی است."
+    ],
+    "sources": [
+      "met",
+      "chron",
+      "site-persepolis"
+    ],
+    "alias": "Parsa Takht-e Jamshid",
+    "control": [
+      [
+        -518,
+        -331,
+        "persia"
+      ]
+    ]
+  },
+  {
+    "id": "babylon",
+    "name": [
+      "Babylon",
+      "بابل"
+    ],
+    "coord": [
+      44.42,
+      32.54
+    ],
+    "start": -550,
+    "royal": -539,
+    "bio": [
+      "The Euphrates city was the seat of the Neo-Babylonian kings before Cyrus entered it in 539 BCE.",
+      "این شهر در کرانهٔ فرات پایتخت شاهان بابلی بود تا اینکه کوروش در ۵۳۹ پ.م. وارد آن شد."
+    ],
+    "sources": [
+      "met",
+      "chron",
+      "site-babylon"
+    ],
+    "alias": "",
+    "control": [
+      [
+        -550,
+        -540,
+        "babylonia"
+      ],
+      [
+        -539,
+        -332,
+        "persia"
+      ],
+      [
+        -331,
+        -330,
+        "macedon"
+      ]
+    ]
+  },
+  {
+    "id": "memphis",
+    "name": [
+      "Memphis",
+      "ممفیس"
+    ],
+    "coord": [
+      31.25,
+      29.85
+    ],
+    "start": -550,
+    "royal": null,
+    "bio": [
+      "An ancient Egyptian royal city near the Nile delta. Its capture secured Cambyses’s conquest of Egypt.",
+      "شهر شاهی مصر باستان در نزدیکی دلتای نیل. تصرف آن پیروزی کمبوجیه در مصر را تثبیت کرد."
+    ],
+    "sources": [
+      "met",
+      "chron",
+      "site-memphis"
+    ],
+    "alias": "",
+    "control": [
+      [
+        -550,
+        -526,
+        "egypt"
+      ],
+      [
+        -525,
+        -464,
+        "persia"
+      ],
+      [
+        -450,
+        -405,
+        "persia"
+      ],
+      [
+        -403,
+        -344,
+        "egypt"
+      ],
+      [
+        -342,
+        -333,
+        "persia"
+      ],
+      [
+        -331,
+        -330,
+        "macedon"
+      ]
+    ]
+  },
+  {
+    "id": "ecbatana",
+    "name": [
+      "Ecbatana",
+      "هگمتانه"
+    ],
+    "coord": [
+      48.51,
+      34.8
+    ],
+    "start": -550,
+    "royal": -550,
+    "bio": [
+      "The Median royal center, near modern Hamadan, became a residence of the Persian kings.",
+      "مرکز شاهی ماد در نزدیکی همدان امروزی به اقامتگاه شاهان پارس بدل شد."
+    ],
+    "sources": [
+      "dyn",
+      "chron",
+      "site-ecbatana"
+    ],
+    "alias": "Hagmatana Hamadan",
+    "control": [
+      [
+        -549,
+        -331,
+        "persia"
+      ]
+    ]
+  }
+]

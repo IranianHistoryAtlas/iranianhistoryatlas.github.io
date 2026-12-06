@@ -1,0 +1,325 @@
+[
+  {
+    "id": "cyrus",
+    "name": [
+      "Cyrus II",
+      "کوروش بزرگ"
+    ],
+    "reigns": [
+      [
+        -559,
+        -530
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Cyrus united the Persian and Median kingdoms. His entry into Babylon in 539 BCE brought the Babylonian heartland into his empire.",
+      "کوروش پادشاهی‌های پارس و ماد را متحد کرد. با ورود او به بابل در ۵۳۹ پ.م. سرزمین مرکزی بابِل به قلمرو او پیوست."
+    ],
+    "sources": [
+      "met",
+      "chron"
+    ],
+    "alias": "Cyrus the Great Kurosh Kurush"
+  },
+  {
+    "id": "cambyses",
+    "name": [
+      "Cambyses II",
+      "کمبوجیه دوم"
+    ],
+    "reigns": [
+      [
+        -530,
+        -522
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Cyrus’s son defeated the Egyptian army and took Memphis in 525 BCE.",
+      "پسر کوروش سپاه مصر را شکست داد و در ۵۲۵ پ.م. ممفیس را گرفت."
+    ],
+    "sources": [
+      "met",
+      "chron"
+    ],
+    "alias": ""
+  },
+  {
+    "id": "bardiya",
+    "name": [
+      "Bardiya / Gaumāta",
+      "بردیا / گئومات"
+    ],
+    "reigns": [
+      [
+        -522,
+        -522
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Darius described the short-lived king as an impostor. The identity of the ruler remains disputed.",
+      "داریوش این شاه کوتاه‌مدت را مدعی دروغین خواند. هویت او همچنان محل اختلاف است."
+    ],
+    "sources": [
+      "dyn",
+      "chron"
+    ],
+    "alias": "Smerdis Gaumata"
+  },
+  {
+    "id": "darius",
+    "name": [
+      "Darius I",
+      "داریوش بزرگ"
+    ],
+    "reigns": [
+      [
+        -522,
+        -486
+      ]
+    ],
+    "life": [
+      -550,
+      -486
+    ],
+    "bio": [
+      "Darius consolidated the empire after a succession crisis. At Susa and Persepolis, his building projects brought craftspeople and materials together from across the empire.",
+      "داریوش پس از بحرانی بر سر جانشینی، شاهنشاهی را تثبیت کرد. طرح‌های ساختمانی او در شوش و تخت جمشید صنعتگران و مصالح را از سراسر قلمرو گرد آورد."
+    ],
+    "sources": [
+      "d1",
+      "chron"
+    ],
+    "alias": "Darius the Great Darayavahush"
+  },
+  {
+    "id": "atossa",
+    "name": [
+      "Atossa",
+      "آتوسا"
+    ],
+    "reigns": [],
+    "life": [
+      -550,
+      -475
+    ],
+    "bio": [
+      "Daughter of Cyrus, wife of Darius and mother of Xerxes, Atossa connected two generations of Persian kingship. Both endpoints of her lifespan are approximate.",
+      "آتوسا، دختر کوروش، همسر داریوش و مادر خشایارشا، دو نسل از خاندان شاهی را به هم پیوند داد. تاریخ تولد و مرگ او تقریبی است."
+    ],
+    "sources": [
+      "at",
+      "chron"
+    ],
+    "alias": ""
+  },
+  {
+    "id": "xerxes",
+    "name": [
+      "Xerxes I",
+      "خشایارشا"
+    ],
+    "reigns": [
+      [
+        -486,
+        -465
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "The son of Darius and Atossa inherited the throne and continued construction at Persepolis. He led the invasion of mainland Greece in 480 BCE.",
+      "پسر داریوش و آتوسا پس از رسیدن به پادشاهی ساخت‌وساز در تخت جمشید را ادامه داد و در ۴۸۰ پ.م. به یونان لشکر کشید."
+    ],
+    "sources": [
+      "met",
+      "chron"
+    ],
+    "alias": ""
+  },
+  {
+    "id": "arta1",
+    "name": [
+      "Artaxerxes I",
+      "اردشیر یکم"
+    ],
+    "reigns": [
+      [
+        -465,
+        -424
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "A son of Xerxes, Artaxerxes ruled through a long conflict over Persian authority in Egypt.",
+      "اردشیر، پسر خشایارشا، در دوره‌ای فرمان راند که فرمانروایی پارس در مصر با درگیری‌های طولانی روبه‌رو بود."
+    ],
+    "sources": [
+      "dyn",
+      "chron"
+    ],
+    "alias": ""
+  },
+  {
+    "id": "xerxes2",
+    "name": [
+      "Xerxes II",
+      "خشایارشای دوم"
+    ],
+    "reigns": [
+      [
+        -424,
+        -424
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "A brief reign followed the death of Artaxerxes I. Greek narratives and Babylonian records preserve different succession sequences.",
+      "پس از مرگ اردشیر یکم مدت کوتاهی فرمان راند. روایت‌های یونانی و اسناد بابلی توالی جانشینان را متفاوت ثبت کرده‌اند."
+    ],
+    "sources": [
+      "d2",
+      "chron"
+    ],
+    "alias": ""
+  },
+  {
+    "id": "sog",
+    "name": [
+      "Sogdianus",
+      "سغدیانوس"
+    ],
+    "reigns": [
+      [
+        -424,
+        -424
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Greek accounts place this half-brother of Xerxes II between Xerxes II and Darius II.",
+      "روایت‌های یونانی این برادر ناتنی خشایارشای دوم را میان او و داریوش دوم جای می‌دهند."
+    ],
+    "sources": [
+      "d2",
+      "chron"
+    ],
+    "alias": ""
+  },
+  {
+    "id": "darius2",
+    "name": [
+      "Darius II",
+      "داریوش دوم"
+    ],
+    "reigns": [
+      [
+        -424,
+        -404
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Known as Ochus before accession, Darius emerged from the succession struggle following the death of Artaxerxes I.",
+      "داریوش که پیش از پادشاهی اُخُس نام داشت، از کشمکش جانشینی پس از مرگ اردشیر یکم پیروز بیرون آمد."
+    ],
+    "sources": [
+      "d2",
+      "chron"
+    ],
+    "alias": ""
+  },
+  {
+    "id": "arta2",
+    "name": [
+      "Artaxerxes II",
+      "اردشیر دوم"
+    ],
+    "reigns": [
+      [
+        -404,
+        -359
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "His brother Cyrus the Younger challenged his accession. The contest ended with Cyrus’s death at Cunaxa.",
+      "برادرش کوروش کوچک پادشاهی او را به چالش کشید. این نبرد با مرگ کوروش در کوناکسا پایان یافت."
+    ],
+    "sources": [
+      "dyn",
+      "chron"
+    ],
+    "alias": ""
+  },
+  {
+    "id": "arta3",
+    "name": [
+      "Artaxerxes III",
+      "اردشیر سوم"
+    ],
+    "reigns": [
+      [
+        -359,
+        -338
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Artaxerxes restored Persian rule over Egypt late in his reign.",
+      "اردشیر در سال‌های پایانی پادشاهی خود فرمانروایی پارس بر مصر را بازگرداند."
+    ],
+    "sources": [
+      "dyn",
+      "chron"
+    ],
+    "alias": ""
+  },
+  {
+    "id": "arses",
+    "name": [
+      "Arses",
+      "ارشک"
+    ],
+    "reigns": [
+      [
+        -338,
+        -336
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "The youngest son of Artaxerxes III briefly occupied the throne before Darius III.",
+      "کوچک‌ترین پسر اردشیر سوم پیش از داریوش سوم برای مدتی کوتاه پادشاه بود."
+    ],
+    "sources": [
+      "dyn",
+      "chron"
+    ],
+    "alias": ""
+  },
+  {
+    "id": "darius3",
+    "name": [
+      "Darius III",
+      "داریوش سوم"
+    ],
+    "reigns": [
+      [
+        -336,
+        -330
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Alexander defeated Darius at Gaugamela in 331 BCE. Darius died the following year during the Macedonian advance eastward.",
+      "اسکندر در ۳۳۱ پ.م. داریوش را در گوگمل شکست داد. داریوش سال بعد در جریان پیشروی مقدونیان به شرق کشته شد."
+    ],
+    "sources": [
+      "gau",
+      "chron"
+    ],
+    "alias": ""
+  }
+]

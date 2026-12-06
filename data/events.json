@@ -1,0 +1,145 @@
+[
+  {
+    "id": "media",
+    "name": [
+      "Fall of the Median king",
+      "سقوط پادشاه ماد"
+    ],
+    "year": -550,
+    "place": "ecbatana",
+    "people": [
+      "cyrus"
+    ],
+    "category": "conquest",
+    "bio": [
+      "Cyrus defeated Astyages. Control of the Median center passed to the Persian king. The year is approximate.",
+      "کوروش آستیاگ را شکست داد و مرکز فرمانروایی ماد را در اختیار گرفت. سال رویداد تقریبی است."
+    ],
+    "sources": [
+      "met"
+    ]
+  },
+  {
+    "id": "bab",
+    "name": [
+      "Capture of Babylon",
+      "فتح بابل"
+    ],
+    "year": -539,
+    "place": "babylon",
+    "people": [
+      "cyrus"
+    ],
+    "category": "conquest",
+    "bio": [
+      "After defeating the Babylonian army, Cyrus entered the city and adopted local forms of kingship.",
+      "کوروش پس از شکست سپاه بابل وارد شهر شد و سنت‌های محلی پادشاهی را پذیرفت."
+    ],
+    "sources": [
+      "met"
+    ]
+  },
+  {
+    "id": "egypt",
+    "name": [
+      "Conquest of Egypt",
+      "فتح مصر"
+    ],
+    "year": -525,
+    "place": "memphis",
+    "people": [
+      "cambyses"
+    ],
+    "category": "conquest",
+    "bio": [
+      "The fall of Memphis placed the Egyptian kingdom under Cambyses.",
+      "با سقوط ممفیس، پادشاهی مصر زیر فرمان کمبوجیه درآمد."
+    ],
+    "sources": [
+      "met"
+    ]
+  },
+  {
+    "id": "crisis",
+    "name": [
+      "Darius takes the throne",
+      "به تخت نشستن داریوش"
+    ],
+    "year": -522,
+    "place": null,
+    "people": [
+      "bardiya",
+      "darius"
+    ],
+    "category": "succession",
+    "bio": [
+      "Darius seized power and later commemorated his account of the struggle in the inscription at Bisotun.",
+      "داریوش قدرت را به دست گرفت و سپس روایت خود از این کشمکش را در کتیبهٔ بیستون ثبت کرد."
+    ],
+    "sources": [
+      "d1"
+    ]
+  },
+  {
+    "id": "terrace",
+    "name": [
+      "Work begins at Persepolis",
+      "آغاز ساخت تخت جمشید"
+    ],
+    "year": -518,
+    "place": "persepolis",
+    "people": [
+      "darius"
+    ],
+    "category": "building",
+    "bio": [
+      "Around this time, work began on the royal complex. Later kings enlarged the terrace and its palaces.",
+      "در حدود این سال ساخت مجموعهٔ شاهی آغاز شد. شاهان بعدی صفه و کاخ‌های آن را گسترش دادند."
+    ],
+    "sources": [
+      "met"
+    ]
+  },
+  {
+    "id": "succ",
+    "name": [
+      "Accession of Xerxes",
+      "آغاز پادشاهی خشایارشا"
+    ],
+    "year": -486,
+    "place": null,
+    "people": [
+      "darius",
+      "atossa",
+      "xerxes"
+    ],
+    "category": "succession",
+    "bio": [
+      "Xerxes succeeded his father Darius. His mother Atossa was a daughter of Cyrus.",
+      "خشایارشا جانشین پدرش داریوش شد. مادر او آتوسا دختر کوروش بود."
+    ],
+    "sources": [
+      "at"
+    ]
+  },
+  {
+    "id": "gau",
+    "name": [
+      "Battle of Gaugamela",
+      "نبرد گوگمل"
+    ],
+    "year": -331,
+    "place": null,
+    "people": [
+      "darius3"
+    ],
+    "category": "conquest",
+    "bio": [
+      "Alexander defeated Darius III east of modern Mosul. The precise battlefield remains uncertain.",
+      "اسکندر در شرق موصل امروزی داریوش سوم را شکست داد. محل دقیق نبرد مشخص نیست."
+    ],
+    "sources": [
+      "gau"
+    ]
+  }
+]

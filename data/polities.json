@@ -1,0 +1,6 @@
+{
+ "persia":{"name":["Achaemenid Empire","شاهنشاهی هخامنشی"],"color":"#347567","sources":["met"]},
+ "babylonia":{"name":["Neo-Babylonian Empire","شاهنشاهی بابل نو"],"color":"#936b9b","sources":["met"]},
+ "egypt":{"name":["Egyptian kingdom","پادشاهی مصر"],"color":"#aa7b34","sources":["met","chron"]},
+ "macedon":{"name":["Macedonian rule","فرمانروایی مقدونی"],"color":"#89644d","sources":["chron"]}
+}

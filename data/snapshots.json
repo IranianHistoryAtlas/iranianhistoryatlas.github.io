@@ -1,0 +1,4 @@
+[
+  {"id":"achaemenid-500","year":-500,"geometry":"500","precision":"approximate","sources":["geo","met"]},
+  {"id":"achaemenid-400","year":-400,"geometry":"400","precision":"approximate","sources":["geo","chron"]}
+]
