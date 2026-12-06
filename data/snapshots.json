@@ -1,43 +1,5 @@
 [
   {
-    "id": "achaemenid-500",
-    "year": -500,
-    "geometry": "500",
-    "precision": "approximate",
-    "sources": [
-      "geo",
-      "met"
-    ],
-    "valid": [
-      -550,
-      -330
-    ],
-    "primary": "Achaemenid Empire",
-    "entities": [
-      "Achaemenid Empire"
-    ],
-    "period": "acha"
-  },
-  {
-    "id": "achaemenid-400",
-    "year": -400,
-    "geometry": "400",
-    "precision": "approximate",
-    "sources": [
-      "geo",
-      "chron"
-    ],
-    "valid": [
-      -550,
-      -330
-    ],
-    "primary": "Achaemenid Empire",
-    "entities": [
-      "Achaemenid Empire"
-    ],
-    "period": "acha"
-  },
-  {
     "id": "realm-bc2000",
     "geometry": "realm-bc2000",
     "year": -2000,
@@ -54,6 +16,31 @@
     "sources": [
       "geo"
     ]
+  },
+  {
+    "id": "elam-bc1500",
+    "year": -1500,
+    "geometry": "realm-bc1500",
+    "precision": "approximate",
+    "sources": [
+      "geo",
+      "early"
+    ],
+    "valid": [
+      -2700,
+      -701
+    ],
+    "primary": "Elam",
+    "entities": [
+      "Egypt",
+      "Elam",
+      "Assyria",
+      "Babylonia",
+      "Hittites"
+    ],
+    "period": "elam",
+    "upstream_file": "world_bc1500.geojson",
+    "upstream_blob_sha": "89bd098b3c5fd48c70031e97c05a8ea82824d476"
   },
   {
     "id": "realm-bc1000",
@@ -90,6 +77,44 @@
     "sources": [
       "geo"
     ]
+  },
+  {
+    "id": "achaemenid-500",
+    "year": -500,
+    "geometry": "500",
+    "precision": "approximate",
+    "sources": [
+      "geo",
+      "met"
+    ],
+    "valid": [
+      -550,
+      -330
+    ],
+    "primary": "Achaemenid Empire",
+    "entities": [
+      "Achaemenid Empire"
+    ],
+    "period": "acha"
+  },
+  {
+    "id": "achaemenid-400",
+    "year": -400,
+    "geometry": "400",
+    "precision": "approximate",
+    "sources": [
+      "geo",
+      "chron"
+    ],
+    "valid": [
+      -550,
+      -330
+    ],
+    "primary": "Achaemenid Empire",
+    "entities": [
+      "Achaemenid Empire"
+    ],
+    "period": "acha"
   },
   {
     "id": "realm-bc323",
@@ -218,6 +243,27 @@
     "sources": [
       "geo"
     ]
+  },
+  {
+    "id": "sasanian-400",
+    "year": 400,
+    "geometry": "realm-400",
+    "precision": "approximate",
+    "sources": [
+      "geo",
+      "sasan"
+    ],
+    "valid": [
+      225,
+      651
+    ],
+    "primary": "Persia",
+    "entities": [
+      "Persia"
+    ],
+    "period": "sasanian",
+    "upstream_file": "world_400.geojson",
+    "upstream_blob_sha": "f1ee4b8a7b7327a39e70f919b146471bc473ef04"
   },
   {
     "id": "realm-500",
@@ -423,6 +469,30 @@
     ]
   },
   {
+    "id": "aq-1492",
+    "year": 1492,
+    "geometry": "realm-1492",
+    "precision": "approximate",
+    "sources": [
+      "geo",
+      "aq",
+      "renaissance"
+    ],
+    "valid": [
+      1469,
+      1508
+    ],
+    "primary": "Emirate of the White Sheep Turks",
+    "entities": [
+      "Emirate of the White Sheep Turks",
+      "Timurid Emirates",
+      "Ottoman Empire"
+    ],
+    "period": "aq",
+    "upstream_file": "world_1492.geojson",
+    "upstream_blob_sha": "7a415ea2f68aa2f010fff3830cab76203699e6a9"
+  },
+  {
     "id": "realm-1500",
     "geometry": "realm-1500",
     "year": 1500,
@@ -478,6 +548,29 @@
     ]
   },
   {
+    "id": "safavid-1650",
+    "year": 1650,
+    "geometry": "realm-1650",
+    "precision": "approximate",
+    "sources": [
+      "geo",
+      "safavid"
+    ],
+    "valid": [
+      1501,
+      1736
+    ],
+    "primary": "Safavid Empire",
+    "entities": [
+      "Ottoman Empire",
+      "Safavid Empire",
+      "Mughal Empire"
+    ],
+    "period": "safavid",
+    "upstream_file": "world_1650.geojson",
+    "upstream_blob_sha": "1e1b82be634dd2d6e9e9f970b7f20137731beb6f"
+  },
+  {
     "id": "realm-1700",
     "geometry": "realm-1700",
     "year": 1700,
@@ -494,6 +587,29 @@
     "sources": [
       "geo"
     ]
+  },
+  {
+    "id": "safavid-1715",
+    "year": 1715,
+    "geometry": "realm-1715",
+    "precision": "approximate",
+    "sources": [
+      "geo",
+      "safavid"
+    ],
+    "valid": [
+      1501,
+      1736
+    ],
+    "primary": "Safavid Empire",
+    "entities": [
+      "Ottoman Empire",
+      "Safavid Empire",
+      "Mughal Empire"
+    ],
+    "period": "safavid",
+    "upstream_file": "world_1715.geojson",
+    "upstream_blob_sha": "c827dd43bc7844521dfa6668c7d47011275a5745"
   },
   {
     "id": "realm-1783",
@@ -530,6 +646,30 @@
     "sources": [
       "geo"
     ]
+  },
+  {
+    "id": "qajar-1815",
+    "year": 1815,
+    "geometry": "realm-1815",
+    "precision": "approximate",
+    "sources": [
+      "geo",
+      "qajarChron"
+    ],
+    "valid": [
+      1789,
+      1925
+    ],
+    "primary": "Persia",
+    "entities": [
+      "Ottoman Empire",
+      "Afghanistan",
+      "Persia",
+      "Russian Empire"
+    ],
+    "period": "qajar",
+    "upstream_file": "world_1815.geojson",
+    "upstream_blob_sha": "62bd557369525d0e976faa094f8c4c4c023dc18d"
   },
   {
     "id": "realm-1900",

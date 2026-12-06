@@ -51,3 +51,21 @@ class HistoricalData(unittest.TestCase):
         self.assertIn('period-'+s['period'],ids)
     for art in load('artifacts'):
         self.assertTrue(set(art['records'])<=ids and (ROOT/'images'/(art['id']+'.jpg')).is_file())
+
+ def test_thematic_records(self):
+    themes,people,places,events,periods=map(load,['themes','people','places','events','periods'])
+    records=themes+people+places+events+periods
+    ids={r['id'] for r in records}
+    self.assertEqual(len(ids),len(records))
+    sources=load('sources')
+    for t in themes:
+        self.assertIn(t['type'],['route','admin','regional','campaign','migration','evidence'])
+        self.assertIn(t['precision'],['schematic','regional'])
+        self.assertTrue(t['start']<=t['end'] and t['start']*t['end']!=0)
+        self.assertTrue(t['sources'] and set(t['sources'])<=set(sources))
+        self.assertTrue(set(t.get('links',[]))<=ids)
+        self.assertTrue(len(t['name'])==2 and all(t['name']) and all(t['bio']))
+        if 'period' in t:self.assertIn(t['period'],ids)
+        if t['type'] in ['route','campaign','migration']:self.assertGreaterEqual(len(t['line']),2)
+        for x,y in [t['coord']]+t.get('line',[]):self.assertTrue(13<=x<=86 and 12<=y<=55)
+    for p in people:self.assertTrue(set(p.get('places',[]))<={s['id'] for s in places})

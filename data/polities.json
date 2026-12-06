@@ -65,7 +65,7 @@
       "Samanids",
       "سامانیان"
     ],
-    "color": "#397969",
+    "color": "#368b77",
     "sources": [
       "islam"
     ]
@@ -75,7 +75,7 @@
       "Ghaznavids",
       "غزنویان"
     ],
-    "color": "#397969",
+    "color": "#af7543",
     "sources": [
       "islam"
     ]
@@ -85,7 +85,7 @@
       "Ilkhanate",
       "ایلخانان"
     ],
-    "color": "#397969",
+    "color": "#876caa",
     "sources": [
       "chron"
     ]
@@ -95,7 +95,7 @@
       "Timurids",
       "تیموریان"
     ],
-    "color": "#397969",
+    "color": "#a14f6a",
     "sources": [
       "renaissance"
     ]
@@ -105,7 +105,7 @@
       "Safavid dynasty",
       "صفویان"
     ],
-    "color": "#397969",
+    "color": "#388b87",
     "sources": [
       "chron"
     ]
@@ -115,7 +115,7 @@
       "Hotak rule in Isfahan",
       "حکومت هوتکیان در اصفهان"
     ],
-    "color": "#397969",
+    "color": "#b77a47",
     "sources": [
       "admin"
     ]
@@ -125,7 +125,7 @@
       "Zand dynasty",
       "زندیه"
     ],
-    "color": "#397969",
+    "color": "#8e924d",
     "sources": [
       "admin"
     ]
@@ -135,7 +135,7 @@
       "Qajar dynasty",
       "قاجاریان"
     ],
-    "color": "#397969",
+    "color": "#5273a5",
     "sources": [
       "modern"
     ]
@@ -145,7 +145,7 @@
       "Pahlavi dynasty",
       "پهلوی"
     ],
-    "color": "#397969",
+    "color": "#586c8e",
     "sources": [
       "modern"
     ]
@@ -155,9 +155,53 @@
       "Islamic Republic of Iran",
       "جمهوری اسلامی ایران"
     ],
-    "color": "#397969",
+    "color": "#586f62",
     "sources": [
       "primer"
+    ]
+  },
+  "tahir": {
+    "name": [
+      "Tahirids",
+      "طاهریان"
+    ],
+    "color": "#9a7850",
+    "sources": [
+      "medieval",
+      "medEconomy"
+    ]
+  },
+  "buyid": {
+    "name": [
+      "Buyids",
+      "آل بویه"
+    ],
+    "color": "#805d95",
+    "sources": [
+      "medieval",
+      "medEconomy"
+    ]
+  },
+  "seljuk": {
+    "name": [
+      "Seljuqs",
+      "سلجوقیان"
+    ],
+    "color": "#4a7eac",
+    "sources": [
+      "medieval",
+      "medEconomy"
+    ]
+  },
+  "saffar": {
+    "name": [
+      "Saffarids",
+      "صفاریان"
+    ],
+    "color": "#b27445",
+    "sources": [
+      "medieval",
+      "medEconomy"
     ]
   }
 }

@@ -21,7 +21,12 @@
       "chron"
     ],
     "alias": "Cyrus the Great Kurosh Kurush",
-    "period": "period-acha"
+    "period": "period-acha",
+    "places": [
+      "pasargadae",
+      "susa",
+      "babylon"
+    ]
   },
   {
     "id": "cambyses",
@@ -96,7 +101,12 @@
       "chron"
     ],
     "alias": "Darius the Great Darayavahush",
-    "period": "period-acha"
+    "period": "period-acha",
+    "places": [
+      "persepolis",
+      "susa",
+      "bisotun"
+    ]
   },
   {
     "id": "atossa",
@@ -472,7 +482,10 @@
       "sasan",
       "chron"
     ],
-    "period": "period-sasanian"
+    "period": "period-sasanian",
+    "places": [
+      "firuzabad"
+    ]
   },
   {
     "id": "shapur",
@@ -495,7 +508,10 @@
       "sasan",
       "chron"
     ],
-    "period": "period-sasanian"
+    "period": "period-sasanian",
+    "places": [
+      "bishapur"
+    ]
   },
   {
     "id": "khosrow",
@@ -564,7 +580,10 @@
       "ox",
       "chron"
     ],
-    "period": "period-tahir"
+    "period": "period-tahir",
+    "places": [
+      "nishapur"
+    ]
   },
   {
     "id": "talha",
@@ -656,7 +675,10 @@
       "chron",
       "chron"
     ],
-    "period": "period-saman"
+    "period": "period-saman",
+    "places": [
+      "bukhara"
+    ]
   },
   {
     "id": "mardavij",
@@ -725,7 +747,10 @@
       "chron",
       "chron"
     ],
-    "period": "period-ghaz"
+    "period": "period-ghaz",
+    "places": [
+      "ghazna"
+    ]
   },
   {
     "id": "tughril",
@@ -886,7 +911,10 @@
       "chron",
       "chron"
     ],
-    "period": "period-timur"
+    "period": "period-timur",
+    "places": [
+      "herat"
+    ]
   },
   {
     "id": "shahrukh",
@@ -909,7 +937,10 @@
       "renaissance",
       "chron"
     ],
-    "period": "period-timur"
+    "period": "period-timur",
+    "places": [
+      "herat"
+    ]
   },
   {
     "id": "ismail",
@@ -932,7 +963,11 @@
       "chron",
       "chron"
     ],
-    "period": "period-safavid"
+    "period": "period-safavid",
+    "places": [
+      "tabriz",
+      "chaldiran-area"
+    ]
   },
   {
     "id": "tahmasp",
@@ -978,7 +1013,10 @@
       "square",
       "chron"
     ],
-    "period": "period-safavid"
+    "period": "period-safavid",
+    "places": [
+      "isfahan"
+    ]
   },
   {
     "id": "nader",
@@ -1024,7 +1062,10 @@
       "admin",
       "chron"
     ],
-    "period": "period-zand"
+    "period": "period-zand",
+    "places": [
+      "shiraz"
+    ]
   },
   {
     "id": "agha",
@@ -1070,7 +1111,10 @@
       "modern",
       "chron"
     ],
-    "period": "period-qajar"
+    "period": "period-qajar",
+    "places": [
+      "tehran"
+    ]
   },
   {
     "id": "mozaffar",
@@ -1223,7 +1267,10 @@
     "sources": [
       "epic"
     ],
-    "approx": true
+    "approx": true,
+    "places": [
+      "tus"
+    ]
   },
   {
     "id": "tusi",
@@ -1245,7 +1292,10 @@
       "chron"
     ],
     "approx": false,
-    "period": "period-ilkhan"
+    "period": "period-ilkhan",
+    "places": [
+      "maragha"
+    ]
   },
   {
     "id": "avicenna",
@@ -1266,7 +1316,10 @@
     "sources": [
       "chron"
     ],
-    "approx": true
+    "approx": true,
+    "places": [
+      "bukhara"
+    ]
   },
   {
     "id": "gohar",
@@ -1288,7 +1341,10 @@
       "renaissance"
     ],
     "approx": false,
-    "period": "period-timur"
+    "period": "period-timur",
+    "places": [
+      "herat"
+    ]
   },
   {
     "id": "ebadi",
@@ -1616,5 +1672,428 @@
       "ziggurat"
     ],
     "period": "period-elam"
+  },
+  {
+    "id": "voshmgir",
+    "name": [
+      "Voshmgir",
+      "وشمگیر"
+    ],
+    "reigns": [
+      [
+        935,
+        967
+      ]
+    ],
+    "period": "period-ziyar",
+    "life": null,
+    "bio": [
+      "Succeeded Mardavij and navigated competition between the Buyids and Samanids.",
+      "پس از مرداویج به قدرت رسید و با رقابت آل بویه و سامانیان روبه‌رو بود."
+    ],
+    "sources": [
+      "ziyar"
+    ]
+  },
+  {
+    "id": "qabus",
+    "name": [
+      "Qabus ibn Voshmgir",
+      "قابوس بن وشمگیر"
+    ],
+    "reigns": [
+      [
+        978,
+        981
+      ],
+      [
+        997,
+        1012
+      ]
+    ],
+    "period": "period-ziyar",
+    "life": null,
+    "bio": [
+      "Ziyarid ruler and literary patron whose rule was interrupted by exile. The Gonbad tower is associated with his patronage.",
+      "فرمانروای زیاری و حامی ادب که دورهٔ حکومتش با تبعید گسسته شد؛ برج گنبد قابوس به او وابسته است."
+    ],
+    "sources": [
+      "ziyar",
+      "gonbad"
+    ],
+    "places": [
+      "gonbad-qabus"
+    ]
+  },
+  {
+    "id": "sebuk",
+    "name": [
+      "Sebüktegin",
+      "سبکتگین"
+    ],
+    "reigns": [
+      [
+        977,
+        997
+      ]
+    ],
+    "period": "period-ghaz",
+    "life": null,
+    "bio": [
+      "Ghaznavid founder who consolidated the eastern principality.",
+      "بنیان‌گذار دودمان غزنوی که امارت شرقی را تثبیت کرد."
+    ],
+    "sources": [
+      "ghaz",
+      "khurasanGhaz"
+    ],
+    "places": [
+      "ghazna"
+    ]
+  },
+  {
+    "id": "masud1",
+    "name": [
+      "Masud I",
+      "مسعود یکم غزنوی"
+    ],
+    "reigns": [
+      [
+        1030,
+        1041
+      ]
+    ],
+    "period": "period-ghaz",
+    "life": null,
+    "bio": [
+      "Lost Khurasan to the rising Seljuqs during his reign.",
+      "در دورهٔ فرمانروایی او خراسان به سلجوقیان واگذار شد."
+    ],
+    "sources": [
+      "ghaz",
+      "khurasanGhaz"
+    ],
+    "places": [
+      "ghazna"
+    ]
+  },
+  {
+    "id": "ghazan",
+    "name": [
+      "Ghazan Khan",
+      "غازان خان"
+    ],
+    "reigns": [
+      [
+        1295,
+        1304
+      ]
+    ],
+    "period": "period-ilkhan",
+    "life": null,
+    "bio": [
+      "Ilkhan whose conversion to Islam and reforms marked a major change in dynastic government.",
+      "ایلخانی که گرایشش به اسلام و اصلاحات او دگرگونی مهمی در حکومت دودمان پدید آورد."
+    ],
+    "sources": [
+      "ilkhan"
+    ]
+  },
+  {
+    "id": "oljaytu",
+    "name": [
+      "Oljaytu",
+      "اولجایتو"
+    ],
+    "reigns": [
+      [
+        1304,
+        1316
+      ]
+    ],
+    "period": "period-ilkhan",
+    "life": null,
+    "bio": [
+      "Ilkhanid ruler associated with the monumental complex at Soltaniyeh.",
+      "فرمانروای ایلخانی وابسته به مجموعهٔ یادمانی سلطانیه."
+    ],
+    "sources": [
+      "ilkhan",
+      "solt"
+    ],
+    "places": [
+      "soltaniyeh"
+    ]
+  },
+  {
+    "id": "abu-said",
+    "name": [
+      "Abu Said Bahadur Khan",
+      "ابوسعید بهادرخان"
+    ],
+    "reigns": [
+      [
+        1316,
+        1335
+      ]
+    ],
+    "period": "period-ilkhan",
+    "life": null,
+    "bio": [
+      "The Ilkhanate fragmented after his death.",
+      "پس از مرگ او حکومت ایلخانی دچار تجزیه شد."
+    ],
+    "sources": [
+      "ilkhan"
+    ]
+  },
+  {
+    "id": "shah-safi",
+    "name": [
+      "Shah Safi",
+      "شاه صفی"
+    ],
+    "reigns": [
+      [
+        1629,
+        1642
+      ]
+    ],
+    "period": "period-safavid",
+    "life": null,
+    "bio": [
+      "Succeeded Abbas I; his reign included a settlement of the Ottoman–Safavid frontier.",
+      "جانشین عباس یکم شد و در دوران او توافقی دربارهٔ مرز عثمانی و صفوی صورت گرفت."
+    ],
+    "sources": [
+      "safavid"
+    ],
+    "places": [
+      "isfahan"
+    ]
+  },
+  {
+    "id": "abbas2",
+    "name": [
+      "Abbas II",
+      "شاه عباس دوم"
+    ],
+    "reigns": [
+      [
+        1642,
+        1666
+      ]
+    ],
+    "period": "period-safavid",
+    "life": null,
+    "bio": [
+      "Safavid ruler whose reign included renewed control of Kandahar.",
+      "فرمانروای صفوی که در دوران او قندهار بار دیگر به تصرف صفویان درآمد."
+    ],
+    "sources": [
+      "safavid"
+    ],
+    "places": [
+      "isfahan"
+    ]
+  },
+  {
+    "id": "soleyman1",
+    "name": [
+      "Shah Soleyman",
+      "شاه سلیمان"
+    ],
+    "reigns": [
+      [
+        1666,
+        1694
+      ]
+    ],
+    "period": "period-safavid",
+    "life": null,
+    "bio": [
+      "His long reign followed that of Abbas II.",
+      "فرمانروایی طولانی او پس از عباس دوم آغاز شد."
+    ],
+    "sources": [
+      "safavid"
+    ],
+    "places": [
+      "isfahan"
+    ]
+  },
+  {
+    "id": "soltan-hoseyn",
+    "name": [
+      "Shah Soltan Hoseyn",
+      "شاه سلطان حسین"
+    ],
+    "reigns": [
+      [
+        1694,
+        1722
+      ]
+    ],
+    "period": "period-safavid",
+    "life": null,
+    "bio": [
+      "His reign ended with the surrender of Isfahan in 1722.",
+      "حکومت او با تسلیم اصفهان در ۱۷۲۲ پایان یافت."
+    ],
+    "sources": [
+      "safavid"
+    ],
+    "places": [
+      "isfahan"
+    ]
+  },
+  {
+    "id": "mohammad-qajar",
+    "name": [
+      "Mohammad Shah Qajar",
+      "محمدشاه قاجار"
+    ],
+    "reigns": [
+      [
+        1834,
+        1848
+      ]
+    ],
+    "period": "period-qajar",
+    "life": null,
+    "bio": [
+      "Third Qajar monarch, succeeding his grandfather Fath Ali Shah.",
+      "سومین شاه قاجار که جانشین پدربزرگ خود فتحعلی‌شاه شد."
+    ],
+    "sources": [
+      "qajarChron",
+      "admin"
+    ],
+    "places": [
+      "tehran"
+    ]
+  },
+  {
+    "id": "naser-qajar",
+    "name": [
+      "Naser al-Din Shah",
+      "ناصرالدین‌شاه"
+    ],
+    "reigns": [
+      [
+        1848,
+        1896
+      ]
+    ],
+    "period": "period-qajar",
+    "life": null,
+    "bio": [
+      "His long reign witnessed institutional reforms and growing foreign economic influence.",
+      "دوران طولانی حکومت او شاهد اصلاحات نهادی و افزایش نفوذ اقتصادی خارجی بود."
+    ],
+    "sources": [
+      "qajarChron",
+      "admin"
+    ],
+    "places": [
+      "tehran"
+    ]
+  },
+  {
+    "id": "biruni",
+    "name": [
+      "Abu Rayhan Biruni",
+      "ابوریحان بیرونی"
+    ],
+    "reigns": [],
+    "activity": [
+      1000,
+      1050
+    ],
+    "life": null,
+    "places": [
+      "ghazna"
+    ],
+    "bio": [
+      "Polymath from Khwarazm associated with the Ghaznavid court; active in mathematics, astronomy, chronology and the study of India. The activity interval is approximate.",
+      "دانشمند خوارزمی وابسته به دربار غزنوی و فعال در ریاضیات، اخترشناسی، گاه‌شماری و مطالعهٔ هند؛ بازهٔ فعالیت تقریبی است."
+    ],
+    "sources": [
+      "biruni",
+      "biruniDates"
+    ],
+    "approx": true
+  },
+  {
+    "id": "khayyam",
+    "name": [
+      "Omar Khayyam",
+      "عمر خیام"
+    ],
+    "reigns": [],
+    "activity": [
+      1077,
+      1077
+    ],
+    "life": null,
+    "places": [
+      "nishapur"
+    ],
+    "bio": [
+      "Mathematician whose 1077 commentary investigated problems in Euclidean geometry; the marker represents documented activity rather than lifespan.",
+      "ریاضی‌دانی که در شرح سال ۱۰۷۷ مسائل هندسهٔ اقلیدسی را بررسی کرد؛ نشانگر فعالیت مستند است، نه طول عمر."
+    ],
+    "sources": [
+      "khayyam"
+    ],
+    "approx": false
+  },
+  {
+    "id": "saadi",
+    "name": [
+      "Saadi of Shiraz",
+      "سعدی شیرازی"
+    ],
+    "reigns": [],
+    "activity": [
+      1257,
+      1258
+    ],
+    "life": null,
+    "places": [
+      "shiraz"
+    ],
+    "bio": [
+      "Poet associated with Shiraz and the Bustan and Golestan. This interval represents the composition dates of these major works, not his life dates.",
+      "شاعر وابسته به شیراز و آثار بوستان و گلستان؛ بازه به زمان تألیف این آثار مهم اشاره دارد، نه تاریخ زندگی."
+    ],
+    "sources": [
+      "saadi"
+    ],
+    "approx": false
+  },
+  {
+    "id": "hafez",
+    "name": [
+      "Hafez of Shiraz",
+      "حافظ شیرازی"
+    ],
+    "reigns": [],
+    "activity": null,
+    "life": [
+      1315,
+      1390
+    ],
+    "places": [
+      "shiraz"
+    ],
+    "bio": [
+      "Persian lyric poet associated with Shiraz. His recorded life dates are approximate.",
+      "شاعر غزل‌سرای فارسی وابسته به شیراز؛ تاریخ‌های زندگی تقریبی‌اند."
+    ],
+    "sources": [
+      "hafez"
+    ],
+    "approx": true
   }
 ]

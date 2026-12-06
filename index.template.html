@@ -1,21 +1,20 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#172e2e"><title>Iranian History Atlas · اطلس تاریخ ایران</title><style>/*STYLE*/</style>
-<header><div class="brand"><span class="seal" aria-hidden="true">✷</span><div><strong id="brand"></strong><small id="brandSub"></small></div></div><nav><button id="search"></button><button id="language"></button><button id="theme" aria-label="Theme">◐</button></nav></header>
-<main><section class="intro"><div><div class="eyebrow" id="period"></div><h1 id="title"></h1></div><button id="sources"></button></section>
+<main><section class="atlas" id="atlas" aria-labelledby="title"><div class="hud" id="hud"><header><div class="brand"><span class="seal" aria-hidden="true">✷</span><div><strong id="brand"></strong><small id="brandSub"></small></div></div><nav><button id="search"></button><button id="language"></button><button id="theme" aria-label="Theme">◐</button></nav></header>
+<section class="intro"><div><div class="eyebrow" id="period"></div><h1 id="title"></h1></div><button id="sources"></button></section>
 <div class="journey"><label><span id="browseLabel"></span><select id="browse"></select></label><div class="overview" dir="ltr"><div><span id="beginDate"></span><span id="endDate"></span></div><input id="travel" type="range" min="-61000" max="2025" step="1"></div><button id="whole"></button></div>
-<section class="atlas" id="atlas" aria-labelledby="title">
+</div>
   <div class="plate">
     <div id="mapPane">
       <svg id="map" role="group" tabindex="0"></svg>
-      <div class="maphead"><div class="mapHeading"><button id="layers"></button><span id="borderDate" hidden></span></div><span class="compass" aria-hidden="true">N<br>✦</span></div>
+      <div class="maphead"><div class="mapHeading"><button id="layers"></button><button id="compare"></button><span id="borderDate" hidden></span><span id="comparisonDate" hidden></span></div><span class="compass" aria-hidden="true">N<br>✦</span></div>
       <div class="maptools"><button id="mplus">+</button><button id="mminus">−</button><button id="reset">⌖</button><button id="expandMap">⛶</button></div>
-      <div class="mapDate" dir="ltr"><button class="yearStep" id="earlier">‹</button><button id="editYear"><span id="year"></span> <small id="era"></small><span class="chevron" aria-hidden="true">⌄</span></button><button class="yearStep" id="later">›</button></div>
     </div>
     <div id="timePane">
+      <div class="mapDate" dir="ltr"><button class="yearStep" id="earlier">‹</button><button id="editYear"><span id="year"></span> <small id="era"></small><span class="chevron" aria-hidden="true">⌄</span></button><button class="yearStep" id="later">›</button></div>
       <div id="chart" tabindex="0" role="group" dir="ltr"></div>
-      <div class="toolshelf"><div class="tabs"><button id="gene"></button><button id="succession"></button><button id="clearBranch" hidden></button></div><div class="controls"><button id="play"></button><button id="tminus">−</button><button id="tplus">+</button><select id="category"></select></div></div>
+      <div class="toolshelf"><div class="tabs"><button id="gene"></button><button id="succession"></button><button id="clearBranch" hidden></button><button id="toggleTimeline"></button></div><div class="controls"><button id="play"></button><button id="tminus">−</button><button id="tplus">+</button><select id="category"></select></div></div>
       <div class="timelinefoot"><span id="lineLegend"></span><span id="dragHint"></span></div>
     </div>
   </div>
-  <aside><div class="eyebrow" id="contextLabel"></div><h2 id="who"></h2><p id="desc"></p><button class="more" id="openProfile"></button><hr><div class="eyebrow" id="eventLabel"></div><button id="nearEvent"></button><hr><div class="eyebrow" id="legendTitle"></div><div id="legend"></div></aside>
-</section>
-</main><dialog id="modal"><div class="dialogtop"><span class="eyebrow" id="dialogKind"></span><button id="close" aria-label="Close">×</button></div><article id="body"></article></dialog><script>/*DATA*/</script><script>/*APP*/</script></html>
+  <aside id="contextPane"><details id="contextDetails" open><summary><span class="eyebrow" id="contextLabel"></span><h2 id="who"></h2></summary><div class="contextBody"><p id="desc"></p><button class="more" id="openProfile"></button><hr><div class="eyebrow" id="eventLabel"></div><button id="nearEvent"></button><hr><div class="eyebrow" id="legendTitle"></div><div id="legend"></div><hr><div class="eyebrow" id="relatedLabel"></div><div id="relatedMap"></div></div></details></aside>
+<dialog id="modal"><div class="dialogtop"><span class="eyebrow" id="dialogKind"></span><button id="close" aria-label="Close">×</button></div><article id="body"></article></dialog></section></main><script>/*DATA*/</script><script>/*APP*/</script></html>

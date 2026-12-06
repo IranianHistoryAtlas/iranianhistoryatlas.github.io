@@ -926,5 +926,205 @@
       "zarzi",
       "obsidian"
     ]
+  },
+  {
+    "id": "bisotun-inscription",
+    "name": [
+      "Bisotun inscription",
+      "کتیبهٔ بیستون"
+    ],
+    "year": -521,
+    "place": "bisotun",
+    "people": [
+      "darius"
+    ],
+    "category": "culture",
+    "bio": [
+      "Darius commissioned the monument during the early years of his reign. The displayed year is approximate.",
+      "داریوش در سال‌های آغازین فرمانروایی دستور ساخت این اثر را داد؛ سال نمایش تقریبی است."
+    ],
+    "sources": [
+      "bisotun"
+    ]
+  },
+  {
+    "id": "qabus-tower",
+    "name": [
+      "Gonbad tower construction",
+      "ساخت برج گنبد قابوس"
+    ],
+    "year": 1006,
+    "place": "gonbad-qabus",
+    "people": [
+      "qabus"
+    ],
+    "category": "building",
+    "bio": [
+      "Construction of the tower associated with Qabus.",
+      "ساخت برج وابسته به قابوس."
+    ],
+    "sources": [
+      "gonbad"
+    ]
+  },
+  {
+    "id": "solt-dome",
+    "name": [
+      "Soltaniyeh mausoleum construction begins",
+      "آغاز ساخت آرامگاه سلطانیه"
+    ],
+    "year": 1302,
+    "place": "soltaniyeh",
+    "people": [
+      "oljaytu"
+    ],
+    "category": "building",
+    "bio": [
+      "The mausoleum was built over the following decade.",
+      "آرامگاه در دههٔ بعد ساخته شد."
+    ],
+    "sources": [
+      "solt"
+    ]
+  },
+  {
+    "id": "chaldiran1514",
+    "name": [
+      "Battle of Chaldiran",
+      "نبرد چالدران"
+    ],
+    "year": 1514,
+    "place": "chaldiran-area",
+    "people": [
+      "ismail"
+    ],
+    "category": "conquest",
+    "bio": [
+      "Ottoman victory over Safavid forces in northwestern Iran. The mapped location is regional and approximate.",
+      "پیروزی عثمانی بر نیروهای صفوی در شمال‌غرب ایران؛ موقعیت روی نقشه منطقه‌ای و تقریبی است."
+    ],
+    "sources": [
+      "chaldiran"
+    ]
+  },
+  {
+    "id": "ghazan-conversion",
+    "name": [
+      "Ghazan becomes Ilkhan",
+      "غازان به ایلخانی می‌رسد"
+    ],
+    "year": 1295,
+    "place": null,
+    "people": [
+      "ghazan"
+    ],
+    "category": "succession",
+    "bio": [
+      "Ghazan came to power and adopted Islam.",
+      "غازان به قدرت رسید و اسلام را پذیرفت."
+    ],
+    "sources": [
+      "ilkhan"
+    ]
+  },
+  {
+    "id": "abu-said-death",
+    "name": [
+      "Death of Abu Said",
+      "مرگ ابوسعید"
+    ],
+    "year": 1335,
+    "place": null,
+    "people": [
+      "abu-said"
+    ],
+    "category": "succession",
+    "bio": [
+      "His death was followed by political fragmentation of the Ilkhanate.",
+      "پس از مرگ او قلمرو ایلخانی تجزیهٔ سیاسی یافت."
+    ],
+    "sources": [
+      "ilkhan"
+    ]
+  },
+  {
+    "id": "qajar-reforms",
+    "name": [
+      "Amir Kabir becomes chief minister",
+      "امیرکبیر صدراعظم می‌شود"
+    ],
+    "year": 1848,
+    "place": "tehran",
+    "people": [
+      "naser-qajar"
+    ],
+    "category": "society",
+    "bio": [
+      "Mirza Taqi Khan began a reform program as chief minister.",
+      "میرزا تقی‌خان در جایگاه صدراعظم برنامهٔ اصلاحات را آغاز کرد."
+    ],
+    "sources": [
+      "qajarChron"
+    ]
+  },
+  {
+    "id": "khayyam-euclid",
+    "year": 1077,
+    "name": [
+      "Khayyam completes Euclid commentary",
+      "پایان شرح اقلیدس خیام"
+    ],
+    "place": null,
+    "people": [
+      "khayyam"
+    ],
+    "category": "culture",
+    "bio": [
+      "A documented work of mathematics completed in December 1077.",
+      "اثری مستند در ریاضیات که در دسامبر ۱۰۷۷ تکمیل شد."
+    ],
+    "sources": [
+      "khayyam"
+    ]
+  },
+  {
+    "id": "saadi-golestan",
+    "year": 1258,
+    "name": [
+      "Completion of the Golestan",
+      "تألیف گلستان"
+    ],
+    "place": "shiraz",
+    "people": [
+      "saadi"
+    ],
+    "category": "culture",
+    "bio": [
+      "Saadi completed his influential work combining prose and verse.",
+      "سعدی اثر اثرگذار خود را در ترکیب نثر و نظم به پایان رساند."
+    ],
+    "sources": [
+      "saadi"
+    ]
+  },
+  {
+    "id": "seljuk-movement-1035",
+    "year": 1035,
+    "name": [
+      "Seljuq migration into Khurasan",
+      "مهاجرت سلجوقیان به خراسان"
+    ],
+    "place": null,
+    "people": [
+      "tughril"
+    ],
+    "category": "society",
+    "bio": [
+      "Oghuz groups under Seljuq leaders crossed into Khurasan; the related map line represents a broad regional movement only.",
+      "گروه‌های اوغوز تحت رهبری سلجوقیان به خراسان رفتند؛ خط نقشه تنها نمایانگر جابه‌جایی کلی منطقه‌ای است."
+    ],
+    "sources": [
+      "seljukMovement"
+    ]
   }
 ]

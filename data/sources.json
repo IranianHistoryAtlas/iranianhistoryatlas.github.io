@@ -142,5 +142,153 @@
   "obsidian": [
     "Frahm et al. · Zarzi cave obsidian",
     "https://www.sciencedirect.com/science/article/pii/S2352409X18304395"
+  ],
+  "pasargadae": [
+    "UNESCO · Pasargadae",
+    "https://whc.unesco.org/en/list/1106/"
+  ],
+  "pasargadaeMap": [
+    "UNESCO · Pasargadae coordinates",
+    "https://whc.unesco.org/en/list/1106/maps/"
+  ],
+  "bisotun": [
+    "UNESCO · Bisotun",
+    "https://whc.unesco.org/en/list/1222/"
+  ],
+  "bisotunMap": [
+    "UNESCO · Bisotun coordinates",
+    "https://whc.unesco.org/en/list/1222/maps/"
+  ],
+  "farsSites": [
+    "UNESCO · Sassanid Archaeological Landscape of Fars Region",
+    "https://whc.unesco.org/en/list/1568/"
+  ],
+  "farsMap": [
+    "UNESCO · Fars component coordinates",
+    "https://whc.unesco.org/en/list/1568/maps/"
+  ],
+  "takht": [
+    "UNESCO · Takht-e Soleyman",
+    "https://whc.unesco.org/en/list/1077/"
+  ],
+  "takhtMap": [
+    "UNESCO · Takht-e Soleyman coordinates",
+    "https://whc.unesco.org/en/list/1077/maps/"
+  ],
+  "gonbad": [
+    "UNESCO · Gonbad-e Qabus",
+    "https://whc.unesco.org/en/list/1398/"
+  ],
+  "gonbadMap": [
+    "UNESCO · Gonbad-e Qabus coordinates",
+    "https://whc.unesco.org/en/list/1398/maps/"
+  ],
+  "solt": [
+    "UNESCO · Soltaniyeh",
+    "https://whc.unesco.org/en/list/1188/"
+  ],
+  "soltMap": [
+    "UNESCO · Soltaniyeh coordinates",
+    "https://whc.unesco.org/en/list/1188/maps/"
+  ],
+  "bam": [
+    "UNESCO · Bam and its Cultural Landscape",
+    "https://whc.unesco.org/en/list/1208/"
+  ],
+  "bamMap": [
+    "UNESCO · Bam coordinates",
+    "https://whc.unesco.org/en/list/1208/maps/"
+  ],
+  "royalRoad": [
+    "Iranica · Commerce in the Achaemenid period",
+    "https://www.iranicaonline.org/articles/commerce-ii/"
+  ],
+  "satrapies": [
+    "Iranica · Achaemenid satrapies",
+    "https://www.iranicaonline.org/articles/achaemenid-satrapies/"
+  ],
+  "medieval": [
+    "Iranica · Iranian identity in the medieval Islamic period",
+    "https://www.iranicaonline.org/articles/iranian-identity-iii-medieval-islamic-period/"
+  ],
+  "medEconomy": [
+    "Iranica · Economy from the Arab conquest to the Ilkhanids",
+    "https://www.iranicaonline.org/articles/economy-v-from-the-arab-conquest-to-the-end-of-the-il-khanids/"
+  ],
+  "ziyar": [
+    "Iranica · Ziyarids",
+    "https://www.iranicaonline.org/articles/ziyarids/"
+  ],
+  "ghaz": [
+    "Iranica · Ghaznavids",
+    "https://www.iranicaonline.org/articles/ghaznavids/"
+  ],
+  "khurasanGhaz": [
+    "Iranica · Khorasan from the Ghaznavids to the Mongol conquest",
+    "https://www.iranicaonline.org/articles/khorasan-vii-history-from-the-ghaznavids-to-the-mongol-conquest/"
+  ],
+  "safavid": [
+    "Iranica · Safavid dynasty",
+    "https://www.iranicaonline.org/articles/safavids/"
+  ],
+  "ilkhan": [
+    "Iranica · Ilkhanid dynastic history",
+    "https://www.iranicaonline.org/articles/il-khanids-i-dynastic-history/"
+  ],
+  "qajarChron": [
+    "Iranica · Chronology of Iranian history, part 2",
+    "https://www.iranicaonline.org/articles/chronology-of-iranian-history-part-2/"
+  ],
+  "chaldiran": [
+    "Iranica · Battle of Chaldiran",
+    "https://www.iranicaonline.org/articles/calderan-battle/"
+  ],
+  "caravan": [
+    "UNESCO · Persian Caravanserai",
+    "https://whc.unesco.org/en/list/1668"
+  ],
+  "saffar": [
+    "Iranica · Saffarids",
+    "https://www.iranicaonline.org/articles/saffarids/"
+  ],
+  "biruni": [
+    "Iranica · Biruni, life",
+    "https://www.iranicaonline.org/articles/biruni-abu-rayhan-index/biruni-abu-rayhan-i-life/"
+  ],
+  "biruniDates": [
+    "Iranica · Biruni",
+    "https://www.iranicaonline.org/articles/biruni-abu-rayhan-index/"
+  ],
+  "saadi": [
+    "Iranica · Saʿdi",
+    "https://www.iranicaonline.org/articles/sadi-sirazi/"
+  ],
+  "hafez": [
+    "Iranica · Hafez",
+    "https://www.iranicaonline.org/articles/hafez/"
+  ],
+  "khayyam": [
+    "Iranica · Omar Khayyam as mathematician",
+    "https://www.iranicaonline.org/articles/khayyam-omar/khayyam-omar-xiv-as-mathematician/"
+  ],
+  "fortification": [
+    "Iranica · Persepolis Elamite tablets",
+    "https://www.iranicaonline.org/articles/persepolis-elamite-tablets/"
+  ],
+  "cylinder": [
+    "Metropolitan Museum · Cyrus Cylinder and ancient Persia",
+    "https://www.metmuseum.org/exhibitions/listings/2013/cyrus-cylinder"
+  ],
+  "cylinderText": [
+    "Iranica · Cyrus cylinder",
+    "https://www.iranicaonline.org/articles/cyrus-iv/"
+  ],
+  "alexander": [
+    "Iranica · Alexander the Great",
+    "https://www.iranicaonline.org/articles/alexander-the-great/"
+  ],
+  "seljukMovement": [
+    "Iranica · Chaghri Beg",
+    "https://www.iranicaonline.org/articles/cagri-beg-dawud-b/"
   ]
 }

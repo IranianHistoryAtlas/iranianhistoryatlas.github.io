@@ -1,0 +1,440 @@
+[
+  {
+    "id": "royal-road",
+    "type": "route",
+    "name": [
+      "Susa–Sardis Royal Road",
+      "راه شاهی شوش–سارد"
+    ],
+    "start": -500,
+    "end": -330,
+    "coord": [
+      38,
+      36
+    ],
+    "line": [
+      [
+        48.25,
+        32.189
+      ],
+      [
+        28.04,
+        38.49
+      ]
+    ],
+    "precision": "schematic",
+    "bio": [
+      "Documented imperial road between Susa and Sardis; the straight connector shows endpoints only, not the ancient itinerary or distance.",
+      "راه مستند شاهنشاهی میان شوش و سارد؛ خط مستقیم تنها پیوند دو پایانه را نمایش می‌دهد، نه مسیر واقعی یا فاصلهٔ باستانی."
+    ],
+    "sources": [
+      "royalRoad"
+    ],
+    "links": [
+      "susa",
+      "sardis"
+    ]
+  },
+  {
+    "id": "babylon-ecbatana-link",
+    "type": "route",
+    "name": [
+      "Babylon–Ecbatana connection",
+      "پیوند بابل–هگمتانه"
+    ],
+    "start": -500,
+    "end": -330,
+    "coord": [
+      46.4,
+      33.7
+    ],
+    "line": [
+      [
+        44.42,
+        32.54
+      ],
+      [
+        48.51,
+        34.8
+      ]
+    ],
+    "precision": "schematic",
+    "bio": [
+      "Literary evidence describes a road connecting these centers. The connector is diagrammatic, not a reconstruction of its alignment.",
+      "منابع تاریخی از راهی میان این مراکز یاد می‌کنند. خط به‌شکل نموداری است و بازسازی مسیر نیست."
+    ],
+    "sources": [
+      "royalRoad"
+    ],
+    "links": [
+      "babylon",
+      "ecbatana"
+    ]
+  },
+  {
+    "id": "admin-susiana",
+    "type": "admin",
+    "name": [
+      "Susiana / Ūja",
+      "شوشان / اوجه"
+    ],
+    "start": -500,
+    "end": -330,
+    "coord": [
+      48.25,
+      32.189
+    ],
+    "precision": "regional",
+    "bio": [
+      "Susa region formed part of an Achaemenid administrative complex; marker locates a center, not its boundary.",
+      "منطقهٔ شوش بخشی از مجموعهٔ اداری هخامنشی بود؛ نشانگر مرکز است نه مرز."
+    ],
+    "sources": [
+      "satrapies"
+    ],
+    "links": [
+      "susa"
+    ]
+  },
+  {
+    "id": "admin-lydia",
+    "type": "admin",
+    "name": [
+      "Lydia",
+      "لیدی"
+    ],
+    "start": -500,
+    "end": -330,
+    "coord": [
+      28.04,
+      38.49
+    ],
+    "precision": "regional",
+    "bio": [
+      "Sardis was a center of the Lydian administrative division. Territorial borders are not supplied.",
+      "سارد از مراکز بخش اداری لیدی بود؛ مرزهای قلمرو ترسیم نشده‌اند."
+    ],
+    "sources": [
+      "satrapies"
+    ],
+    "links": [
+      "sardis"
+    ]
+  },
+  {
+    "id": "admin-babylonia",
+    "type": "admin",
+    "name": [
+      "Babylonia",
+      "بابل"
+    ],
+    "start": -500,
+    "end": -330,
+    "coord": [
+      44.42,
+      32.54
+    ],
+    "precision": "regional",
+    "bio": [
+      "Babylonia remained an important imperial administrative complex. The marker is a representative location.",
+      "بابل مجموعهٔ اداری مهم شاهنشاهی بود؛ نشانگر موقعیتی نماینده است."
+    ],
+    "sources": [
+      "satrapies"
+    ],
+    "links": [
+      "babylon"
+    ]
+  },
+  {
+    "id": "regional-tahir",
+    "type": "regional",
+    "name": [
+      "Tahirid Khurasan",
+      "خراسان طاهریان"
+    ],
+    "start": 821,
+    "end": 873,
+    "coord": [
+      58.8,
+      36.21
+    ],
+    "period": "period-tahir",
+    "precision": "regional",
+    "bio": [
+      "Tahirid authority in Khurasan.",
+      "فرمانروایی طاهریان در خراسان."
+    ],
+    "sources": [
+      "medieval",
+      "medEconomy"
+    ],
+    "links": [
+      "nishapur"
+    ]
+  },
+  {
+    "id": "regional-saman",
+    "type": "regional",
+    "name": [
+      "Samanid Transoxiana",
+      "فرارود سامانیان"
+    ],
+    "start": 892,
+    "end": 999,
+    "coord": [
+      64.42,
+      39.77
+    ],
+    "period": "period-saman",
+    "precision": "regional",
+    "bio": [
+      "Bukhara was a major Samanid court center.",
+      "بخارا از مراکز اصلی دربار سامانی بود."
+    ],
+    "sources": [
+      "medieval",
+      "medEconomy"
+    ],
+    "links": [
+      "bukhara"
+    ]
+  },
+  {
+    "id": "regional-saffar",
+    "type": "regional",
+    "name": [
+      "Saffarid Sistan",
+      "سیستان صفاریان"
+    ],
+    "start": 861,
+    "end": 1003,
+    "coord": [
+      61.5,
+      31
+    ],
+    "period": "period-saffar",
+    "precision": "regional",
+    "bio": [
+      "Regional locator for Saffarid power in Sistan; no boundary is implied.",
+      "نشانگر منطقه‌ای قدرت صفاری در سیستان؛ نشان‌دهندهٔ مرز نیست."
+    ],
+    "sources": [
+      "saffar",
+      "medEconomy"
+    ],
+    "links": []
+  },
+  {
+    "id": "regional-ziyar",
+    "type": "regional",
+    "name": [
+      "Ziyarid Caspian region",
+      "ناحیهٔ خزری زیاریان"
+    ],
+    "start": 935,
+    "end": 1043,
+    "coord": [
+      54.5,
+      36.9
+    ],
+    "period": "period-ziyar",
+    "precision": "regional",
+    "bio": [
+      "Regional presence in the southern Caspian area; authority varied and was contested.",
+      "حضور منطقه‌ای در جنوب دریای خزر؛ دامنهٔ فرمانروایی متغیر و مورد مناقشه بود."
+    ],
+    "sources": [
+      "ziyar",
+      "medEconomy"
+    ],
+    "links": []
+  },
+  {
+    "id": "regional-buyid",
+    "type": "regional",
+    "name": [
+      "Buyid Fars",
+      "فارس آل بویه"
+    ],
+    "start": 934,
+    "end": 1062,
+    "coord": [
+      52.54,
+      29.61
+    ],
+    "period": "period-buyid",
+    "precision": "regional",
+    "bio": [
+      "A regional locator for Buyid political power; branches and control changed over time.",
+      "نشانگر منطقه‌ای قدرت آل بویه؛ شاخه‌ها و فرمانروایی در طول زمان تغییر کردند."
+    ],
+    "sources": [
+      "medieval",
+      "medEconomy"
+    ],
+    "links": [
+      "shiraz"
+    ]
+  },
+  {
+    "id": "regional-ghaz",
+    "type": "regional",
+    "name": [
+      "Ghaznavid Ghazna",
+      "غزنهٔ غزنویان"
+    ],
+    "start": 977,
+    "end": 1150,
+    "coord": [
+      68.42,
+      33.55
+    ],
+    "period": "period-ghaz",
+    "precision": "regional",
+    "bio": [
+      "Ghazna served as a political center of this dynasty.",
+      "غزنه مرکز سیاسی این دودمان بود."
+    ],
+    "sources": [
+      "medieval",
+      "medEconomy"
+    ],
+    "links": [
+      "ghazna"
+    ]
+  },
+  {
+    "id": "alexander-campaign",
+    "type": "campaign",
+    "name": [
+      "Alexander’s occupation of major centers",
+      "تصرف مراکز اصلی به‌دست اسکندر"
+    ],
+    "start": -331,
+    "end": -330,
+    "coord": [
+      48.25,
+      32.19
+    ],
+    "line": [
+      [
+        44.42,
+        32.54
+      ],
+      [
+        48.25,
+        32.189
+      ],
+      [
+        52.89,
+        29.935
+      ]
+    ],
+    "precision": "schematic",
+    "bio": [
+      "The three documented political centers mark the succession of major occupations in 331–330 BCE. Connecting lines are schematic, not reconstructed military itineraries.",
+      "سه مرکز سیاسی مستند توالی تصرف‌های عمده در سال‌های ۳۳۱–۳۳۰ پ.م. را نشان می‌دهند؛ خطوط نموداری‌اند، نه بازسازی مسیر نظامی."
+    ],
+    "sources": [
+      "alexander"
+    ],
+    "links": [
+      "babylon",
+      "susa",
+      "persepolis",
+      "alex"
+    ]
+  },
+  {
+    "id": "seljuk-migration",
+    "type": "migration",
+    "name": [
+      "Oghuz–Seljuq movement into Khurasan",
+      "جابه‌جایی اوغوز–سلجوقی به خراسان"
+    ],
+    "start": 1035,
+    "end": 1035,
+    "coord": [
+      61,
+      37.5
+    ],
+    "line": [
+      [
+        64.5,
+        40
+      ],
+      [
+        58.8,
+        36.21
+      ]
+    ],
+    "precision": "schematic",
+    "bio": [
+      "A regional connector from Transoxiana to Khurasan illustrates the documented migration of 1035. Endpoints represent broad regions, not camps or a surveyed route.",
+      "پیوند منطقه‌ای از فرارود به خراسان، مهاجرت مستند ۱۰۳۵ را نشان می‌دهد؛ پایانه‌ها نمایندهٔ مناطق کلی‌اند، نه اردوگاه یا مسیر دقیق."
+    ],
+    "sources": [
+      "seljukMovement"
+    ],
+    "links": [
+      "tughril",
+      "nishapur",
+      "seljuk-movement-1035"
+    ]
+  },
+  {
+    "id": "cyrus-cylinder",
+    "type": "evidence",
+    "name": [
+      "Cyrus Cylinder",
+      "منشور کوروش"
+    ],
+    "start": -539,
+    "end": -530,
+    "coord": [
+      44.42,
+      32.54
+    ],
+    "precision": "regional",
+    "bio": [
+      "A Babylonian clay foundation inscription composed after Cyrus took Babylon. The map indicates the archaeological find city; the original is held by the British Museum (90920). Display interval is a reign-context reference, not a precise object date.",
+      "کتیبه‌ای گِلی به زبان بابلی که پس از فتح بابل به‌دست کوروش ساخته شد؛ نقشه شهر محل کشف را نشان می‌دهد. اصل اثر در موزهٔ بریتانیا (۹۰۹۲۰) نگهداری می‌شود. بازهٔ نمایش مرجع دوران فرمانروایی است، نه تاریخ دقیق ساخت."
+    ],
+    "sources": [
+      "cylinder",
+      "cylinderText"
+    ],
+    "links": [
+      "babylon",
+      "cyrus",
+      "bab"
+    ]
+  },
+  {
+    "id": "persepolis-tablets",
+    "type": "evidence",
+    "name": [
+      "Persepolis Fortification Archive",
+      "بایگانی باروی تخت جمشید"
+    ],
+    "start": -509,
+    "end": -494,
+    "coord": [
+      52.89,
+      29.935
+    ],
+    "precision": "regional",
+    "bio": [
+      "Clay documents from the reign of Darius I provide evidence of administrative transactions and institutions. Marker represents the archive’s find site.",
+      "اسناد گِلی دوران داریوش یکم شواهدی دربارهٔ مبادلات و نهادهای اداری فراهم می‌کنند؛ نشانگر محل کشف بایگانی است."
+    ],
+    "sources": [
+      "fortification"
+    ],
+    "links": [
+      "persepolis",
+      "darius"
+    ]
+  }
+]

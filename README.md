@@ -20,7 +20,7 @@ Open http://localhost:8000. No application server, map tokens, network fonts, ru
 - Click a marker, name, bar or family link to inspect its evidence. Use the profiles to move between relatives, successors, events and places.
 - Drag the timeline, play successive years, click the year badge to enter a year, or focus the timeline and press the arrow keys. Shift advances by a decade. Zoom buttons change the scale.
 - Search English or Persian names and events with the search button or slash key. Persian and Arabic letter variants and Persian digits are normalized. The chronological axis retains the same direction in Persian.
-- Pan or pinch the map. **Layers** controls relief, modern borders, settlements, lifespans, events and map height. Appearance, language, layers and height are saved on this browser.
+- Pan or pinch the map. **Layers** controls relief, modern borders, settlements, lifespans, events and timeline height. Appearance, language, layers and timeline height are saved on this browser.
 
 ## Validate and deploy
 
@@ -43,3 +43,7 @@ For GitHub Pages, use a public repository named **iranian-history-atlas**, with 
 - [Sources and asset licensing](docs/credits.md)
 
 The full-span edition is a curated catalogue. Dates, city visibility and political control are independently modeled. Historical density varies across periods. See record citations, site coverage intervals, and editorial notes for interpretation.
+
+## Map-first edition
+
+The full-stage map remains behind the timeline, navigation and record inspector. Select Compare for a second dated territorial outline; clear it without changing historical time. Political entities in a single source snapshot use separate colors, and regional political reference markers show evidence without asserting additional territorial polygons. Layers expose archaeology, monuments, schematic roads, migration and campaign connectors, object/archival find sites, administrative reference points, approximate battle regions and hydrology. Routes are endpoint connectors, not surveyed itineraries. The catalogue contains 37 periods, 88 people, 32 places, 57 events, 70 relationship records, 39 border snapshots and 15 thematic geographic records. The additions are selective and do not imply complete historical coverage.
