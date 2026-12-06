@@ -1,0 +1,140 @@
+[
+  {
+    "id": "adj-saf-ottoman",
+    "iranianPolityId": "period-safavid",
+    "neighboringPolityId": "neighbor-ottoman",
+    "validFrom": 1555,
+    "validUntil": 1722,
+    "relationshipType": "frontier-zone",
+    "sources": [
+      "ottomanBorder",
+      "ottomanSafavid"
+    ],
+    "notes": [
+      "The Peace of Amasya and later Zohab attest a changing western frontier. Coverage ends at the fall of Isfahan, not the formal dynastic end.",
+      "صلح آماسیه و سپس زهاب مرز غربی متغیر را مستند می‌کنند. پوشش در سقوط اصفهان پایان می‌یابد، نه پایان رسمی دودمان."
+    ],
+    "confidenceLevel": "moderate"
+  },
+  {
+    "id": "adj-saf-mughal",
+    "iranianPolityId": "period-safavid",
+    "neighboringPolityId": "neighbor-mughal",
+    "validFrom": 1638,
+    "validUntil": 1722,
+    "relationshipType": "disputed-frontier",
+    "sources": [
+      "kandaharFrontier",
+      "safavid",
+      "abbasII"
+    ],
+    "notes": [
+      "Kandahar passed to the Mughals in 1638 and was recovered by the Safavids in 1649. The displayed interval is a broad period of documented frontier relations, not continuous control or an exact border.",
+      "قندهار در ۱۶۳۸ به گورکانیان رسید و در ۱۶۴۹ به دست صفویان بازپس گرفته شد. این بازه دوره‌ای کلی از روابط مرزی مستند است، نه کنترل پیوسته یا مرز دقیق."
+    ],
+    "confidenceLevel": "moderate"
+  },
+  {
+    "id": "adj-saf-bukhara",
+    "iranianPolityId": "period-safavid",
+    "neighboringPolityId": "neighbor-bukhara",
+    "validFrom": 1598,
+    "validUntil": 1699,
+    "relationshipType": "disputed-frontier",
+    "sources": [
+      "bukharaFrontier",
+      "khorasanFrontier",
+      "centralAsia"
+    ],
+    "notes": [
+      "A conservative editorial interval spanning the Safavid recovery of Khorasan around 1598 and the documented seventeenth-century frontier rivalry. 1699 is a century-end coverage cutoff, not a treaty or dissolution.",
+      "بازهٔ محتاطانهٔ ویراستاری از بازپس‌گیری خراسان حدود ۱۵۹۸ تا رقابت مرزی مستند سدهٔ هفدهم. سال ۱۶۹۹ حد پوشش سده است، نه تاریخ پیمان یا انحلال."
+    ],
+    "confidenceLevel": "moderate"
+  },
+  {
+    "id": "adj-afsh-ottoman",
+    "iranianPolityId": "period-afshar",
+    "neighboringPolityId": "neighbor-ottoman",
+    "validFrom": 1736,
+    "validUntil": 1747,
+    "relationshipType": "disputed-frontier",
+    "sources": [
+      "ottomanAfsharZand",
+      "ottomanBorder"
+    ],
+    "notes": [
+      "Coverage restricted to Nader Shah's reign; wars and diplomacy reshaped the frontier.",
+      "پوشش محدود به فرمانروایی نادرشاه است؛ جنگ‌ها و دیپلماسی مرز را تغییر دادند."
+    ],
+    "confidenceLevel": "moderate"
+  },
+  {
+    "id": "adj-zand-ottoman",
+    "iranianPolityId": "period-zand",
+    "neighboringPolityId": "neighbor-ottoman",
+    "validFrom": 1751,
+    "validUntil": 1794,
+    "relationshipType": "frontier-zone",
+    "sources": [
+      "ottomanAfsharZand"
+    ],
+    "notes": [
+      "Broad editorial interval of Zand–Ottoman relations, including the Basra conflict; not a claim of fixed borders.",
+      "بازهٔ کلی روابط زند و عثمانی، از جمله منازعهٔ بصره؛ نه ادعای مرز ثابت."
+    ],
+    "confidenceLevel": "moderate"
+  },
+  {
+    "id": "adj-qaj-ottoman",
+    "iranianPolityId": "period-qajar",
+    "neighboringPolityId": "neighbor-ottoman",
+    "validFrom": 1789,
+    "validUntil": 1922,
+    "relationshipType": "frontier-zone",
+    "sources": [
+      "ottomanBorder"
+    ],
+    "notes": [
+      "Broad overlap of Qajar rule and Ottoman sovereignty; the Erzurum treaties and commissions document a shifting frontier, not a constant line.",
+      "هم‌زمانی کلی فرمانروایی قاجار و حاکمیت عثمانی؛ پیمان‌های ارزروم و کمیسیون‌ها مرز متغیر را مستند می‌کنند، نه خطی ثابت."
+    ],
+    "confidenceLevel": "moderate"
+  },
+  {
+    "id": "adj-qaj-russia",
+    "iranianPolityId": "period-qajar",
+    "neighboringPolityId": "neighbor-russia",
+    "validFrom": 1813,
+    "validUntil": 1917,
+    "relationshipType": "territorial-border",
+    "sources": [
+      "russianBorder",
+      "russianDates"
+    ],
+    "notes": [
+      "The 1813 Treaty of Golestan established a defined frontier; the 1828 Treaty of Turkmenchay moved it south. Dates do not imply static borders.",
+      "عهدنامهٔ گلستان در ۱۸۱۳ مرزی معین ایجاد کرد؛ عهدنامهٔ ترکمانچای در ۱۸۲۸ آن را به جنوب برد. این بازه به معنی مرز ثابت نیست."
+    ],
+    "confidenceLevel": "high"
+  },
+  {
+    "id": "adj-qaj-afghanistan",
+    "iranianPolityId": "period-qajar",
+    "neighboringPolityId": "neighbor-afghanistan",
+    "validFrom": 1863,
+    "validUntil": 1925,
+    "relationshipType": "disputed-frontier",
+    "sources": [
+      "afghanHistory",
+      "afghanBorder",
+      "afghanSistan",
+      "afghanQajar"
+    ],
+    "notes": [
+      "Coverage begins with Herat's incorporation in 1863 and includes subsequent boundary arbitration. Earlier Afghan–Qajar relations are not yet catalogued.",
+      "پوشش از پیوستن هرات در ۱۸۶۳ آغاز می‌شود و داوری‌های مرزی بعدی را در بر می‌گیرد. روابط پیشین افغانستان و قاجار هنوز فهرست نشده‌اند."
+    ],
+    "confidenceLevel": "moderate"
+  }
+]

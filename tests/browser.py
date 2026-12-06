@@ -27,9 +27,11 @@ with sync_playwright() as pw:
             if(!s.primaryPeriod||!s.activePeriods.includes(s.primaryPeriod))issues.push([n,'period']);
             if(s.activeRulers.some(p=>!p.reigns.some(r=>inside(n,r))))issues.push([n,'ruler']);
             if(s.events.some(e=>e.year!==n))issues.push([n,'event']);
+            if(s.neighborRelationships.some(r=>!inside(n,[r.validFrom,r.validUntil])||!s.activePeriods.includes(byId[r.iranianPolityId])||!s.activeNeighboringPolities.includes(byId[r.neighboringPolityId])))issues.push([n,'neighbor']);
             if(m){mapped++;
               if(!inside(n,m.valid)||!mapPeriodIds.get(m.id).every(id=>inside(n,[byId[id].start,byId[id].end])))issues.push([n,'map']);
               if(!mapCandidateCompatible(m,n))issues.push([n,'transition']);
+              if(!mapNeighborIds.get(m.id).every(id=>inside(n,[byId[id].start,byId[id].end])))issues.push([n,'neighbor-map']);
             }
           }
           return {count,mapped,issues};
@@ -44,13 +46,31 @@ with sync_playwright() as pw:
     assert page.locator('#borderDate').is_hidden()
     assert page.evaluate("resolveMapReference(1643)===null")
     assert page.evaluate("resolveMapReference(1649)===null")
+    assert page.evaluate("historicalStateAt(1643).activeNeighboringPolities.map(p=>p.id).sort().join(',')")=='neighbor-bukhara,neighbor-mughal,neighbor-ottoman'
+    assert page.locator('#chart [data-neighbor-relation]').count()==0
+    page.evaluate("layers.neighbors=true;render()")
+    assert page.locator('#chart [data-neighbor-relation=adj-saf-bukhara]').count()==1
+    page.evaluate("openRecord('neighbor-bukhara')")
+    assert page.evaluate('year')==1643
+    assert 'No matching territorial reconstruction' in page.locator('#body').text_content()
+    page.locator('#close').click()
     page.evaluate("navigate(1650)")
     assert '1650' in page.locator('#borderDate').text_content()
     assert page.locator('#map .territorial-path').count()>0
+    assert page.locator('#map [data-territory=neighbor-ottoman] path').first.get_attribute('fill')==page.locator('#chart [data-neighbor-relation=adj-saf-ottoman]').get_attribute('fill')
+    page.evaluate("document.querySelector('#map [data-territory=neighbor-ottoman]').dispatchEvent(new MouseEvent('click',{bubbles:true}))")
+    assert page.evaluate('year')==1650
+    assert page.locator('#map [data-territory=neighbor-ottoman].is-selected').count()>0
+    assert page.locator('#chart [data-record=neighbor-ottoman].is-selected').count()>0
+    assert 'Changing frontier zone' in page.locator('#body').text_content()
+    page.locator('#close').click()
+    page.evaluate("lang='fa';render()")
+    assert 'حکومت‌های همسایه' in page.locator('#chart').text_content()
+    page.evaluate("lang='en';render()")
     if width==1380:
         out=ROOT/'mobile-preview';out.mkdir(exist_ok=True)
         page.screenshot(path=str(out/'desktop-safavid-1650.jpg'),animations='disabled',type='jpeg',quality=78)
-    page.evaluate("navigate(-500)")
+    page.evaluate("layers.neighbors=false;remember('layers',JSON.stringify(layers));selectedRecord=null;navigate(-500)")
     if width==1380:
         # Representative desktop capture from the exact tested source, not a reconstruction.
         page.set_viewport_size({'width':1440,'height':920})

@@ -103,3 +103,26 @@ class HistoricalData(unittest.TestCase):
         self.assertTrue(p['start']<=t['year']<=p['end'])
         self.assertTrue(t['sources'] and set(t['sources'])<=set(sources))
         self.assertTrue(len(t['note'])==2 and all(t['note']))
+
+ def test_neighbor_catalogue(self):
+    neighbors=load('neighbors'); rels=load('neighborrelations'); periods={p['id']:p for p in load('periods')}; sources=load('sources')
+    by_id={p['id']:p for p in neighbors}
+    other=load('people')+load('places')+load('events')+load('periods')+load('themes')
+    ids=[p['id'] for p in neighbors+rels+other]
+    self.assertEqual(len(ids),len(set(ids)))
+    maps={}
+    for f in (ROOT/'data').glob('widegeo_*.json'):maps.update(json.loads(f.read_text()))
+    names={f['properties']['NAME'] for m in maps.values() for f in m['features']}
+    aliases=[name for p in neighbors for name in p['mapNames']]
+    self.assertEqual(len(aliases),len(set(aliases)))
+    self.assertTrue(set(aliases)<=names)
+    for p in neighbors:
+        self.assertTrue(p['start']<=p['end'] and p['start']*p['end']!=0)
+        self.assertTrue(p['sources'] and set(p['sources'])<=set(sources))
+        for key in ['name','bio','uncertainty']:self.assertTrue(len(p[key])==2 and all(p[key]))
+    for r in rels:
+        p=periods[r['iranianPolityId']]; q=by_id[r['neighboringPolityId']]
+        self.assertTrue(max(p['start'],q['start'])<=r['validFrom']<=r['validUntil']<=min(p['end'],q['end']),r['id'])
+        self.assertIn(r['relationshipType'],['frontier-zone','disputed-frontier','territorial-border'])
+        self.assertTrue(r['sources'] and set(r['sources'])<=set(sources))
+        self.assertTrue(len(r['notes'])==2 and all(r['notes']))

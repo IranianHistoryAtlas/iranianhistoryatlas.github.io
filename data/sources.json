@@ -302,5 +302,65 @@
   "bukharaFrontier": [
     "Iranica · Khanate of Bukhara and Khorasan",
     "https://www.iranicaonline.org/articles/bukhara-iv/"
+  ],
+  "ottomanDates": [
+    "Oxford History of Science Museum · Ottoman Empire (1299–1922)",
+    "https://www.hsm.ox.ac.uk/files/courtauldexhibitionevacontenttrademamluks02pdf"
+  ],
+  "ottomanBorder": [
+    "Iranica · Boundaries with the Ottoman Empire",
+    "https://www.iranicaonline.org/articles/boundaries-i/"
+  ],
+  "ottomanSafavid": [
+    "Iranica · Iraq: relations in the Safavid period",
+    "https://www.iranicaonline.org/articles/iraq-iv-safavid-period/"
+  ],
+  "ottomanAfsharZand": [
+    "Iranica · Ottoman-Persian relations: Afsharid and Zand periods",
+    "https://www.iranicaonline.org/articles/ottoman-persian-relations-ii-afsharid-and-zand-periods/"
+  ],
+  "mughalDates": [
+    "Oxford Research Encyclopedia · The Mughal Empire",
+    "https://doi.org/10.1093/acrefore/9780190277727.013.357"
+  ],
+  "kandaharFrontier": [
+    "Iranica · Kandahar: from the Mongol invasion through the Safavid era",
+    "https://www.iranicaonline.org/articles/kandahar-from-the-mongol-invasion-through-the-safavid-era/"
+  ],
+  "bukharaDates": [
+    "Journal of General Turkish History · Political history of the Bukharan Khanate",
+    "https://dergipark.org.tr/en/pub/gttad/article/1109741"
+  ],
+  "khorasanFrontier": [
+    "Iranica · Khorasan in the Safavid and Afsharid periods",
+    "https://www.iranicaonline.org/articles/khorasan-x-history-in-the-safavid-and-afsharid-periods/"
+  ],
+  "centralAsia": [
+    "Iranica · Central Asia in the 16th–18th centuries",
+    "https://www.iranicaonline.org/articles/central-asia-vi/"
+  ],
+  "russianDates": [
+    "Getty Thesaurus of Geographic Names · Russian Empire",
+    "https://www.getty.edu/vow/TGNFullDisplay?english=Y&find=7142511&nation=&place=&subjectid=8711816"
+  ],
+  "russianBorder": [
+    "Iranica · Boundaries with Russia",
+    "https://www.iranicaonline.org/articles/boundaries-ii/"
+  ],
+  "afghanHistory": [
+    "Iranica · Afghanistan: political history",
+    "https://www.iranicaonline.org/articles/afghanistan-x-political-history/"
+  ],
+  "afghanBorder": [
+    "Iranica · Boundaries of Afghanistan",
+    "https://www.iranicaonline.org/articles/boundaries-iii/"
+  ],
+  "afghanSistan": [
+    "Iranica · Helmand River in the late 19th and 20th centuries",
+    "https://www.iranicaonline.org/articles/helmand-river-iv/"
+  ],
+  "afghanQajar": [
+    "Iranica · Anglo-Iranian relations in the Qajar period",
+    "https://www.iranicaonline.org/articles/anglo-iranian-relations-ii/"
   ]
 }

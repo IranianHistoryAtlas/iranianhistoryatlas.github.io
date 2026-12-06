@@ -1,0 +1,137 @@
+[
+  {
+    "id": "neighbor-ottoman",
+    "name": [
+      "Ottoman Empire",
+      "امپراتوری عثمانی"
+    ],
+    "start": 1299,
+    "end": 1922,
+    "color": "#926da4",
+    "region": "anatolia",
+    "category": "empire",
+    "bio": [
+      "An empire centered in Anatolia, with a long and changing western frontier with Iran.",
+      "امپراتوری مستقر در آناتولی که مرز غربی طولانی و متغیری با ایران داشت."
+    ],
+    "sources": [
+      "ottomanDates",
+      "ottomanBorder"
+    ],
+    "mapNames": [
+      "Ottoman Empire"
+    ],
+    "uncertainty": [
+      "The foundation year is conventional; 1922 marks abolition of the sultanate, not the later caliphate.",
+      "سال آغاز قراردادی است؛ سال ۱۹۲۲ پایان سلطنت عثمانی است، نه خلافت بعدی."
+    ]
+  },
+  {
+    "id": "neighbor-mughal",
+    "name": [
+      "Mughal Empire",
+      "امپراتوری گورکانی هند"
+    ],
+    "start": 1526,
+    "end": 1858,
+    "color": "#b98169",
+    "region": "east",
+    "category": "empire",
+    "bio": [
+      "A dynasty established by Babur in northern India. Its northwestern territories and Safavid claims around Kandahar formed a changing frontier.",
+      "دودمانی که بابر در شمال هند بنیاد نهاد. قلمروهای شمال غربی آن و ادعاهای صفویان در پیرامون قندهار مرزی متغیر پدید آورد."
+    ],
+    "sources": [
+      "mughalDates",
+      "kandaharFrontier"
+    ],
+    "mapNames": [
+      "Mughal Empire"
+    ],
+    "uncertainty": [
+      "1858 is the formal end convention; deposition occurred in 1857. Rule was interrupted in northern India in the mid-sixteenth century; the contextual lane is not an uninterrupted territorial claim.",
+      "سال ۱۸۵۸ پایان رسمی در این قرارداد است؛ خلع در ۱۸۵۷ رخ داد. حکومت در شمال هند در میانهٔ سدهٔ شانزدهم گسسته شد؛ نوار زمینه‌ای به معنی تداوم قلمرو نیست."
+    ]
+  },
+  {
+    "id": "neighbor-bukhara",
+    "name": [
+      "Khanate of Bukhara",
+      "خانات بخارا"
+    ],
+    "start": 1500,
+    "end": 1785,
+    "color": "#6d8baf",
+    "region": "east",
+    "category": "khanate",
+    "bio": [
+      "Uzbek khanates centered in Transoxiana, including Bukhara. Rivalry with the Safavids centered on Khorasan and the Oxus frontier.",
+      "خانات ازبک در فرارود، از جمله بخارا. رقابت با صفویان بر خراسان و مرز آمودریا متمرکز بود."
+    ],
+    "sources": [
+      "bukharaDates",
+      "bukharaFrontier",
+      "centralAsia"
+    ],
+    "mapNames": [],
+    "uncertainty": [
+      "1500 and 1785 are conventional endpoints for the khanate before the Manghit emirate; no territorial polygon is supplied in this edition.",
+      "سال‌های ۱۵۰۰ و ۱۷۸۵ حدود قراردادی خانات پیش از امارت منغیت‌اند؛ در این نسخه چندضلعی قلمرو موجود نیست."
+    ]
+  },
+  {
+    "id": "neighbor-russia",
+    "name": [
+      "Russian Empire",
+      "امپراتوری روسیه"
+    ],
+    "start": 1721,
+    "end": 1917,
+    "color": "#6c9c96",
+    "region": "plateau",
+    "category": "empire",
+    "bio": [
+      "The Russian Empire expanded into the Caucasus and Central Asia, shifting its frontier with Qajar Iran.",
+      "امپراتوری روسیه به قفقاز و آسیای میانه گسترش یافت و مرز آن با ایران قاجاری تغییر کرد."
+    ],
+    "sources": [
+      "russianDates",
+      "russianBorder"
+    ],
+    "mapNames": [
+      "Russian Empire"
+    ],
+    "uncertainty": [
+      "1721 denotes formal imperial status; 1917 denotes the end of the empire, not the end of Russia.",
+      "سال ۱۷۲۱ آغاز رسمی امپراتوری و ۱۹۱۷ پایان آن است، نه پایان روسیه."
+    ]
+  },
+  {
+    "id": "neighbor-afghanistan",
+    "name": [
+      "Afghanistan (historical states)",
+      "افغانستان (حکومت‌های تاریخی)"
+    ],
+    "start": 1747,
+    "end": 1925,
+    "color": "#aa9a57",
+    "region": "east",
+    "category": "state-series",
+    "bio": [
+      "The Afghan political tradition begins here with Ahmad Shah Durrani. Later rulers and fragmented states did not maintain a single uninterrupted territory; this catalogue covers only the Qajar era.",
+      "این مدخل از احمدشاه درانی آغاز می‌شود. فرمانروایان و حکومت‌های پراکندهٔ بعدی قلمرو واحد و پیوسته‌ای نداشتند؛ این مدخل تنها تا پایان دورهٔ قاجار را پوشش می‌دهد."
+    ],
+    "sources": [
+      "afghanHistory",
+      "afghanBorder"
+    ],
+    "mapNames": [
+      "Afghanistan"
+    ],
+    "uncertainty": [
+      "1925 is the editorial coverage limit, not dissolution or independence. Historical state succession and the 1815 source label require separate research.",
+      "سال ۱۹۲۵ حد پوشش این مدخل است، نه انحلال یا استقلال. جانشینی حکومت‌ها و برچسب منبع ۱۸۱۵ به بررسی جداگانه نیاز دارند."
+    ],
+    "coverageEnd": true
+  }
+]

@@ -21,10 +21,12 @@ function nearestTerritorialMap(selectedYear){return resolveMapReference(selected
 const politicalPalette=['#b08c54','#926da4','#b98169','#6d8baf','#6c9c96','#aa9a57'];
 function territoryColor(name,ref){
  if(name===ref.primary)return byId['period-'+ref.period].color;
+ if(neighborByMapName.has(name))return neighborByMapName.get(name).color;
  let hash=0;for(const c of name)hash=(hash*31+c.charCodeAt(0))>>>0;
  return politicalPalette[hash%politicalPalette.length];
 }
-const entityLabel=name=>entityNames[name]||[name,name];
+const entityLabel=name=>neighborByMapName.get(name)?.name||entityNames[name]||[name,name];
+const territoryRecordId=(name,ref)=>name===ref.primary?'period-'+ref.period:neighborByMapName.get(name)?.id||'period-'+realmPeriods[name];
 function labelPosition(geometry){
  const rings=geometry.type==='Polygon'?[geometry.coordinates[0]]:geometry.type==='MultiPolygon'?geometry.coordinates.map(p=>p[0]):[];
  let best=null,area=0;
@@ -39,7 +41,7 @@ function boundsForFit(ref,compareRef){
  const point=(p)=>{const x=coords.x(p[0]),y=coords.y(p[1]);include([x,y,x,y])};
  for(const snap of [ref,compareRef].filter(Boolean)){
   for(const f of mapPaths[snap.geometry]){
-   const id='period-'+(f.name===snap.primary?snap.period:realmPeriods[f.name]);
+   const id=territoryRecordId(f.name,snap);
    if(f.name===snap.primary||(snap.entities.includes(f.name)&&!contextOnly.has(f.name))||id===preferredPeriod||id===selectedRecord)include(f.bounds);
   }
  }
@@ -174,10 +176,10 @@ function renderMap(){
  for(let lat=-80;lat<=80;lat+=10)s+='<path class="graticule" d="M'+coords.x(-180)+' '+coords.y(lat)+'H'+coords.x(180)+'"/>';
  if(reference){
   for(const f of mapPaths[reference.geometry]){
-   const id='period-'+(f.name===reference.primary?reference.period:realmPeriods[f.name]);
+   const id=territoryRecordId(f.name,reference);
    const selected=id===selectedRecord||id===preferredPeriod;
    const path='<path class="territorial-path" d="'+f.path+'" fill="'+territoryColor(f.name,reference)+'" fill-opacity="'+(selected ? .55 : .36)+'" stroke="'+(selected?'#254e43':'#507660')+'" stroke-width="'+(selected?2:1.1)+'" stroke-dasharray="4 3"><title>'+local(entityLabel(f.name))+' · '+date(reference.year)+'</title></path>';
-   s+='<g class="territory-hit" '+(byId[id]?'data-territory="'+id+'"':'data-map-entity="'+encodeURIComponent(f.name)+'"')+' role="button" tabindex="0" aria-label="'+local(entityLabel(f.name))+'">'+path+'</g>';
+   s+='<g class="territory-hit'+(selected?' is-selected':'')+'" '+(byId[id]?'data-territory="'+id+'"':'data-map-entity="'+encodeURIComponent(f.name)+'"')+' role="button" tabindex="0" aria-label="'+local(entityLabel(f.name))+'">'+path+'</g>';
   }
  }
  if(compareRef)for(const f of mapPaths[compareRef.geometry])if(f.name===compareRef.primary||compareRef.entities.includes(f.name))s+='<path class="comparison-outline" d="'+f.path+'" fill="none" stroke="#2559a4" stroke-width="2.4" stroke-dasharray="7 4" vector-effect="non-scaling-stroke" pointer-events="none"><title>'+local(entityLabel(f.name))+' · '+date(compareRef.year)+'</title></path>';
@@ -241,7 +243,7 @@ function renderMap(){
  $('legend').innerHTML=items.join('');
 
 }
-$('map').addEventListener('click',e=>{const t=e.target.closest('[data-territory],[data-map-entity]');if(!t||mapDragged)return;const r=byId[t.dataset.territory];if(r){preferredPeriod=inside(year,[r.start,r.end])?r.id:null;openRecord(r.id,false)}else if(t.dataset.mapEntity){const name=decodeURIComponent(t.dataset.mapEntity),ref=nearestTerritorialMap(year);if(ref)show(tr('Mapped political entity','قلمرو روی نقشه'),'<h2>'+local(entityLabel(name))+'</h2><p>'+tr('Approximate reference geometry dated ','هندسهٔ مرجع تقریبی به تاریخ ')+date(ref.year)+'</p><p>'+tr('This shape comes from a dated source reconstruction. No independent political chronology is inferred.','این شکل از بازسازی تاریخ‌دار منبع آمده است؛ گاه‌شمار سیاسی مستقل از آن استنباط نمی‌شود.')+'</p>'+refs(ref.sources),true)}});
+$('map').addEventListener('click',e=>{const t=e.target.closest('[data-territory],[data-map-entity]');if(!t||mapDragged)return;const r=byId[t.dataset.territory];if(r){if(neighbors.includes(r)){openRecord(r.id,false)}else{preferredPeriod=inside(year,[r.start,r.end])?r.id:null;openRecord(r.id,false)}}else if(t.dataset.mapEntity){const name=decodeURIComponent(t.dataset.mapEntity),ref=nearestTerritorialMap(year);if(ref)show(tr('Mapped political entity','قلمرو روی نقشه'),'<h2>'+local(entityLabel(name))+'</h2><p>'+tr('Approximate reference geometry dated ','هندسهٔ مرجع تقریبی به تاریخ ')+date(ref.year)+'</p><p>'+tr('This shape comes from a dated source reconstruction. No independent political chronology is inferred.','این شکل از بازسازی تاریخ‌دار منبع آمده است؛ گاه‌شمار سیاسی مستقل از آن استنباط نمی‌شود.')+'</p>'+refs(ref.sources),true)}});
 $('map').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-territory],[data-map-entity]')){e.preventDefault();e.stopPropagation();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 let mapDragged=false;
 function manualView(){if(autoFit){autoFit=false;manualSignature=currentFitSignature();view.unit=lastFrame?.unit||view.unit;view.zoom=1}}
