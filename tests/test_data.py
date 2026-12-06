@@ -32,3 +32,22 @@ class HistoricalData(unittest.TestCase):
         features=json.loads(f.read_text())['features'];self.assertTrue(features)
         for e in features:
             for x,y,*_ in coords(e['geometry']['coordinates']):self.assertTrue(12.99<=x<=86.01 and 11.99<=y<=55.01)
+ def test_expanded_catalogue(self):
+    periods=load('periods'); people=load('people'); events=load('events'); sites=load('places')
+    ids={r['id'] for r in periods+people+events+sites}
+    self.assertEqual(len(ids),len(periods+people+events+sites))
+    for n in range(periods[0]['start'],periods[-1]['end']+1):
+        if n:self.assertTrue(any(p['start']<=n<=p['end'] for p in periods),n)
+    for p in periods:
+        self.assertTrue(p['start']<=p['end'] and set(p['sources'])<=set(load('sources')))
+    for p in people:
+        if 'period' in p:self.assertIn(p['period'],ids)
+    for p in sites:
+        for a,b,k in p['control']:
+            self.assertTrue(a<=b and k in load('polities'))
+    for s in load('snapshots'):
+        fc=json.loads((ROOT/'geo'/(s['geometry']+'.json')).read_text())
+        self.assertIn(s['primary'],{f['properties']['NAME'] for f in fc['features']})
+        self.assertIn('period-'+s['period'],ids)
+    for art in load('artifacts'):
+        self.assertTrue(set(art['records'])<=ids and (ROOT/'images'/(art['id']+'.jpg')).is_file())

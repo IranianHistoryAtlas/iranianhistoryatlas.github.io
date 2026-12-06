@@ -1,6 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#172e2e"><title>Iranian History Atlas · اطلس تاریخ ایران</title><style>/*STYLE*/</style>
 <header><div class="brand"><span class="seal" aria-hidden="true">✷</span><div><strong id="brand"></strong><small id="brandSub"></small></div></div><nav><button id="search"></button><button id="language"></button><button id="theme" aria-label="Theme">◐</button></nav></header>
 <main><section class="intro"><div><div class="eyebrow" id="period"></div><h1 id="title"></h1></div><button id="sources"></button></section>
+<div class="journey"><label><span id="browseLabel"></span><select id="browse"></select></label><div class="overview" dir="ltr"><div><span id="beginDate"></span><span id="endDate"></span></div><input id="travel" type="range" min="-61000" max="2025" step="1"></div><button id="whole"></button></div>
 <section class="atlas" id="atlas" aria-labelledby="title">
   <div class="plate">
     <div id="mapPane">
@@ -11,7 +12,7 @@
     </div>
     <div id="timePane">
       <div id="chart" tabindex="0" role="group" dir="ltr"></div>
-      <div class="toolshelf"><div class="tabs"><button id="gene"></button><button id="succession"></button></div><div class="controls"><button id="play"></button><button id="tminus">−</button><button id="tplus">+</button><select id="category"></select></div></div>
+      <div class="toolshelf"><div class="tabs"><button id="gene"></button><button id="succession"></button><button id="clearBranch" hidden></button></div><div class="controls"><button id="play"></button><button id="tminus">−</button><button id="tplus">+</button><select id="category"></select></div></div>
       <div class="timelinefoot"><span id="lineLegend"></span><span id="dragHint"></span></div>
     </div>
   </div>

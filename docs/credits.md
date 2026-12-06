@@ -11,4 +11,8 @@ The political geometries are modified extracts from André Ourednik and contribu
 - https://www.naturalearthdata.com/about/terms-of-use/
 - https://creativecommons.org/licenses/by/4.0/
 
-City marker coordinates are rounded reference points. Sources in the place profiles include UNESCO, Pleiades contributors, ORACC and Iranohellenica. Pleiades content is credited to its contributors under CC BY 3.0 US. The atlas contains no portraits or historical artifact photographs.
+City marker coordinates are rounded reference points. Sources in the place profiles include UNESCO, Pleiades contributors, ORACC and Iranohellenica. Pleiades content is credited to its contributors under CC BY 3.0 US. Collection objects appear with museum attribution and object dates.
+
+The full chronology edition includes regional extracts of Historical Basemaps at 33 dates. For each file in geo/realm-*, the suffix gives the source world_* GeoJSON year. Features were clipped and simplified. Only named, relevant polities were retained. Period windows constrain which dated references can appear. A reference year remains visible on the map. Absence of a polygon is a coverage gap, and archaeological sites are shown separately.
+
+Images are derivatives of Cleveland Museum of Art CC0 collection photography. The four images are resized for the offline build. data/artifacts.json identifies the collection record, object title, date, linked atlas records, license and credit. The guardsman relief represents a court participant, and the Safavid manuscript illustrates a literary work composed centuries earlier. Object captions distinguish the date and subject.

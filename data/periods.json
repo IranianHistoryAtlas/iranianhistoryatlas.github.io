@@ -1,0 +1,633 @@
+[
+  {
+    "id": "period-paleo",
+    "start": -61000,
+    "end": -18000,
+    "name": [
+      "Paleolithic Zagros",
+      "زاگرس در پارینه‌سنگی"
+    ],
+    "bio": [
+      "Caves and rock shelters preserve traces of hunters, stone-tool production and repeated occupation. The starting date approximates the oldest dated evidence in the Khorramabad Valley sequence shown here.",
+      "غارها و پناهگاه‌های سنگی شواهد شکار، ابزارسازی و استقرارهای پیاپی را حفظ کرده‌اند. تاریخ آغاز، برآوردی از کهن‌ترین شواهد تاریخ‌گذاری‌شدهٔ مجموعهٔ درهٔ خرم‌آباد است."
+    ],
+    "sources": [
+      "khorr",
+      "paleo"
+    ],
+    "color": "#777349"
+  },
+  {
+    "id": "period-epi",
+    "start": -18000,
+    "end": -8000,
+    "name": [
+      "Late Ice Age and early Holocene",
+      "پایان عصر یخبندان و آغاز هولوسن"
+    ],
+    "bio": [
+      "Changing environments shaped hunting and gathering across the Zagros. The boundaries of this broad archaeological interval are approximate.",
+      "دگرگونی محیط بر شکار و گردآوری خوراک در زاگرس اثر گذاشت. مرزهای زمانی این بازهٔ گسترده تقریبی‌اند."
+    ],
+    "sources": [
+      "paleo",
+      "neo"
+    ],
+    "color": "#976b47"
+  },
+  {
+    "id": "period-villages",
+    "start": -8000,
+    "end": -4000,
+    "name": [
+      "Early villages of the plateau",
+      "روستاهای آغازین فلات ایران"
+    ],
+    "bio": [
+      "Herding and cultivation supported settled communities in the Zagros. Archaeological phases have approximate dates.",
+      "دامداری و کشت غلات به شکل‌گیری روستاهای زاگرس کمک کرد. تاریخ دوره‌های باستان‌شناختی تقریبی است."
+    ],
+    "sources": [
+      "early"
+    ],
+    "color": "#a38252"
+  },
+  {
+    "id": "period-urban",
+    "start": -4000,
+    "end": -2700,
+    "name": [
+      "Early urban communities",
+      "نخستین جوامع شهری"
+    ],
+    "bio": [
+      "Settlements in Susiana and the eastern plateau grew into centers of exchange and specialized production.",
+      "در شوشان و شرق فلات، مراکز دادوستد و تولید تخصصی گسترش یافتند."
+    ],
+    "sources": [
+      "early"
+    ],
+    "color": "#398878"
+  },
+  {
+    "id": "period-proto",
+    "start": -3100,
+    "end": -2900,
+    "name": [
+      "Proto-Elamite horizon",
+      "دورهٔ آغاز ایلامی"
+    ],
+    "bio": [
+      "Administrative tablets connect sites across the plateau. Their distribution records a writing tradition, rather than a surveyed frontier.",
+      "لوح‌های اداری از سنت نوشتاری مشترکی در چندین محوطهٔ فلات حکایت دارند."
+    ],
+    "sources": [
+      "early"
+    ],
+    "color": "#94744c"
+  },
+  {
+    "id": "period-elam",
+    "start": -2700,
+    "end": -539,
+    "name": [
+      "Elam",
+      "ایلام"
+    ],
+    "bio": [
+      "Elamite kingdoms connected the Susiana lowlands with highland centers over many centuries, with repeated changes of political organization.",
+      "پادشاهی‌های ایلامی دشت شوشان را به مراکز کوهستانی پیوند دادند و ساختار سیاسی آنها بارها دگرگون شد."
+    ],
+    "sources": [
+      "chron"
+    ],
+    "color": "#637c63"
+  },
+  {
+    "id": "period-media",
+    "start": -700,
+    "end": -550,
+    "name": [
+      "Median period",
+      "دورهٔ ماد"
+    ],
+    "bio": [
+      "Median power developed in western Iran. The early chronology and territorial reach remain debated.",
+      "قدرت مادها در غرب ایران گسترش یافت. تاریخ آغاز و گسترهٔ قلمرو آنها محل بحث است."
+    ],
+    "sources": [
+      "chron"
+    ],
+    "color": "#7c736e"
+  },
+  {
+    "id": "period-acha",
+    "start": -550,
+    "end": -330,
+    "name": [
+      "Achaemenid Empire",
+      "شاهنشاهی هخامنشی"
+    ],
+    "bio": [
+      "The Persian royal court governed a network of provinces from the Iranian plateau into Africa and Asia.",
+      "دربار هخامنشی از فلات ایران بر شبکه‌ای از استان‌ها در آسیا و آفریقا فرمان راند."
+    ],
+    "sources": [
+      "met"
+    ],
+    "color": "#4c9c81"
+  },
+  {
+    "id": "period-mac",
+    "start": -330,
+    "end": -312,
+    "name": [
+      "Macedonian conquest and successors",
+      "فتح مقدونی و جانشینان اسکندر"
+    ],
+    "bio": [
+      "Alexander’s conquests transferred royal centers to Macedonian control. His generals contested the succession.",
+      "فتوحات اسکندر مراکز شاهی را به دست مقدونیان سپرد. پس از مرگ او سردارانش بر سر جانشینی رقابت کردند."
+    ],
+    "sources": [
+      "chron"
+    ],
+    "color": "#8575aa"
+  },
+  {
+    "id": "period-seleucid",
+    "start": -312,
+    "end": -63,
+    "name": [
+      "Seleucid Empire",
+      "سلوکیان"
+    ],
+    "bio": [
+      "A dynasty founded by Seleucus governed from Mesopotamia into Asia. Its eastern reach contracted as regional powers expanded.",
+      "خاندان سلوکوس از میان‌رودان تا بخش‌هایی از آسیا فرمان راند. با قدرت گرفتن حکومت‌های منطقه‌ای، قلمرو شرقی آن کاهش یافت."
+    ],
+    "sources": [
+      "chron"
+    ],
+    "color": "#6e88a6"
+  },
+  {
+    "id": "period-arsacid",
+    "start": -247,
+    "end": 224,
+    "name": [
+      "Parthian (Arsacid) Empire",
+      "شاهنشاهی اشکانی"
+    ],
+    "bio": [
+      "The Arsacid kings expanded from northeastern Iran and competed with Rome over Mesopotamia and Armenia.",
+      "شاهان اشکانی از شمال‌شرق ایران برخاستند و بر سر میان‌رودان و ارمنستان با روم رقابت کردند."
+    ],
+    "sources": [
+      "chron"
+    ],
+    "color": "#9b6b42"
+  },
+  {
+    "id": "period-sasanian",
+    "start": 224,
+    "end": 651,
+    "name": [
+      "Sasanian Empire",
+      "شاهنشاهی ساسانی"
+    ],
+    "bio": [
+      "A dynasty rooted in Fars built a court and administration centered on the Tigris. Its influence reached well beyond its frontiers.",
+      "دودمانی برخاسته از فارس در کرانهٔ دجله دربار و دیوانی ساخت که نفوذ آن از مرزهای سیاسی فراتر رفت."
+    ],
+    "sources": [
+      "sasan"
+    ],
+    "color": "#9b655c"
+  },
+  {
+    "id": "period-rashidun",
+    "start": 632,
+    "end": 661,
+    "name": [
+      "Rashidun Caliphate and conquest",
+      "خلافت راشدین و فتح ایران"
+    ],
+    "bio": [
+      "Arab armies took former Sasanian provinces in successive campaigns. Local arrangements varied across the plateau.",
+      "سپاهیان عرب در لشکرکشی‌های پی‌درپی استان‌های ساسانی را گرفتند. ترتیبات محلی در سراسر فلات یکسان نبود."
+    ],
+    "sources": [
+      "chron"
+    ],
+    "color": "#6d905b"
+  },
+  {
+    "id": "period-umayyad",
+    "start": 661,
+    "end": 750,
+    "name": [
+      "Umayyad Caliphate",
+      "خلافت اموی"
+    ],
+    "bio": [
+      "Governors connected Iranian provinces to Damascus. Khurasan became a center of opposition to Umayyad rule.",
+      "والی‌ها استان‌های ایران را به دمشق پیوند می‌دادند. خراسان به کانون مخالفت با امویان بدل شد."
+    ],
+    "sources": [
+      "chron"
+    ],
+    "color": "#5b8579"
+  },
+  {
+    "id": "period-abbasid",
+    "start": 750,
+    "end": 1258,
+    "name": [
+      "Abbasid Caliphate in Baghdad",
+      "خلافت عباسی"
+    ],
+    "bio": [
+      "The Abbasid revolution drew support from Khurasan. Regional dynasties later exercised local power while acknowledging the caliph.",
+      "انقلاب عباسی از پشتیبانی خراسانیان بهره برد. سپس دودمان‌های محلی در کنار پذیرش مقام خلیفه قدرت یافتند."
+    ],
+    "sources": [
+      "chron"
+    ],
+    "color": "#697fa2"
+  },
+  {
+    "id": "period-tahir",
+    "start": 821,
+    "end": 873,
+    "name": [
+      "Tahirids",
+      "طاهریان"
+    ],
+    "bio": [
+      "Hereditary governors administered Khurasan while retaining ties to the Abbasid court.",
+      "والی‌های موروثی خراسان با حفظ پیوند با دربار عباسی حکومت کردند."
+    ],
+    "sources": [
+      "ox"
+    ],
+    "color": "#9c7951"
+  },
+  {
+    "id": "period-saffar",
+    "start": 861,
+    "end": 1003,
+    "name": [
+      "Saffarids",
+      "صفاریان"
+    ],
+    "bio": [
+      "A military dynasty from Sistan challenged Abbasid governors and extended its campaigns into Khurasan.",
+      "دودمانی نظامی از سیستان والیان عباسی را به چالش کشید و به خراسان لشکر کشید."
+    ],
+    "sources": [
+      "islam"
+    ],
+    "color": "#a36c5b"
+  },
+  {
+    "id": "period-saman",
+    "start": 819,
+    "end": 999,
+    "name": [
+      "Samanids",
+      "سامانیان"
+    ],
+    "bio": [
+      "Samanid courts in Transoxiana and Khurasan supported New Persian literature and commerce.",
+      "دربارهای سامانی در فرارود و خراسان از ادب فارسی نو و بازرگانی حمایت کردند."
+    ],
+    "sources": [
+      "islam"
+    ],
+    "color": "#497f82"
+  },
+  {
+    "id": "period-ziyar",
+    "start": 928,
+    "end": 1043,
+    "name": [
+      "Ziyarids",
+      "زیاریان"
+    ],
+    "bio": [
+      "This Caspian dynasty competed with neighboring powers for Gurgan and Tabaristan.",
+      "این دودمان کرانهٔ خزر بر سر گرگان و طبرستان با همسایگان خود رقابت کرد."
+    ],
+    "sources": [
+      "ox"
+    ],
+    "color": "#8273a1"
+  },
+  {
+    "id": "period-buyid",
+    "start": 934,
+    "end": 1062,
+    "name": [
+      "Buyids",
+      "آل بویه"
+    ],
+    "bio": [
+      "Related Daylamite rulers held different centers in Fars, Ray and Iraq. Several branches ruled concurrently.",
+      "فرمانروایان دیلمی خویشاوند هم‌زمان در فارس، ری و عراق بر شاخه‌های گوناگون فرمان راندند."
+    ],
+    "sources": [
+      "islam"
+    ],
+    "color": "#77925e"
+  },
+  {
+    "id": "period-ghaz",
+    "start": 977,
+    "end": 1186,
+    "name": [
+      "Ghaznavids",
+      "غزنویان"
+    ],
+    "bio": [
+      "Ghazna linked eastern Iranian lands with northern India through military expansion and court patronage.",
+      "غزنه از راه لشکرکشی و پشتیبانی درباری، سرزمین‌های شرقی ایران را با شمال هند پیوند داد."
+    ],
+    "sources": [
+      "islam"
+    ],
+    "color": "#a1784e"
+  },
+  {
+    "id": "period-seljuk",
+    "start": 1037,
+    "end": 1194,
+    "name": [
+      "Seljuk rulers",
+      "سلجوقیان"
+    ],
+    "bio": [
+      "Seljuk conquests brought much of the plateau under Turkic rulers supported by Persian-speaking administrators. Regional branches persisted.",
+      "فتوحات سلجوقی بخش بزرگی از فلات را زیر فرمان امیران ترک و دیوانیان فارسی‌زبان برد. شاخه‌های منطقه‌ای نیز پدید آمدند."
+    ],
+    "sources": [
+      "chron"
+    ],
+    "color": "#548377"
+  },
+  {
+    "id": "period-khwar",
+    "start": 1077,
+    "end": 1231,
+    "name": [
+      "Khwarazmshahs",
+      "خوارزمشاهیان"
+    ],
+    "bio": [
+      "The rulers of Khwarazm expanded into Khurasan and western Iran before the Mongol invasion.",
+      "فرمانروایان خوارزم پیش از یورش مغول به خراسان و غرب ایران گسترش یافتند."
+    ],
+    "sources": [
+      "chron"
+    ],
+    "color": "#608d98"
+  },
+  {
+    "id": "period-mongol",
+    "start": 1219,
+    "end": 1256,
+    "name": [
+      "Mongol conquest",
+      "یورش مغول"
+    ],
+    "bio": [
+      "Mongol armies crossed Transoxiana and entered Khurasan, disrupting the Khwarazmian state and its cities.",
+      "سپاه مغول از فرارود گذشت و وارد خراسان شد. ساختار دولت خوارزمشاهی و شهرهای آن به‌شدت آسیب دید."
+    ],
+    "sources": [
+      "chron"
+    ],
+    "color": "#8d755c"
+  },
+  {
+    "id": "period-ilkhan",
+    "start": 1256,
+    "end": 1335,
+    "name": [
+      "Ilkhanate",
+      "ایلخانان"
+    ],
+    "bio": [
+      "The Ilkhans established a Mongol dynasty in Iran. Their courts supported historical writing and astronomy.",
+      "ایلخانان دودمانی مغولی در ایران تشکیل دادند. تاریخ‌نگاری و نجوم از پشتیبانی دربار برخوردار شد."
+    ],
+    "sources": [
+      "chron"
+    ],
+    "color": "#58798f"
+  },
+  {
+    "id": "period-muzaffar",
+    "start": 1314,
+    "end": 1393,
+    "name": [
+      "Muzaffarids",
+      "آل مظفر"
+    ],
+    "bio": [
+      "A regional dynasty held centers in Yazd, Kerman and Fars as Ilkhanid authority fragmented.",
+      "با فروپاشی اقتدار ایلخانان، این دودمان بر مراکزی در یزد، کرمان و فارس فرمان راند."
+    ],
+    "sources": [
+      "chron"
+    ],
+    "color": "#9a6257"
+  },
+  {
+    "id": "period-jalayir",
+    "start": 1335,
+    "end": 1432,
+    "name": [
+      "Jalayirids",
+      "جلایریان"
+    ],
+    "bio": [
+      "The Jalayirids governed from Iraq and Azerbaijan and sponsored Persian manuscript painting.",
+      "جلایریان از عراق و آذربایجان فرمان راندند و از نگارگری نسخه‌های فارسی پشتیبانی کردند."
+    ],
+    "sources": [
+      "renaissance"
+    ],
+    "color": "#837254"
+  },
+  {
+    "id": "period-timur",
+    "start": 1370,
+    "end": 1507,
+    "name": [
+      "Timurids",
+      "تیموریان"
+    ],
+    "bio": [
+      "Timur’s successors supported major centers of art, architecture and scholarship in Samarkand and Herat.",
+      "جانشینان تیمور در سمرقند و هرات از مراکز هنری، معماری و علمی پشتیبانی کردند."
+    ],
+    "sources": [
+      "renaissance"
+    ],
+    "color": "#5d8494"
+  },
+  {
+    "id": "period-qara",
+    "start": 1406,
+    "end": 1469,
+    "name": [
+      "Qara Qoyunlu",
+      "قره‌قویونلو"
+    ],
+    "bio": [
+      "This Turkmen confederation held Tabriz and expanded into western Iran and Iraq.",
+      "این اتحادیهٔ ترکمان تبریز را در اختیار داشت و قدرت خود را به غرب ایران و عراق گسترش داد."
+    ],
+    "sources": [
+      "renaissance"
+    ],
+    "color": "#816a97"
+  },
+  {
+    "id": "period-aq",
+    "start": 1469,
+    "end": 1508,
+    "name": [
+      "Aq Qoyunlu in Iran",
+      "آق‌قویونلو در ایران"
+    ],
+    "bio": [
+      "The court of Uzun Hasan made Tabriz a center of its rule over much of western Iran.",
+      "دربار اوزون حسن تبریز را مرکز فرمانروایی خود بر بخش بزرگی از غرب ایران کرد."
+    ],
+    "sources": [
+      "renaissance"
+    ],
+    "color": "#9c714e"
+  },
+  {
+    "id": "period-safavid",
+    "start": 1501,
+    "end": 1736,
+    "name": [
+      "Safavid dynasty",
+      "صفویان"
+    ],
+    "bio": [
+      "Safavid rulers made Twelver Shiism the state religion. Tabriz, Qazvin and Isfahan served in turn as royal capitals.",
+      "فرمانروایان صفوی تشیع دوازده‌امامی را مذهب رسمی کردند. تبریز، قزوین و اصفهان به ترتیب پایتخت شدند."
+    ],
+    "sources": [
+      "chron"
+    ],
+    "color": "#4b827c"
+  },
+  {
+    "id": "period-hotak",
+    "start": 1722,
+    "end": 1729,
+    "name": [
+      "Hotak rule in Isfahan",
+      "حکومت هوتکیان در اصفهان"
+    ],
+    "bio": [
+      "The Hotak capture of Isfahan displaced the Safavid court while competing claims to authority continued elsewhere.",
+      "تصرف اصفهان به دست هوتکیان دربار صفوی را کنار زد، در حالی که مدعیان قدرت در مناطق دیگر باقی ماندند."
+    ],
+    "sources": [
+      "admin"
+    ],
+    "color": "#9e6d51"
+  },
+  {
+    "id": "period-afshar",
+    "start": 1736,
+    "end": 1796,
+    "name": [
+      "Afsharids",
+      "افشاریان"
+    ],
+    "bio": [
+      "Nader built a campaigning empire. After his death, Afsharid power contracted chiefly to Khurasan.",
+      "نادر با لشکرکشی شاهنشاهی گسترده‌ای ساخت. پس از مرگ او قدرت افشاریان عمدتاً به خراسان محدود شد."
+    ],
+    "sources": [
+      "admin"
+    ],
+    "color": "#7c7691"
+  },
+  {
+    "id": "period-zand",
+    "start": 1751,
+    "end": 1794,
+    "name": [
+      "Zand dynasty",
+      "زندیه"
+    ],
+    "bio": [
+      "Karim Khan based his court in Shiraz, where markets and civic buildings marked the city’s political renewal.",
+      "کریم‌خان در شیراز مستقر شد؛ بازار و بناهای عمومی از رونق دوبارهٔ شهر حکایت داشتند."
+    ],
+    "sources": [
+      "admin"
+    ],
+    "color": "#8a8357"
+  },
+  {
+    "id": "period-qajar",
+    "start": 1789,
+    "end": 1925,
+    "name": [
+      "Qajar dynasty",
+      "قاجاریان"
+    ],
+    "bio": [
+      "Qajar rulers made Tehran their seat. In 1906 constitutionalists secured a parliament and a written constitutional order.",
+      "شاهان قاجار تهران را مقر خود کردند. در ۱۹۰۶ مشروطه‌خواهان به تشکیل مجلس و تدوین قانون اساسی دست یافتند."
+    ],
+    "sources": [
+      "modern"
+    ],
+    "color": "#5c7889"
+  },
+  {
+    "id": "period-pahlavi",
+    "start": 1925,
+    "end": 1979,
+    "name": [
+      "Pahlavi dynasty",
+      "پهلوی"
+    ],
+    "bio": [
+      "Two Pahlavi shahs pursued centralization and state-led modernization. Revolution ended the monarchy in 1979.",
+      "دو شاه پهلوی تمرکز قدرت و نوسازی دولتی را پی گرفتند. انقلاب ۱۹۷۹ به سلطنت پایان داد."
+    ],
+    "sources": [
+      "modern"
+    ],
+    "color": "#9c7348"
+  },
+  {
+    "id": "period-republic",
+    "start": 1979,
+    "end": 2026,
+    "name": [
+      "Islamic Republic of Iran",
+      "جمهوری اسلامی ایران"
+    ],
+    "bio": [
+      "The revolution brought a new constitutional system. War, elections, social movements and debates over rights shaped subsequent decades.",
+      "انقلاب به استقرار نظامی با قانون اساسی جدید انجامید. جنگ، انتخابات، جنبش‌های اجتماعی و مباحث حقوقی دهه‌های بعد را شکل دادند."
+    ],
+    "sources": [
+      "primer"
+    ],
+    "color": "#598076"
+  }
+]

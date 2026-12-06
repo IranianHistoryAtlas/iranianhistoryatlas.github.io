@@ -9,16 +9,17 @@
       48.25,
       32.189
     ],
-    "start": -550,
+    "start": -4200,
     "royal": -520,
     "bio": [
-      "Darius developed Susa as a royal residence. Its palace inscriptions describe the people and materials assembled for construction.",
-      "داریوش شوش را به یکی از اقامتگاه‌های شاهی بدل کرد. کتیبه‌های کاخ از مردمان و مصالح به‌کاررفته در ساخت آن یاد می‌کنند."
+      "A center in Susiana from late prehistory, Susa became a major Elamite city and later an Achaemenid royal residence.",
+      "شوش از اواخر پیشاتاریخ مرکز شوشان بود، به شهری مهم در ایلام تبدیل شد و سپس اقامتگاه شاهان هخامنشی شد."
     ],
     "sources": [
       "susa",
       "chron",
-      "site-susa"
+      "site-susa",
+      "early"
     ],
     "alias": "Shush",
     "control": [
@@ -27,7 +28,9 @@
         -332,
         "persia"
       ]
-    ]
+    ],
+    "end": -330,
+    "region": "susiana"
   },
   {
     "id": "persepolis",
@@ -57,7 +60,9 @@
         -331,
         "persia"
       ]
-    ]
+    ],
+    "end": -330,
+    "region": "plateau"
   },
   {
     "id": "babylon",
@@ -97,7 +102,9 @@
         -330,
         "macedon"
       ]
-    ]
+    ],
+    "end": -330,
+    "region": "mesop"
   },
   {
     "id": "memphis",
@@ -152,7 +159,9 @@
         -330,
         "macedon"
       ]
-    ]
+    ],
+    "end": -330,
+    "region": "nile"
   },
   {
     "id": "ecbatana",
@@ -182,6 +191,549 @@
         -331,
         "persia"
       ]
-    ]
+    ],
+    "end": -330,
+    "region": "zagros"
+  },
+  {
+    "id": "ganj",
+    "name": [
+      "Ganj Dareh",
+      "گنج‌دره"
+    ],
+    "coord": [
+      47.48,
+      34.27
+    ],
+    "start": -8000,
+    "end": -7000,
+    "royal": null,
+    "control": [],
+    "bio": [
+      "A Neolithic Zagros settlement with early evidence of goat husbandry.",
+      "روستایی نوسنگی در زاگرس با شواهد آغازین پرورش بز."
+    ],
+    "sources": [
+      "early",
+      "neo"
+    ],
+    "region": "zagros"
+  },
+  {
+    "id": "burnt",
+    "name": [
+      "Shahr-i Sokhta",
+      "شهر سوخته"
+    ],
+    "coord": [
+      61.33,
+      30.6
+    ],
+    "start": -3200,
+    "end": -1800,
+    "royal": null,
+    "control": [],
+    "bio": [
+      "Bronze Age city of the Helmand basin, known for specialized crafts and long-distance exchange.",
+      "شهر عصر مفرغ در حوضهٔ هیرمند با صنایع تخصصی و مبادلات دوربرد."
+    ],
+    "sources": [
+      "sokhta"
+    ],
+    "region": "east"
+  },
+  {
+    "id": "dur",
+    "name": [
+      "Dur-Untash",
+      "چغازنبیل"
+    ],
+    "coord": [
+      48.52,
+      32.01
+    ],
+    "start": -1250,
+    "end": -640,
+    "royal": null,
+    "control": [],
+    "bio": [
+      "Middle Elamite sacred complex with a monumental ziggurat.",
+      "مجموعهٔ آیینی ایلام میانه با زیگوراتی بزرگ."
+    ],
+    "sources": [
+      "ziggurat"
+    ],
+    "region": "susiana"
+  },
+  {
+    "id": "ctes",
+    "name": [
+      "Ctesiphon",
+      "تیسفون"
+    ],
+    "coord": [
+      44.58,
+      33.09
+    ],
+    "start": -100,
+    "end": 651,
+    "royal": null,
+    "control": [
+      [
+        241,
+        600,
+        "sasanian"
+      ]
+    ],
+    "bio": [
+      "Royal center on the Tigris under the Arsacid and Sasanian kings.",
+      "مرکز شاهی بر کرانهٔ دجله در روزگار اشکانی و ساسانی."
+    ],
+    "sources": [
+      "chron",
+      "sasan"
+    ],
+    "seats": [
+      [
+        -100,
+        637
+      ]
+    ],
+    "region": "mesop"
+  },
+  {
+    "id": "baghdad",
+    "name": [
+      "Baghdad",
+      "بغداد"
+    ],
+    "coord": [
+      44.37,
+      33.33
+    ],
+    "start": 762,
+    "end": 2026,
+    "royal": null,
+    "control": [
+      [
+        762,
+        835,
+        "abbasid"
+      ]
+    ],
+    "bio": [
+      "The Abbasid capital became a center of administration, translation and scholarship.",
+      "پایتخت عباسیان به مرکز دیوان‌سالاری، ترجمه و دانش تبدیل شد."
+    ],
+    "sources": [
+      "chron"
+    ],
+    "seats": [
+      [
+        762,
+        836
+      ],
+      [
+        892,
+        1258
+      ]
+    ],
+    "region": "mesop"
+  },
+  {
+    "id": "bukhara",
+    "name": [
+      "Bukhara",
+      "بخارا"
+    ],
+    "coord": [
+      64.42,
+      39.77
+    ],
+    "start": 819,
+    "end": 1100,
+    "royal": null,
+    "control": [
+      [
+        892,
+        998,
+        "saman"
+      ]
+    ],
+    "bio": [
+      "Samanid court center in Transoxiana and a major home of New Persian literature.",
+      "مرکز دربار سامانی در فرارود و از کانون‌های ادب فارسی نو."
+    ],
+    "sources": [
+      "islam"
+    ],
+    "seats": [
+      [
+        892,
+        999
+      ]
+    ],
+    "region": "east"
+  },
+  {
+    "id": "tus",
+    "name": [
+      "Tus",
+      "توس"
+    ],
+    "coord": [
+      59.51,
+      36.49
+    ],
+    "start": 900,
+    "end": 1400,
+    "royal": null,
+    "control": [],
+    "bio": [
+      "Khurasanian city associated with Ferdowsi and the Shahnameh.",
+      "شهری در خراسان که با فردوسی و شاهنامه پیوند دارد."
+    ],
+    "sources": [
+      "epic"
+    ],
+    "region": "east"
+  },
+  {
+    "id": "ghazna",
+    "name": [
+      "Ghazna",
+      "غزنه"
+    ],
+    "coord": [
+      68.42,
+      33.55
+    ],
+    "start": 977,
+    "end": 1186,
+    "royal": null,
+    "control": [
+      [
+        998,
+        1030,
+        "ghaz"
+      ]
+    ],
+    "bio": [
+      "Court center of the Ghaznavids on routes between Khurasan and India.",
+      "مرکز دربار غزنویان در مسیر خراسان و هند."
+    ],
+    "sources": [
+      "islam"
+    ],
+    "seats": [
+      [
+        977,
+        1150
+      ]
+    ],
+    "region": "east"
+  },
+  {
+    "id": "maragha",
+    "name": [
+      "Maragha",
+      "مراغه"
+    ],
+    "coord": [
+      46.24,
+      37.39
+    ],
+    "start": 1256,
+    "end": 1400,
+    "royal": null,
+    "control": [
+      [
+        1259,
+        1282,
+        "ilkhan"
+      ]
+    ],
+    "bio": [
+      "An Ilkhanid center of astronomical observation and mathematical scholarship.",
+      "از مراکز رصد نجومی و پژوهش ریاضی در دورهٔ ایلخانان."
+    ],
+    "sources": [
+      "chron"
+    ],
+    "seats": [
+      [
+        1259,
+        1265
+      ]
+    ],
+    "region": "plateau"
+  },
+  {
+    "id": "herat",
+    "name": [
+      "Herat",
+      "هرات"
+    ],
+    "coord": [
+      62.2,
+      34.35
+    ],
+    "start": 1370,
+    "end": 1507,
+    "royal": null,
+    "control": [
+      [
+        1405,
+        1447,
+        "timur"
+      ]
+    ],
+    "bio": [
+      "Timurid court city and center of book production and painting.",
+      "از شهرهای درباری تیموری و مراکز کتاب‌آرایی و نگارگری."
+    ],
+    "sources": [
+      "renaissance"
+    ],
+    "seats": [
+      [
+        1405,
+        1447
+      ]
+    ],
+    "region": "east"
+  },
+  {
+    "id": "tabriz",
+    "name": [
+      "Tabriz",
+      "تبریز"
+    ],
+    "coord": [
+      46.29,
+      38.08
+    ],
+    "start": 1256,
+    "end": 2026,
+    "royal": null,
+    "control": [
+      [
+        1501,
+        1513,
+        "safavid"
+      ]
+    ],
+    "bio": [
+      "Successive courts in Azerbaijan used Tabriz as an administrative and commercial center.",
+      "دربارهای گوناگون در آذربایجان تبریز را به مرکز اداری و تجاری بدل کردند."
+    ],
+    "sources": [
+      "renaissance",
+      "chron"
+    ],
+    "seats": [
+      [
+        1501,
+        1548
+      ]
+    ],
+    "region": "plateau"
+  },
+  {
+    "id": "isfahan",
+    "name": [
+      "Isfahan",
+      "اصفهان"
+    ],
+    "coord": [
+      51.68,
+      32.66
+    ],
+    "start": 1037,
+    "end": 2026,
+    "royal": null,
+    "control": [
+      [
+        1598,
+        1721,
+        "safavid"
+      ],
+      [
+        1722,
+        1729,
+        "hotak"
+      ]
+    ],
+    "bio": [
+      "A Seljuk and later Safavid capital. Its monumental square connected court, religious and commercial institutions.",
+      "پایتخت سلجوقی و سپس صفوی؛ میدان بزرگ آن دربار، نهادهای مذهبی و بازار را به هم پیوند می‌داد."
+    ],
+    "sources": [
+      "square",
+      "chron",
+      "admin"
+    ],
+    "seats": [
+      [
+        1598,
+        1722
+      ],
+      [
+        1722,
+        1729
+      ]
+    ],
+    "region": "plateau"
+  },
+  {
+    "id": "shiraz",
+    "name": [
+      "Shiraz",
+      "شیراز"
+    ],
+    "coord": [
+      52.54,
+      29.61
+    ],
+    "start": 934,
+    "end": 2026,
+    "royal": null,
+    "control": [
+      [
+        1751,
+        1779,
+        "zand"
+      ]
+    ],
+    "bio": [
+      "A political and literary center of Fars and the seat of Karim Khan Zand.",
+      "مرکز سیاسی و ادبی فارس و مقر فرمانروایی کریم‌خان زند."
+    ],
+    "sources": [
+      "admin"
+    ],
+    "seats": [
+      [
+        1751,
+        1779
+      ]
+    ],
+    "region": "plateau"
+  },
+  {
+    "id": "tehran",
+    "name": [
+      "Tehran",
+      "تهران"
+    ],
+    "coord": [
+      51.39,
+      35.69
+    ],
+    "start": 1789,
+    "end": 2026,
+    "royal": null,
+    "control": [
+      [
+        1789,
+        1924,
+        "qajar"
+      ],
+      [
+        1925,
+        1978,
+        "pahlavi"
+      ],
+      [
+        1979,
+        2026,
+        "republic"
+      ]
+    ],
+    "bio": [
+      "The capital under the Qajars, Pahlavis and the Islamic Republic.",
+      "پایتخت ایران در دورهٔ قاجار، پهلوی و جمهوری اسلامی."
+    ],
+    "sources": [
+      "modern",
+      "primer"
+    ],
+    "seats": [
+      [
+        1789,
+        2026
+      ]
+    ],
+    "region": "plateau"
+  },
+  {
+    "id": "nishapur",
+    "name": [
+      "Nishapur",
+      "نیشابور"
+    ],
+    "coord": [
+      58.8,
+      36.21
+    ],
+    "start": 821,
+    "end": 1256,
+    "royal": null,
+    "control": [],
+    "bio": [
+      "An administrative and commercial center in Khurasan under several regional dynasties.",
+      "مرکز اداری و بازرگانی خراسان در دورهٔ چند دودمان منطقه‌ای."
+    ],
+    "sources": [
+      "islam"
+    ],
+    "region": "east"
+  },
+  {
+    "id": "khorr",
+    "name": [
+      "Khorramabad Valley",
+      "درهٔ خرم‌آباد"
+    ],
+    "coord": [
+      48.35,
+      33.48
+    ],
+    "start": -61000,
+    "end": -18000,
+    "royal": null,
+    "control": [],
+    "bio": [
+      "This regional marker groups five caves and a rock shelter in the valley. Archaeological layers preserve evidence going back approximately 63,000 years before present.",
+      "این نشان منطقه‌ای به پنج غار و یک پناهگاه سنگی در دره اشاره دارد. لایه‌های باستان‌شناختی شواهدی تا حدود ۶۳ هزار سال پیش از حال دارند."
+    ],
+    "sources": [
+      "khorr"
+    ],
+    "region": "zagros"
+  },
+  {
+    "id": "zarzi",
+    "name": [
+      "Zarzi Cave",
+      "غار زارزی"
+    ],
+    "coord": [
+      45.024,
+      35.816
+    ],
+    "start": -16000,
+    "end": -12000,
+    "royal": null,
+    "control": [],
+    "bio": [
+      "A rock shelter used by mobile hunter-gatherers in the Zagros. Archaeologists named the Zarzian stone-tool tradition after this site. Its display interval is approximate.",
+      "پناهگاهی سنگی برای شکارگران و گردآورندگان زاگرس. سنت ابزارسازی زارزی از نام این محوطه گرفته شده است. بازهٔ زمانی تقریبی است."
+    ],
+    "sources": [
+      "zarzi",
+      "obsidian"
+    ],
+    "region": "zagros"
   }
 ]

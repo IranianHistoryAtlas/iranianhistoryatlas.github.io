@@ -214,5 +214,230 @@
     "sources": [
       "chron"
     ]
+  },
+  {
+    "id": "seleucus-parent-antiochus",
+    "a": "seleucus",
+    "b": "antiochus",
+    "kind": "parent",
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "seleucus-succession-antiochus",
+    "a": "seleucus",
+    "b": "antiochus",
+    "kind": "succession",
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "ardashir-parent-shapur",
+    "a": "ardashir",
+    "b": "shapur",
+    "kind": "parent",
+    "sources": [
+      "sasan"
+    ]
+  },
+  {
+    "id": "ardashir-succession-shapur",
+    "a": "ardashir",
+    "b": "shapur",
+    "kind": "succession",
+    "sources": [
+      "sasan"
+    ]
+  },
+  {
+    "id": "tahir1-parent-talha",
+    "a": "tahir1",
+    "b": "talha",
+    "kind": "parent",
+    "sources": [
+      "ox"
+    ]
+  },
+  {
+    "id": "tahir1-succession-talha",
+    "a": "tahir1",
+    "b": "talha",
+    "kind": "succession",
+    "sources": [
+      "ox"
+    ]
+  },
+  {
+    "id": "alp-parent-malik",
+    "a": "alp",
+    "b": "malik",
+    "kind": "parent",
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "alp-succession-malik",
+    "a": "alp",
+    "b": "malik",
+    "kind": "succession",
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "hulagu-parent-abaqa",
+    "a": "hulagu",
+    "b": "abaqa",
+    "kind": "parent",
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "hulagu-succession-abaqa",
+    "a": "hulagu",
+    "b": "abaqa",
+    "kind": "succession",
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "timur-r-parent-shahrukh",
+    "a": "timur-r",
+    "b": "shahrukh",
+    "kind": "parent",
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "timur-r-succession-shahrukh",
+    "a": "timur-r",
+    "b": "shahrukh",
+    "kind": "succession",
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "ismail-parent-tahmasp",
+    "a": "ismail",
+    "b": "tahmasp",
+    "kind": "parent",
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "ismail-succession-tahmasp",
+    "a": "ismail",
+    "b": "tahmasp",
+    "kind": "succession",
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "reza-parent-mohammad",
+    "a": "reza",
+    "b": "mohammad",
+    "kind": "parent",
+    "sources": [
+      "modern"
+    ]
+  },
+  {
+    "id": "reza-succession-mohammad",
+    "a": "reza",
+    "b": "mohammad",
+    "kind": "succession",
+    "sources": [
+      "modern"
+    ]
+  },
+  {
+    "id": "ali-k-parent-mojtaba",
+    "a": "ali-k",
+    "b": "mojtaba",
+    "kind": "parent",
+    "sources": [
+      "succ26"
+    ]
+  },
+  {
+    "id": "ali-k-succession-mojtaba",
+    "a": "ali-k",
+    "b": "mojtaba",
+    "kind": "succession",
+    "sources": [
+      "succ26"
+    ]
+  },
+  {
+    "id": "tughril-succession-alp",
+    "a": "tughril",
+    "b": "alp",
+    "kind": "succession",
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "yaqub-succession-amr",
+    "a": "yaqub",
+    "b": "amr",
+    "kind": "succession",
+    "sources": [
+      "islam"
+    ]
+  },
+  {
+    "id": "agha-succession-fath",
+    "a": "agha",
+    "b": "fath",
+    "kind": "succession",
+    "sources": [
+      "modern"
+    ]
+  },
+  {
+    "id": "khomeini-succession-ali-k",
+    "a": "khomeini",
+    "b": "ali-k",
+    "kind": "succession",
+    "sources": [
+      "primer"
+    ]
+  },
+  {
+    "id": "mubariz-parent-shuja",
+    "a": "mubariz",
+    "b": "shuja",
+    "kind": "parent",
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "mubariz-succession-shuja",
+    "a": "mubariz",
+    "b": "shuja",
+    "kind": "succession",
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "mahmud-h-succession-ashraf",
+    "a": "mahmud-h",
+    "b": "ashraf",
+    "kind": "succession",
+    "sources": [
+      "hot"
+    ]
   }
 ]

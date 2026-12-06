@@ -1,6 +1,163 @@
 {
- "persia":{"name":["Achaemenid Empire","شاهنشاهی هخامنشی"],"color":"#347567","sources":["met"]},
- "babylonia":{"name":["Neo-Babylonian Empire","شاهنشاهی بابل نو"],"color":"#936b9b","sources":["met"]},
- "egypt":{"name":["Egyptian kingdom","پادشاهی مصر"],"color":"#aa7b34","sources":["met","chron"]},
- "macedon":{"name":["Macedonian rule","فرمانروایی مقدونی"],"color":"#89644d","sources":["chron"]}
+  "persia": {
+    "name": [
+      "Achaemenid Empire",
+      "شاهنشاهی هخامنشی"
+    ],
+    "color": "#347567",
+    "sources": [
+      "met"
+    ]
+  },
+  "babylonia": {
+    "name": [
+      "Neo-Babylonian Empire",
+      "شاهنشاهی بابل نو"
+    ],
+    "color": "#936b9b",
+    "sources": [
+      "met"
+    ]
+  },
+  "egypt": {
+    "name": [
+      "Egyptian kingdom",
+      "پادشاهی مصر"
+    ],
+    "color": "#aa7b34",
+    "sources": [
+      "met",
+      "chron"
+    ]
+  },
+  "macedon": {
+    "name": [
+      "Macedonian rule",
+      "فرمانروایی مقدونی"
+    ],
+    "color": "#89644d",
+    "sources": [
+      "chron"
+    ]
+  },
+  "sasanian": {
+    "name": [
+      "Sasanian Empire",
+      "شاهنشاهی ساسانی"
+    ],
+    "color": "#397969",
+    "sources": [
+      "sasan"
+    ]
+  },
+  "abbasid": {
+    "name": [
+      "Abbasid Caliphate in Baghdad",
+      "خلافت عباسی"
+    ],
+    "color": "#397969",
+    "sources": [
+      "chron"
+    ]
+  },
+  "saman": {
+    "name": [
+      "Samanids",
+      "سامانیان"
+    ],
+    "color": "#397969",
+    "sources": [
+      "islam"
+    ]
+  },
+  "ghaz": {
+    "name": [
+      "Ghaznavids",
+      "غزنویان"
+    ],
+    "color": "#397969",
+    "sources": [
+      "islam"
+    ]
+  },
+  "ilkhan": {
+    "name": [
+      "Ilkhanate",
+      "ایلخانان"
+    ],
+    "color": "#397969",
+    "sources": [
+      "chron"
+    ]
+  },
+  "timur": {
+    "name": [
+      "Timurids",
+      "تیموریان"
+    ],
+    "color": "#397969",
+    "sources": [
+      "renaissance"
+    ]
+  },
+  "safavid": {
+    "name": [
+      "Safavid dynasty",
+      "صفویان"
+    ],
+    "color": "#397969",
+    "sources": [
+      "chron"
+    ]
+  },
+  "hotak": {
+    "name": [
+      "Hotak rule in Isfahan",
+      "حکومت هوتکیان در اصفهان"
+    ],
+    "color": "#397969",
+    "sources": [
+      "admin"
+    ]
+  },
+  "zand": {
+    "name": [
+      "Zand dynasty",
+      "زندیه"
+    ],
+    "color": "#397969",
+    "sources": [
+      "admin"
+    ]
+  },
+  "qajar": {
+    "name": [
+      "Qajar dynasty",
+      "قاجاریان"
+    ],
+    "color": "#397969",
+    "sources": [
+      "modern"
+    ]
+  },
+  "pahlavi": {
+    "name": [
+      "Pahlavi dynasty",
+      "پهلوی"
+    ],
+    "color": "#397969",
+    "sources": [
+      "modern"
+    ]
+  },
+  "republic": {
+    "name": [
+      "Islamic Republic of Iran",
+      "جمهوری اسلامی ایران"
+    ],
+    "color": "#397969",
+    "sources": [
+      "primer"
+    ]
+  }
 }

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "123022",
+    "records": [
+      "period-acha",
+      "xerxes"
+    ],
+    "name": [
+      "Fragment of a Wall Decoration from the Palace of Xerxes: \"Guardsman\" in Procession",
+      "بخشی از آرایهٔ دیوار کاخ خشایارشا با تصویر نگهبان"
+    ],
+    "date": "486–465 BCE",
+    "source": "https://clevelandart.org/art/1943.279",
+    "license": "CC0",
+    "credit": "Cleveland Museum of Art"
+  },
+  {
+    "id": "154288",
+    "records": [
+      "period-safavid",
+      "ferdowsi",
+      "shahnameh"
+    ],
+    "name": [
+      "Rustam's seventh course: He kills the White Div",
+      "هفت‌خان رستم؛ برگی از نسخهٔ مصور شاهنامه، سدهٔ شانزدهم"
+    ],
+    "date": "1520–37",
+    "source": "https://clevelandart.org/art/1988.96",
+    "license": "CC0",
+    "credit": "Cleveland Museum of Art"
+  },
+  {
+    "id": "137194",
+    "records": [
+      "period-sasanian"
+    ],
+    "name": [
+      "Dish with King Hormizd II or Hormizd III Hunting Lions",
+      "بشقاب با نقش شاه ساسانی در شکار شیر"
+    ],
+    "date": "400–600 CE",
+    "source": "https://clevelandart.org/art/1962.150",
+    "license": "CC0",
+    "credit": "Cleveland Museum of Art"
+  },
+  {
+    "id": "108857",
+    "records": [
+      "period-safavid",
+      "abbas"
+    ],
+    "name": [
+      "Royal Carpet with Silk and Metal Thread",
+      "قالی با ابریشم و نخ فلزی"
+    ],
+    "date": "1600–1625",
+    "source": "https://clevelandart.org/art/1926.533",
+    "license": "CC0",
+    "credit": "Cleveland Museum of Art"
+  }
+]

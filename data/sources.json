@@ -58,5 +58,89 @@
   "site-ecbatana": [
     "UNESCO · Hegmataneh",
     "https://whc.unesco.org/en/list/1716/maps/"
+  ],
+  "ox": [
+    "Oxford Handbook of Iranian History · Dynasties and rulers",
+    "https://academic.oup.com/edited-volume/34347/chapter/291408604"
+  ],
+  "early": [
+    "Metropolitan Museum · Iran, 8000–2000 BCE",
+    "https://www.metmuseum.org/toah/ht/02/wai.html"
+  ],
+  "islam": [
+    "Iranica · Islamic Iran and regional dynasties",
+    "https://www.iranicaonline.org/articles/iran-ii2-islamic-period-page-2/"
+  ],
+  "renaissance": [
+    "Metropolitan Museum · Iran, 1400–1600 CE",
+    "https://artistproject.metmuseum.org/toah/ht/08/wai.html"
+  ],
+  "admin": [
+    "Iranica · Safavid, Zand and Qajar administration",
+    "https://www.iranicaonline.org/articles/administration-vi-safavid/"
+  ],
+  "modern": [
+    "Library of Congress · Iran, a country study",
+    "https://tile.loc.gov/storage-services/master/frd/frdcstdy/ir/irancountrystudy00curt_0/irancountrystudy00curt_0.pdf"
+  ],
+  "primer": [
+    "USIP · Timeline of Iran’s political events",
+    "https://iranprimer.usip.org/resource/timeline-irans-political-events"
+  ],
+  "sasan": [
+    "Metropolitan Museum · The Sasanian Empire",
+    "https://www.metmuseum.org/essays/the-sasanian-empire-224-651-a-d"
+  ],
+  "epic": [
+    "Iranica · Ferdowsi",
+    "https://www.iranicaonline.org/articles/ferdowsi-i/"
+  ],
+  "nobel": [
+    "Norwegian Nobel Committee · 2023 laureate",
+    "https://www.nobelpeaceprize.org/laureates/2023"
+  ],
+  "succ26": [
+    "Reuters · Assembly of Experts announcement, 8 March 2026",
+    "https://www.reuters.com/world/middle-east/iran-names-khameneis-son-mojtaba-new-supreme-leader-state-media-report-2026-03-08/"
+  ],
+  "sokhta": [
+    "UNESCO · Shahr-i Sokhta",
+    "https://whc.unesco.org/en/list/1456/"
+  ],
+  "ziggurat": [
+    "UNESCO · Tchogha Zanbil",
+    "https://whc.unesco.org/en/list/113/"
+  ],
+  "square": [
+    "UNESCO · Meidan Emam, Esfahan",
+    "https://whc.unesco.org/en/list/115/"
+  ],
+  "hot": [
+    "Iranica · Ashraf Ghilzay",
+    "https://www.iranicaonline.org/articles/asraf-gilzay-the-afghan-chief-who-ruled-as-shah-over-part-of-iran-from-1137-1725-to-1142-1729/"
+  ],
+  "aq": [
+    "Iranica · Aq Qoyunlu",
+    "https://www.iranicaonline.org/articles/aq-qoyunlu/"
+  ],
+  "neo": [
+    "Iranica · Neolithic age in Iran",
+    "https://www.iranicaonline.org/articles/neolithic-age-in-iran/"
+  ],
+  "khorr": [
+    "UNESCO · Prehistoric Sites of the Khorramabad Valley",
+    "https://whc.unesco.org/en/list/1744"
+  ],
+  "paleo": [
+    "Iranica · Paleolithic Age in Iran",
+    "https://www.iranicaonline.org/articles/paleolithic-age/"
+  ],
+  "zarzi": [
+    "Central Zagros Archaeological Project · Zarzi",
+    "https://www.czap.org/HESDIK/zarzi/en"
+  ],
+  "obsidian": [
+    "Frahm et al. · Zarzi cave obsidian",
+    "https://www.sciencedirect.com/science/article/pii/S2352409X18304395"
   ]
 }

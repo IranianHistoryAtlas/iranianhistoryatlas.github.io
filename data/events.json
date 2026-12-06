@@ -8,7 +8,8 @@
     "year": -550,
     "place": "ecbatana",
     "people": [
-      "cyrus"
+      "cyrus",
+      "astyages"
     ],
     "category": "conquest",
     "bio": [
@@ -140,6 +141,790 @@
     ],
     "sources": [
       "gau"
+    ]
+  },
+  {
+    "id": "herding",
+    "year": -8000,
+    "name": [
+      "Early Zagros herding",
+      "دامداری آغازین زاگرس"
+    ],
+    "place": "ganj",
+    "people": [],
+    "category": "culture",
+    "bio": [
+      "At approximately this date, Ganj Dareh preserves evidence of early village life and goat management.",
+      "گنج‌دره در حدود این زمان شواهدی از زندگی روستایی و پرورش بز به دست می‌دهد."
+    ],
+    "sources": [
+      "early"
+    ]
+  },
+  {
+    "id": "susa-v",
+    "year": -4200,
+    "name": [
+      "Early settlement at Susa",
+      "استقرار آغازین شوش"
+    ],
+    "place": "susa",
+    "people": [],
+    "category": "culture",
+    "bio": [
+      "Settlement at Susa developed in the late fifth millennium BCE; the plotted year is approximate.",
+      "استقرار در شوش در اواخر هزارهٔ پنجم پ.م. گسترش یافت؛ سال نشان‌داده‌شده تقریبی است."
+    ],
+    "sources": [
+      "early"
+    ]
+  },
+  {
+    "id": "burnt-v",
+    "year": -3200,
+    "name": [
+      "Settlement at Shahr-i Sokhta",
+      "استقرار در شهر سوخته"
+    ],
+    "place": "burnt",
+    "people": [],
+    "category": "culture",
+    "bio": [
+      "The site’s earliest occupation dates to around 3200 BCE.",
+      "آغاز استقرار در این محوطه به حدود ۳۲۰۰ پ.م. بازمی‌گردد."
+    ],
+    "sources": [
+      "sokhta"
+    ]
+  },
+  {
+    "id": "tablets",
+    "year": -3100,
+    "name": [
+      "Proto-Elamite accounting",
+      "حسابداری آغاز ایلامی"
+    ],
+    "place": "susa",
+    "people": [],
+    "category": "culture",
+    "bio": [
+      "Clay tablets from around this period preserve administrative accounts.",
+      "لوح‌های گلی در حدود این دوره برای ثبت حساب‌های اداری به کار می‌رفتند."
+    ],
+    "sources": [
+      "early"
+    ]
+  },
+  {
+    "id": "temple",
+    "year": -1250,
+    "name": [
+      "Elamite sanctuary at Dur-Untash",
+      "نیایشگاه ایلامی دوراونتاش"
+    ],
+    "place": "dur",
+    "people": [
+      "untash"
+    ],
+    "category": "building",
+    "bio": [
+      "Around this time Untash-Napirisha established a religious center whose ziggurat survives at Chogha Zanbil.",
+      "در حدود این زمان اونتاش‌ناپیریشا مرکزی آیینی ساخت که زیگورات آن در چغازنبیل برجاست."
+    ],
+    "sources": [
+      "ziggurat"
+    ]
+  },
+  {
+    "id": "nineveh",
+    "year": -612,
+    "name": [
+      "Fall of Nineveh",
+      "سقوط نینوا"
+    ],
+    "place": null,
+    "people": [],
+    "category": "conquest",
+    "bio": [
+      "Medes and Babylonians captured the Assyrian capital.",
+      "مادها و بابلیان پایتخت آشور را گرفتند."
+    ],
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "alex-end",
+    "year": -323,
+    "name": [
+      "Death of Alexander",
+      "مرگ اسکندر"
+    ],
+    "place": null,
+    "people": [
+      "alex"
+    ],
+    "category": "succession",
+    "bio": [
+      "His death in Babylon opened a prolonged struggle among his commanders.",
+      "مرگ او در بابل به کشمکشی طولانی میان سردارانش انجامید."
+    ],
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "sel-era",
+    "year": -312,
+    "name": [
+      "Seleucid era begins",
+      "آغاز گاه‌شماری سلوکی"
+    ],
+    "place": null,
+    "people": [
+      "seleucus"
+    ],
+    "category": "succession",
+    "bio": [
+      "The recovery of Babylon by Seleucus supplied an epoch used for centuries.",
+      "بازپس‌گیری بابل به دست سلوکوس مبدأ تاریخی شد که سده‌ها به کار رفت."
+    ],
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "parth-rise",
+    "year": -247,
+    "name": [
+      "Arsacid era begins",
+      "آغاز گاه‌شماری اشکانی"
+    ],
+    "place": null,
+    "people": [
+      "arsaces"
+    ],
+    "category": "succession",
+    "bio": [
+      "The traditional epoch of Arsacid rule falls in this year.",
+      "مبدأ سنتی فرمانروایی اشکانیان در این سال قرار می‌گیرد."
+    ],
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "sas-rise",
+    "year": 224,
+    "name": [
+      "Ardashir defeats Artabanus",
+      "پیروزی اردشیر بر اردوان"
+    ],
+    "place": null,
+    "people": [
+      "ardashir"
+    ],
+    "category": "succession",
+    "bio": [
+      "Victory over the Arsacid king opened the way for the new Sasanian dynasty.",
+      "پیروزی بر شاه اشکانی راه را برای دودمان ساسانی گشود."
+    ],
+    "sources": [
+      "sasan"
+    ]
+  },
+  {
+    "id": "valerian",
+    "year": 260,
+    "name": [
+      "Capture of Valerian",
+      "اسارت والرین"
+    ],
+    "place": null,
+    "people": [
+      "shapur"
+    ],
+    "category": "conquest",
+    "bio": [
+      "Shapur captured the Roman emperor, a victory later depicted on Sasanian monuments.",
+      "شاپور امپراتور روم را به اسارت گرفت؛ این پیروزی در بناهای ساسانی به تصویر کشیده شد."
+    ],
+    "sources": [
+      "sasan"
+    ]
+  },
+  {
+    "id": "end-sas",
+    "year": 651,
+    "name": [
+      "Death of Yazdegerd III",
+      "مرگ یزدگرد سوم"
+    ],
+    "place": null,
+    "people": [
+      "yazd"
+    ],
+    "category": "succession",
+    "bio": [
+      "The last Sasanian monarch died near Merv.",
+      "آخرین شاه ساسانی در نزدیکی مرو کشته شد."
+    ],
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "revolt",
+    "year": 747,
+    "name": [
+      "Abbasid uprising in Khurasan",
+      "قیام عباسی در خراسان"
+    ],
+    "place": null,
+    "people": [],
+    "category": "conquest",
+    "bio": [
+      "Revolutionary mobilization in Khurasan helped overthrow the Umayyad dynasty.",
+      "بسیج نیروها در خراسان به براندازی دودمان اموی کمک کرد."
+    ],
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "round",
+    "year": 762,
+    "name": [
+      "Foundation of Baghdad",
+      "بنیان‌گذاری بغداد"
+    ],
+    "place": "baghdad",
+    "people": [
+      "mansur"
+    ],
+    "category": "building",
+    "bio": [
+      "The caliph al-Mansur founded a new seat of government on the Tigris.",
+      "منصور عباسی مقر تازهٔ حکومت را بر کرانهٔ دجله بنا کرد."
+    ],
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "tah-event",
+    "year": 821,
+    "name": [
+      "Tahir governs Khurasan",
+      "حکومت طاهر بر خراسان"
+    ],
+    "place": null,
+    "people": [
+      "tahir1"
+    ],
+    "category": "succession",
+    "bio": [
+      "Tahir received the governorship that became the base of his family’s authority.",
+      "طاهر به حکومتی رسید که پایهٔ قدرت خاندان او شد."
+    ],
+    "sources": [
+      "ox"
+    ]
+  },
+  {
+    "id": "sam-v",
+    "year": 900,
+    "name": [
+      "Samanid victory over Amr",
+      "پیروزی سامانیان بر عمرو"
+    ],
+    "place": null,
+    "people": [
+      "amr",
+      "ismail-s"
+    ],
+    "category": "conquest",
+    "bio": [
+      "The defeat of Amr shifted power in Khurasan toward the Samanids.",
+      "شکست عمرو موازنهٔ قدرت در خراسان را به سود سامانیان تغییر داد."
+    ],
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "buy-bag",
+    "year": 945,
+    "name": [
+      "Buyids enter Baghdad",
+      "ورود آل بویه به بغداد"
+    ],
+    "place": "baghdad",
+    "people": [],
+    "category": "conquest",
+    "bio": [
+      "Buyid rule in Baghdad limited the Abbasid caliph’s temporal authority.",
+      "حکومت بوییان در بغداد اختیار سیاسی خلیفهٔ عباسی را محدود کرد."
+    ],
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "shahnameh",
+    "year": 1010,
+    "name": [
+      "Completion of the Shahnameh",
+      "پایان سرایش شاهنامه"
+    ],
+    "place": "tus",
+    "people": [
+      "ferdowsi"
+    ],
+    "category": "culture",
+    "bio": [
+      "Ferdowsi dated the completion of his epic to this year.",
+      "فردوسی پایان سرایش حماسهٔ خود را در این سال ثبت کرد."
+    ],
+    "sources": [
+      "epic"
+    ]
+  },
+  {
+    "id": "sel-bag",
+    "year": 1055,
+    "name": [
+      "Tughril enters Baghdad",
+      "ورود طغرل به بغداد"
+    ],
+    "place": "baghdad",
+    "people": [
+      "tughril"
+    ],
+    "category": "conquest",
+    "bio": [
+      "Seljuk power displaced the Buyid presence at the caliphal capital.",
+      "قدرت سلجوقی در پایتخت خلافت جای حکومت آل بویه را گرفت."
+    ],
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "invasion",
+    "year": 1219,
+    "name": [
+      "Mongol invasion begins",
+      "آغاز یورش مغول"
+    ],
+    "place": null,
+    "people": [
+      "muhammad-k",
+      "chinggis"
+    ],
+    "category": "conquest",
+    "bio": [
+      "The invasion of the Khwarazmian domains spread from Central Asia toward the plateau.",
+      "یورش به قلمرو خوارزمشاهیان از آسیای میانه به سوی فلات گسترش یافت."
+    ],
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "baghdadfall",
+    "year": 1258,
+    "name": [
+      "Sack of Baghdad",
+      "سقوط بغداد"
+    ],
+    "place": "baghdad",
+    "people": [
+      "hulagu"
+    ],
+    "category": "conquest",
+    "bio": [
+      "Hulagu’s capture of Baghdad ended the Abbasid caliphate based there.",
+      "تصرف بغداد به دست هولاکو به خلافت عباسی در این شهر پایان داد."
+    ],
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "observatory",
+    "year": 1259,
+    "name": [
+      "Maragha observatory",
+      "رصدخانهٔ مراغه"
+    ],
+    "place": "maragha",
+    "people": [
+      "tusi",
+      "hulagu"
+    ],
+    "category": "building",
+    "bio": [
+      "Work began at the observatory associated with Tusi and Ilkhanid patronage.",
+      "ساخت رصدخانه با همکاری خواجه نصیر و پشتیبانی ایلخانان آغاز شد."
+    ],
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "herat-court",
+    "year": 1405,
+    "name": [
+      "Shah Rukh succeeds Timur in Khurasan",
+      "جانشینی شاهرخ در خراسان"
+    ],
+    "place": "herat",
+    "people": [
+      "shahrukh",
+      "timur-r"
+    ],
+    "category": "succession",
+    "bio": [
+      "Timur’s death left rival courts; Shah Rukh consolidated authority from Herat.",
+      "پس از مرگ تیمور دربارهای رقیب پدید آمدند و شاهرخ از هرات اقتدار خود را گسترش داد."
+    ],
+    "sources": [
+      "renaissance"
+    ]
+  },
+  {
+    "id": "ismail-c",
+    "year": 1501,
+    "name": [
+      "Safavid proclamation in Tabriz",
+      "اعلام پادشاهی صفوی در تبریز"
+    ],
+    "place": "tabriz",
+    "people": [
+      "ismail"
+    ],
+    "category": "succession",
+    "bio": [
+      "Ismail proclaimed himself shah and made Twelver Shiism the state religion.",
+      "اسماعیل خود را شاه خواند و تشیع دوازده‌امامی را مذهب رسمی کرد."
+    ],
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "capital",
+    "year": 1598,
+    "name": [
+      "Court moves to Isfahan",
+      "انتقال پایتخت به اصفهان"
+    ],
+    "place": "isfahan",
+    "people": [
+      "abbas"
+    ],
+    "category": "building",
+    "bio": [
+      "The transfer of the court accompanied extensive urban construction.",
+      "انتقال دربار با ساخت‌وساز گستردهٔ شهری همراه شد."
+    ],
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "hotak-fall",
+    "year": 1722,
+    "name": [
+      "Surrender of Isfahan",
+      "تسلیم اصفهان"
+    ],
+    "place": "isfahan",
+    "people": [
+      "mahmud-h"
+    ],
+    "category": "conquest",
+    "bio": [
+      "After a prolonged siege the capital fell to Mahmud Hotak.",
+      "پس از محاصره‌ای طولانی پایتخت به دست محمود هوتکی افتاد."
+    ],
+    "sources": [
+      "admin"
+    ]
+  },
+  {
+    "id": "mughan",
+    "year": 1736,
+    "name": [
+      "Nader crowned at Mughan",
+      "تاج‌گذاری نادر در مغان"
+    ],
+    "place": null,
+    "people": [
+      "nader"
+    ],
+    "category": "succession",
+    "bio": [
+      "The assembly at Mughan marked the formal end of Safavid kingship.",
+      "گردهمایی مغان پایان رسمی پادشاهی صفوی را رقم زد."
+    ],
+    "sources": [
+      "chron"
+    ]
+  },
+  {
+    "id": "qaj-c",
+    "year": 1796,
+    "name": [
+      "Qajar coronation",
+      "تاج‌گذاری قاجار"
+    ],
+    "place": null,
+    "people": [
+      "agha"
+    ],
+    "category": "succession",
+    "bio": [
+      "Agha Mohammad Khan was crowned after consolidating power.",
+      "آقامحمدخان پس از تثبیت قدرت تاج‌گذاری کرد."
+    ],
+    "sources": [
+      "modern"
+    ]
+  },
+  {
+    "id": "constitution",
+    "year": 1906,
+    "name": [
+      "Constitutional Revolution and first Majles",
+      "انقلاب مشروطه و مجلس اول"
+    ],
+    "place": "tehran",
+    "people": [
+      "mozaffar"
+    ],
+    "category": "society",
+    "bio": [
+      "The constitutional decree opened the way for the first elected national assembly.",
+      "فرمان مشروطیت راه تشکیل نخستین مجلس شورای ملی را گشود."
+    ],
+    "sources": [
+      "modern"
+    ]
+  },
+  {
+    "id": "pah-rise",
+    "year": 1925,
+    "name": [
+      "Change to the Pahlavi dynasty",
+      "آغاز دودمان پهلوی"
+    ],
+    "place": "tehran",
+    "people": [
+      "reza"
+    ],
+    "category": "succession",
+    "bio": [
+      "The Qajar monarchy was replaced by the Pahlavi dynasty.",
+      "دودمان پهلوی جانشین سلطنت قاجار شد."
+    ],
+    "sources": [
+      "modern"
+    ]
+  },
+  {
+    "id": "abdication",
+    "year": 1941,
+    "name": [
+      "Reza Shah abdicates",
+      "کناره‌گیری رضاشاه"
+    ],
+    "place": "tehran",
+    "people": [
+      "reza",
+      "mohammad"
+    ],
+    "category": "succession",
+    "bio": [
+      "During the Allied occupation the throne passed from father to son.",
+      "در دوران اشغال متفقین تخت شاهی از پدر به پسر رسید."
+    ],
+    "sources": [
+      "modern"
+    ]
+  },
+  {
+    "id": "oil",
+    "year": 1951,
+    "name": [
+      "Oil nationalization",
+      "ملی شدن نفت"
+    ],
+    "place": "tehran",
+    "people": [],
+    "category": "society",
+    "bio": [
+      "Parliament approved the nationalization of the oil industry.",
+      "مجلس ملی شدن صنعت نفت را تصویب کرد."
+    ],
+    "sources": [
+      "modern"
+    ]
+  },
+  {
+    "id": "coup",
+    "year": 1953,
+    "name": [
+      "Overthrow of Mosaddegh",
+      "براندازی دولت مصدق"
+    ],
+    "place": "tehran",
+    "people": [],
+    "category": "society",
+    "bio": [
+      "A coup backed by the United States and Britain removed Prime Minister Mohammad Mosaddegh.",
+      "کودتایی با پشتیبانی آمریکا و بریتانیا دولت محمد مصدق را سرنگون کرد."
+    ],
+    "sources": [
+      "modern"
+    ]
+  },
+  {
+    "id": "revolution",
+    "year": 1979,
+    "name": [
+      "Revolution and establishment of the Islamic Republic",
+      "انقلاب و تأسیس جمهوری اسلامی"
+    ],
+    "place": "tehran",
+    "people": [
+      "khomeini",
+      "mohammad"
+    ],
+    "category": "society",
+    "bio": [
+      "The monarchy fell in February. A referendum preceded the declaration of the Islamic Republic in April.",
+      "سلطنت در فوریه فروپاشید و پس از همه‌پرسی، جمهوری اسلامی در آوریل اعلام شد."
+    ],
+    "sources": [
+      "primer"
+    ]
+  },
+  {
+    "id": "ceasefire",
+    "year": 1988,
+    "name": [
+      "Iran–Iraq ceasefire",
+      "آتش‌بس ایران و عراق"
+    ],
+    "place": null,
+    "people": [],
+    "category": "society",
+    "bio": [
+      "A UN-mediated ceasefire ended large-scale fighting after nearly eight years of war.",
+      "آتش‌بسی با میانجیگری سازمان ملل پس از نزدیک به هشت سال جنگ به نبرد گسترده پایان داد."
+    ],
+    "sources": [
+      "modern"
+    ]
+  },
+  {
+    "id": "peace03",
+    "year": 2003,
+    "name": [
+      "Shirin Ebadi receives the Nobel Peace Prize",
+      "جایزهٔ صلح نوبل برای شیرین عبادی"
+    ],
+    "place": null,
+    "people": [
+      "ebadi"
+    ],
+    "category": "culture",
+    "bio": [
+      "The award recognized the Iranian lawyer’s work for human rights.",
+      "این جایزه از فعالیت حقوق بشری این حقوق‌دان ایرانی تقدیر کرد."
+    ],
+    "sources": [
+      "nobel"
+    ]
+  },
+  {
+    "id": "peace23",
+    "year": 2023,
+    "name": [
+      "Nobel Peace Prize for Narges Mohammadi",
+      "جایزهٔ صلح نوبل برای نرگس محمدی"
+    ],
+    "place": null,
+    "people": [
+      "narges"
+    ],
+    "category": "culture",
+    "bio": [
+      "The Nobel Committee recognized her advocacy for women and human rights in Iran.",
+      "کمیتهٔ نوبل از تلاش او برای حقوق زنان و حقوق بشر در ایران تقدیر کرد."
+    ],
+    "sources": [
+      "nobel"
+    ]
+  },
+  {
+    "id": "lead26",
+    "year": 2026,
+    "name": [
+      "Assembly announces leadership succession",
+      "اعلام جانشینی رهبر از سوی خبرگان"
+    ],
+    "place": null,
+    "people": [
+      "ali-k",
+      "mojtaba"
+    ],
+    "category": "succession",
+    "bio": [
+      "On 8 March the Assembly of Experts named Mojtaba Khamenei to succeed his father.",
+      "در ۸ مارس مجلس خبرگان مجتبی خامنه‌ای را به جانشینی پدرش برگزید."
+    ],
+    "sources": [
+      "succ26"
+    ]
+  },
+  {
+    "id": "zagros-caves",
+    "name": [
+      "Early evidence in the Khorramabad Valley",
+      "شواهد کهن در درهٔ خرم‌آباد"
+    ],
+    "year": -61000,
+    "place": "khorr",
+    "category": "culture",
+    "people": [],
+    "bio": [
+      "The oldest dates reported for the valley are around 63,000 BP. The timeline plots a rounded BCE equivalent.",
+      "کهن‌ترین تاریخ‌های گزارش‌شده برای دره حدود ۶۳ هزار سال پیش از حال‌اند. سال نمایش‌داده‌شده به پیش از میلاد گرد شده است."
+    ],
+    "sources": [
+      "khorr"
+    ]
+  },
+  {
+    "id": "zarzian-tools",
+    "name": [
+      "Zarzian hunting and toolmaking",
+      "شکار و ابزارسازی زارزی"
+    ],
+    "year": -14000,
+    "place": "zarzi",
+    "category": "culture",
+    "people": [],
+    "bio": [
+      "A representative date within the approximate occupation interval at Zarzi. Small stone tools and obsidian finds illuminate mobile foraging in the Zagros.",
+      "تاریخی نمونه در بازهٔ تقریبی استقرار در زارزی. ابزارهای سنگی کوچک و یافته‌های ابسیدین از شیوهٔ زندگی شکارگران و گردآورندگان زاگرس خبر می‌دهند."
+    ],
+    "sources": [
+      "zarzi",
+      "obsidian"
     ]
   }
 ]

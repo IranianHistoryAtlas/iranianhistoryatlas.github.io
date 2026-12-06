@@ -53,6 +53,27 @@ with sync_playwright() as pw:
     assert page.locator('html').get_attribute('dir')=='rtl' and chart.get_attribute('dir')=='ltr'
     page.locator('#layers').click();page.locator('[data-layer="modern"]').check();page.locator('#close').click()
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    for option in page.locator('#browse option').evaluate_all('(opts)=>opts.map(o=>o.value)'):
+        page.locator('#browse').select_option(option)
+        assert page.locator('#title').inner_text() and page.locator('#who').inner_text()
+        assert page.locator('#browse').input_value()==option
+    page.locator('#language').click()
+    page.locator('#browse').select_option('period-arsacid')
+    page.locator('#editYear').click();page.locator('#yearEra').select_option('-1')
+    page.locator('#yearInput').fill('1');page.locator('#yearInput').press('Enter')
+    page.locator('#later').click()
+    assert page.locator('#year').inner_text()=='1' and page.locator('#era').inner_text()=='CE'
+    page.locator('#earlier').click()
+    assert page.locator('#year').inner_text()=='1' and page.locator('#era').inner_text()=='BCE'
+    page.locator('#whole').click()
+    assert page.locator('#chart [data-record^="period-"]').count()==page.locator('#browse option').count()
+    page.locator('#search').click();page.locator('#query').fill('۲۰۲۶');page.locator('[data-year="2026"]').click()
+    assert page.locator('#title').inner_text()=='Islamic Republic of Iran' and page.locator('#later').is_disabled()
+    page.locator('#search').click();page.locator('#query').fill('Ferdowsi')
+    page.locator('#results [data-record="ferdowsi"]').click()
+    page.locator('.artifact img').scroll_into_view_if_needed()
+    page.wait_for_function("document.querySelector('.artifact img')?.naturalWidth>0")
+    page.locator('#close').click()
     assert not errors,errors
     page.close()
  browser.close()

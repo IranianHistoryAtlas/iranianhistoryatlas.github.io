@@ -1,6 +1,6 @@
 # Iranian History Atlas · اطلس تاریخ ایران
 
-Explore Achaemenid Iran from 550 to 330 BCE in English or Persian. Drag the chronological network to move through time. Its vertical cursor controls the map, city affiliations, rulers and event context. Switch between family ties and political succession to read the same dates through different relationships.
+Explore Iran and the wider Iranian historical world from the Paleolithic Zagros to 2026 CE, in English or Persian. The initial view opens at 500 BCE. Drag the chronological network to move through time. Its vertical cursor controls the map, city affiliations, rulers and event context. Switch between family ties and political succession to read the same dates through different relationships.
 
 ## Run locally
 
@@ -15,9 +15,10 @@ Open http://localhost:8000. No application server, map tokens, network fonts, ru
 
 ## Explore
 
-- Open **Sources & notes** to jump to the territorial maps at 500 and 400 BCE. Between and beyond these dates, the map keeps the nearest reconstruction visible and labels its date. Settlement markers and political affiliations follow the timeline year.
+- Choose **Explore a period** to jump among 37 political and archaeological periods. **Whole timeline** fits the complete time axis. The overview slider, year entry and search reach any year. The year after 1 BCE is 1 CE.
+- Border references are selected from dated maps applicable to the historical interval. The label gives the reconstruction year. Different dynasties can overlap in a region. Early periods use archaeological sites.
 - Click a marker, name, bar or family link to inspect its evidence. Use the profiles to move between relatives, successors, events and places.
-- Drag the timeline, play successive years, use the pencil to enter a year, or focus the timeline and press the arrow keys. Shift advances by a decade. Zoom buttons change the scale.
+- Drag the timeline, play successive years, click the year badge to enter a year, or focus the timeline and press the arrow keys. Shift advances by a decade. Zoom buttons change the scale.
 - Search English or Persian names and events with the search button or slash key. Persian and Arabic letter variants and Persian digits are normalized. The chronological axis retains the same direction in Persian.
 - Pan or pinch the map. **Layers** controls relief, modern borders, settlements, lifespans, events and map height. Appearance, language, layers and height are saved on this browser.
 
@@ -41,4 +42,4 @@ For GitHub Pages, use a public repository named **iranian-history-atlas**, with 
 - [Architecture and development roadmap](docs/architecture.md)
 - [Sources and asset licensing](docs/credits.md)
 
-The prototype has 14 historical profiles, 5 city records, 7 events and 2 territorial reconstructions. Coverage is selective. Early Persian history, uncertain successions and local control require careful interpretation. Read the notes attached to the records.
+The full-span edition is a curated catalogue. Dates, city visibility and political control are independently modeled. Historical density varies across periods. See record citations, site coverage intervals, and editorial notes for interpretation.

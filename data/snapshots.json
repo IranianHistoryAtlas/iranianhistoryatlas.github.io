@@ -1,4 +1,606 @@
 [
-  {"id":"achaemenid-500","year":-500,"geometry":"500","precision":"approximate","sources":["geo","met"]},
-  {"id":"achaemenid-400","year":-400,"geometry":"400","precision":"approximate","sources":["geo","chron"]}
+  {
+    "id": "achaemenid-500",
+    "year": -500,
+    "geometry": "500",
+    "precision": "approximate",
+    "sources": [
+      "geo",
+      "met"
+    ],
+    "valid": [
+      -550,
+      -330
+    ],
+    "primary": "Achaemenid Empire",
+    "entities": [
+      "Achaemenid Empire"
+    ],
+    "period": "acha"
+  },
+  {
+    "id": "achaemenid-400",
+    "year": -400,
+    "geometry": "400",
+    "precision": "approximate",
+    "sources": [
+      "geo",
+      "chron"
+    ],
+    "valid": [
+      -550,
+      -330
+    ],
+    "primary": "Achaemenid Empire",
+    "entities": [
+      "Achaemenid Empire"
+    ],
+    "period": "acha"
+  },
+  {
+    "id": "realm-bc2000",
+    "geometry": "realm-bc2000",
+    "year": -2000,
+    "valid": [
+      -2700,
+      -701
+    ],
+    "primary": "Elam",
+    "entities": [
+      "Elam"
+    ],
+    "period": "elam",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  },
+  {
+    "id": "realm-bc1000",
+    "geometry": "realm-bc1000",
+    "year": -1000,
+    "valid": [
+      -2700,
+      -551
+    ],
+    "primary": "Elam",
+    "entities": [
+      "Elam"
+    ],
+    "period": "elam",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  },
+  {
+    "id": "realm-bc700",
+    "geometry": "realm-bc700",
+    "year": -700,
+    "valid": [
+      -700,
+      -551
+    ],
+    "primary": "Elam",
+    "entities": [
+      "Elam"
+    ],
+    "period": "elam",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  },
+  {
+    "id": "realm-bc323",
+    "geometry": "realm-bc323",
+    "year": -323,
+    "valid": [
+      -329,
+      -312
+    ],
+    "primary": "Empire of Alexander",
+    "entities": [
+      "Empire of Alexander"
+    ],
+    "period": "mac",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  },
+  {
+    "id": "realm-bc300",
+    "geometry": "realm-bc300",
+    "year": -300,
+    "valid": [
+      -312,
+      -64
+    ],
+    "primary": "Seleucid Kingdom",
+    "entities": [
+      "Seleucid Kingdom"
+    ],
+    "period": "seleucid",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  },
+  {
+    "id": "realm-bc200",
+    "geometry": "realm-bc200",
+    "year": -200,
+    "valid": [
+      -247,
+      -64
+    ],
+    "primary": "Seleucid Kingdom",
+    "entities": [
+      "Seleucid Kingdom",
+      "Parthia"
+    ],
+    "period": "seleucid",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  },
+  {
+    "id": "realm-bc100",
+    "geometry": "realm-bc100",
+    "year": -100,
+    "valid": [
+      -247,
+      224
+    ],
+    "primary": "Parthia",
+    "entities": [
+      "Parthia",
+      "Seleucid Kingdom"
+    ],
+    "period": "arsacid",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  },
+  {
+    "id": "realm-bc1",
+    "geometry": "realm-bc1",
+    "year": -1,
+    "valid": [
+      -247,
+      224
+    ],
+    "primary": "Parthian Empire",
+    "entities": [
+      "Parthian Empire"
+    ],
+    "period": "arsacid",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  },
+  {
+    "id": "realm-100",
+    "geometry": "realm-100",
+    "year": 100,
+    "valid": [
+      -247,
+      224
+    ],
+    "primary": "Parthian Empire",
+    "entities": [
+      "Parthian Empire"
+    ],
+    "period": "arsacid",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  },
+  {
+    "id": "realm-200",
+    "geometry": "realm-200",
+    "year": 200,
+    "valid": [
+      -247,
+      224
+    ],
+    "primary": "Parthian Empire",
+    "entities": [
+      "Parthian Empire"
+    ],
+    "period": "arsacid",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  },
+  {
+    "id": "realm-500",
+    "geometry": "realm-500",
+    "year": 500,
+    "valid": [
+      225,
+      651
+    ],
+    "primary": "Sasanian Empire",
+    "entities": [
+      "Sasanian Empire"
+    ],
+    "period": "sasanian",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  },
+  {
+    "id": "realm-600",
+    "geometry": "realm-600",
+    "year": 600,
+    "valid": [
+      225,
+      651
+    ],
+    "primary": "Sasanian Empire",
+    "entities": [
+      "Sasanian Empire"
+    ],
+    "period": "sasanian",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  },
+  {
+    "id": "realm-700",
+    "geometry": "realm-700",
+    "year": 700,
+    "valid": [
+      651,
+      750
+    ],
+    "primary": "Umayyad Caliphate",
+    "entities": [
+      "Umayyad Caliphate"
+    ],
+    "period": "umayyad",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  },
+  {
+    "id": "realm-800",
+    "geometry": "realm-800",
+    "year": 800,
+    "valid": [
+      750,
+      1258
+    ],
+    "primary": "Abbasid Caliphate",
+    "entities": [
+      "Abbasid Caliphate"
+    ],
+    "period": "abbasid",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  },
+  {
+    "id": "realm-900",
+    "geometry": "realm-900",
+    "year": 900,
+    "valid": [
+      821,
+      1003
+    ],
+    "primary": "Samanid Empire",
+    "entities": [
+      "Samanid Empire",
+      "Saffarids",
+      "Abbasid Caliphate"
+    ],
+    "period": "saman",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  },
+  {
+    "id": "realm-1000",
+    "geometry": "realm-1000",
+    "year": 1000,
+    "valid": [
+      934,
+      1062
+    ],
+    "primary": "Buyid Emirate",
+    "entities": [
+      "Buyid Emirate",
+      "Buwayhid Emirates",
+      "Ghaznavid Emirate"
+    ],
+    "period": "buyid",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  },
+  {
+    "id": "realm-1100",
+    "geometry": "realm-1100",
+    "year": 1100,
+    "valid": [
+      1037,
+      1194
+    ],
+    "primary": "Seljuk Empire",
+    "entities": [
+      "Seljuk Empire",
+      "Ghaznavid Emirate"
+    ],
+    "period": "seljuk",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  },
+  {
+    "id": "realm-1200",
+    "geometry": "realm-1200",
+    "year": 1200,
+    "valid": [
+      1077,
+      1231
+    ],
+    "primary": "Khwarazmian dynasty",
+    "entities": [
+      "Khwarazmian dynasty"
+    ],
+    "period": "khwar",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  },
+  {
+    "id": "realm-1279",
+    "geometry": "realm-1279",
+    "year": 1279,
+    "valid": [
+      1256,
+      1335
+    ],
+    "primary": "Ilkhanate",
+    "entities": [
+      "Ilkhanate"
+    ],
+    "period": "ilkhan",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  },
+  {
+    "id": "realm-1300",
+    "geometry": "realm-1300",
+    "year": 1300,
+    "valid": [
+      1256,
+      1335
+    ],
+    "primary": "Ilkhanate",
+    "entities": [
+      "Ilkhanate"
+    ],
+    "period": "ilkhan",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  },
+  {
+    "id": "realm-1400",
+    "geometry": "realm-1400",
+    "year": 1400,
+    "valid": [
+      1336,
+      1507
+    ],
+    "primary": "Timurid Empire",
+    "entities": [
+      "Timurid Empire"
+    ],
+    "period": "timur",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  },
+  {
+    "id": "realm-1500",
+    "geometry": "realm-1500",
+    "year": 1500,
+    "valid": [
+      1469,
+      1508
+    ],
+    "primary": "Emirate of the White Sheep Turks",
+    "entities": [
+      "Emirate of the White Sheep Turks",
+      "Timurid Emirates"
+    ],
+    "period": "aq",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  },
+  {
+    "id": "realm-1530",
+    "geometry": "realm-1530",
+    "year": 1530,
+    "valid": [
+      1501,
+      1736
+    ],
+    "primary": "Safavid Empire",
+    "entities": [
+      "Safavid Empire"
+    ],
+    "period": "safavid",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  },
+  {
+    "id": "realm-1600",
+    "geometry": "realm-1600",
+    "year": 1600,
+    "valid": [
+      1501,
+      1736
+    ],
+    "primary": "Safavid Empire",
+    "entities": [
+      "Safavid Empire"
+    ],
+    "period": "safavid",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  },
+  {
+    "id": "realm-1700",
+    "geometry": "realm-1700",
+    "year": 1700,
+    "valid": [
+      1501,
+      1736
+    ],
+    "primary": "Safavid Empire",
+    "entities": [
+      "Safavid Empire"
+    ],
+    "period": "safavid",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  },
+  {
+    "id": "realm-1783",
+    "geometry": "realm-1783",
+    "year": 1783,
+    "valid": [
+      1737,
+      1794
+    ],
+    "primary": "Persia",
+    "entities": [
+      "Persia"
+    ],
+    "period": "zand",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  },
+  {
+    "id": "realm-1800",
+    "geometry": "realm-1800",
+    "year": 1800,
+    "valid": [
+      1789,
+      1925
+    ],
+    "primary": "Persia",
+    "entities": [
+      "Persia"
+    ],
+    "period": "qajar",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  },
+  {
+    "id": "realm-1900",
+    "geometry": "realm-1900",
+    "year": 1900,
+    "valid": [
+      1789,
+      1925
+    ],
+    "primary": "Persia",
+    "entities": [
+      "Persia"
+    ],
+    "period": "qajar",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  },
+  {
+    "id": "realm-1930",
+    "geometry": "realm-1930",
+    "year": 1930,
+    "valid": [
+      1925,
+      1979
+    ],
+    "primary": "Iran",
+    "entities": [
+      "Iran"
+    ],
+    "period": "pahlavi",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  },
+  {
+    "id": "realm-1960",
+    "geometry": "realm-1960",
+    "year": 1960,
+    "valid": [
+      1925,
+      1979
+    ],
+    "primary": "Iran",
+    "entities": [
+      "Iran"
+    ],
+    "period": "pahlavi",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  },
+  {
+    "id": "realm-2010",
+    "geometry": "realm-2010",
+    "year": 2010,
+    "valid": [
+      1979,
+      2026
+    ],
+    "primary": "Iran",
+    "entities": [
+      "Iran"
+    ],
+    "period": "republic",
+    "precision": "approximate",
+    "sources": [
+      "geo"
+    ]
+  }
 ]

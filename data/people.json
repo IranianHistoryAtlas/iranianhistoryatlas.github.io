@@ -20,7 +20,8 @@
       "met",
       "chron"
     ],
-    "alias": "Cyrus the Great Kurosh Kurush"
+    "alias": "Cyrus the Great Kurosh Kurush",
+    "period": "period-acha"
   },
   {
     "id": "cambyses",
@@ -43,7 +44,8 @@
       "met",
       "chron"
     ],
-    "alias": ""
+    "alias": "",
+    "period": "period-acha"
   },
   {
     "id": "bardiya",
@@ -66,7 +68,8 @@
       "dyn",
       "chron"
     ],
-    "alias": "Smerdis Gaumata"
+    "alias": "Smerdis Gaumata",
+    "period": "period-acha"
   },
   {
     "id": "darius",
@@ -92,7 +95,8 @@
       "d1",
       "chron"
     ],
-    "alias": "Darius the Great Darayavahush"
+    "alias": "Darius the Great Darayavahush",
+    "period": "period-acha"
   },
   {
     "id": "atossa",
@@ -113,7 +117,8 @@
       "at",
       "chron"
     ],
-    "alias": ""
+    "alias": "",
+    "period": "period-acha"
   },
   {
     "id": "xerxes",
@@ -136,7 +141,8 @@
       "met",
       "chron"
     ],
-    "alias": ""
+    "alias": "",
+    "period": "period-acha"
   },
   {
     "id": "arta1",
@@ -159,7 +165,8 @@
       "dyn",
       "chron"
     ],
-    "alias": ""
+    "alias": "",
+    "period": "period-acha"
   },
   {
     "id": "xerxes2",
@@ -182,7 +189,8 @@
       "d2",
       "chron"
     ],
-    "alias": ""
+    "alias": "",
+    "period": "period-acha"
   },
   {
     "id": "sog",
@@ -205,7 +213,8 @@
       "d2",
       "chron"
     ],
-    "alias": ""
+    "alias": "",
+    "period": "period-acha"
   },
   {
     "id": "darius2",
@@ -228,7 +237,8 @@
       "d2",
       "chron"
     ],
-    "alias": ""
+    "alias": "",
+    "period": "period-acha"
   },
   {
     "id": "arta2",
@@ -251,7 +261,8 @@
       "dyn",
       "chron"
     ],
-    "alias": ""
+    "alias": "",
+    "period": "period-acha"
   },
   {
     "id": "arta3",
@@ -274,7 +285,8 @@
       "dyn",
       "chron"
     ],
-    "alias": ""
+    "alias": "",
+    "period": "period-acha"
   },
   {
     "id": "arses",
@@ -297,7 +309,8 @@
       "dyn",
       "chron"
     ],
-    "alias": ""
+    "alias": "",
+    "period": "period-acha"
   },
   {
     "id": "darius3",
@@ -320,6 +333,1288 @@
       "gau",
       "chron"
     ],
-    "alias": ""
+    "alias": "",
+    "period": "period-acha"
+  },
+  {
+    "id": "alex",
+    "name": [
+      "Alexander III",
+      "اسکندر مقدونی"
+    ],
+    "reigns": [
+      [
+        -336,
+        -323
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "The Macedonian king defeated Darius III and occupied Persian royal centers.",
+      "شاه مقدونی داریوش سوم را شکست داد و مراکز شاهی ایران را گرفت."
+    ],
+    "sources": [
+      "chron",
+      "chron"
+    ],
+    "period": "period-mac"
+  },
+  {
+    "id": "seleucus",
+    "name": [
+      "Seleucus I",
+      "سلوکوس یکم"
+    ],
+    "reigns": [
+      [
+        -312,
+        -281
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "His return to Babylon established the starting point of the Seleucid era.",
+      "بازگشت او به بابل مبدأ گاه‌شماری سلوکی شد."
+    ],
+    "sources": [
+      "chron",
+      "chron"
+    ],
+    "period": "period-seleucid"
+  },
+  {
+    "id": "antiochus",
+    "name": [
+      "Antiochus I",
+      "آنتیوخوس یکم"
+    ],
+    "reigns": [
+      [
+        -281,
+        -261
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Son of Seleucus and Apama, he succeeded his father after governing eastern territories.",
+      "پسر سلوکوس و آپامه پس از فرمانروایی در سرزمین‌های شرقی جانشین پدر شد."
+    ],
+    "sources": [
+      "chron",
+      "chron"
+    ],
+    "period": "period-seleucid"
+  },
+  {
+    "id": "arsaces",
+    "name": [
+      "Arsaces I",
+      "ارشک یکم"
+    ],
+    "reigns": [
+      [
+        -247,
+        -217
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Founder of the Arsacid dynasty. The early chronology is approximate.",
+      "بنیان‌گذار دودمان اشکانی. گاه‌شماری آغازین تقریبی است."
+    ],
+    "sources": [
+      "chron",
+      "chron"
+    ],
+    "period": "period-arsacid"
+  },
+  {
+    "id": "mithr",
+    "name": [
+      "Mithridates I",
+      "مهرداد یکم"
+    ],
+    "reigns": [
+      [
+        -171,
+        -132
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Under this Arsacid ruler Parthian power extended into Media and Babylonia.",
+      "در دورهٔ او قدرت اشکانی به ماد و بابل گسترش یافت."
+    ],
+    "sources": [
+      "chron",
+      "chron"
+    ],
+    "period": "period-arsacid"
+  },
+  {
+    "id": "ardashir",
+    "name": [
+      "Ardashir I",
+      "اردشیر بابکان"
+    ],
+    "reigns": [
+      [
+        224,
+        241
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Ardashir defeated the Arsacid king and established Sasanian rule.",
+      "اردشیر شاه اشکانی را شکست داد و فرمانروایی ساسانی را بنیان گذاشت."
+    ],
+    "sources": [
+      "sasan",
+      "chron"
+    ],
+    "period": "period-sasanian"
+  },
+  {
+    "id": "shapur",
+    "name": [
+      "Shapur I",
+      "شاپور یکم"
+    ],
+    "reigns": [
+      [
+        241,
+        272
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Son of Ardashir, Shapur fought Rome and commemorated his victories in rock reliefs.",
+      "شاپور پسر اردشیر با روم جنگید و پیروزی‌های خود را در نقش‌برجسته‌ها ثبت کرد."
+    ],
+    "sources": [
+      "sasan",
+      "chron"
+    ],
+    "period": "period-sasanian"
+  },
+  {
+    "id": "khosrow",
+    "name": [
+      "Khosrow I",
+      "خسرو انوشیروان"
+    ],
+    "reigns": [
+      [
+        531,
+        579
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "His reign is associated with reforms in taxation, administration and the army.",
+      "دوران او با اصلاحات مالیاتی، اداری و نظامی پیوند دارد."
+    ],
+    "sources": [
+      "chron",
+      "chron"
+    ],
+    "period": "period-sasanian"
+  },
+  {
+    "id": "yazd",
+    "name": [
+      "Yazdegerd III",
+      "یزدگرد سوم"
+    ],
+    "reigns": [
+      [
+        632,
+        651
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "The last Sasanian monarch moved east as his armies lost the western provinces.",
+      "آخرین شاه ساسانی با از دست رفتن استان‌های غربی به شرق رفت."
+    ],
+    "sources": [
+      "chron",
+      "chron"
+    ],
+    "period": "period-sasanian"
+  },
+  {
+    "id": "tahir1",
+    "name": [
+      "Tahir ibn Husayn",
+      "طاهر بن حسین"
+    ],
+    "reigns": [
+      [
+        821,
+        822
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Governor of Khurasan and founder of the Tahirid political house.",
+      "والی خراسان و بنیان‌گذار خاندان طاهری."
+    ],
+    "sources": [
+      "ox",
+      "chron"
+    ],
+    "period": "period-tahir"
+  },
+  {
+    "id": "talha",
+    "name": [
+      "Talha ibn Tahir",
+      "طلحه بن طاهر"
+    ],
+    "reigns": [
+      [
+        822,
+        828
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Tahir’s son succeeded him in Khurasan.",
+      "پسر طاهر جانشین او در خراسان شد."
+    ],
+    "sources": [
+      "ox",
+      "chron"
+    ],
+    "period": "period-tahir"
+  },
+  {
+    "id": "yaqub",
+    "name": [
+      "Yaqub ibn Layth",
+      "یعقوب لیث"
+    ],
+    "reigns": [
+      [
+        861,
+        879
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "From a base in Sistan he built Saffarid power across eastern Iran.",
+      "از پایگاهی در سیستان قدرت صفاریان را در شرق ایران گسترش داد."
+    ],
+    "sources": [
+      "islam",
+      "chron"
+    ],
+    "period": "period-saffar"
+  },
+  {
+    "id": "amr",
+    "name": [
+      "Amr ibn Layth",
+      "عمرو لیث"
+    ],
+    "reigns": [
+      [
+        879,
+        900
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Yaqub’s brother succeeded him and later lost to the Samanids.",
+      "برادر یعقوب جانشین او شد و سپس از سامانیان شکست خورد."
+    ],
+    "sources": [
+      "islam",
+      "chron"
+    ],
+    "period": "period-saffar"
+  },
+  {
+    "id": "ismail-s",
+    "name": [
+      "Ismail Samani",
+      "اسماعیل سامانی"
+    ],
+    "reigns": [
+      [
+        892,
+        907
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "The Samanid amir consolidated power in Transoxiana and Khurasan.",
+      "امیر سامانی قدرت خود را در فرارود و خراسان تثبیت کرد."
+    ],
+    "sources": [
+      "chron",
+      "chron"
+    ],
+    "period": "period-saman"
+  },
+  {
+    "id": "mardavij",
+    "name": [
+      "Mardavij",
+      "مرداویج"
+    ],
+    "reigns": [
+      [
+        928,
+        935
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Founder of the Ziyarid house in northern Iran; accession dates vary by source.",
+      "بنیان‌گذار آل زیار در شمال ایران؛ منابع دربارهٔ سال آغاز فرمانروایی اختلاف دارند."
+    ],
+    "sources": [
+      "ox",
+      "chron"
+    ],
+    "period": "period-ziyar"
+  },
+  {
+    "id": "adud",
+    "name": [
+      "Adud al-Dawla",
+      "عضدالدوله"
+    ],
+    "reigns": [
+      [
+        949,
+        983
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "The Buyid ruler of Fars brought several branches of the family’s territories under his authority.",
+      "فرمانروای بویی فارس قلمرو چند شاخهٔ خاندان را زیر فرمان خود گرد آورد."
+    ],
+    "sources": [
+      "ox",
+      "chron"
+    ],
+    "period": "period-buyid"
+  },
+  {
+    "id": "mahmud",
+    "name": [
+      "Mahmud of Ghazna",
+      "محمود غزنوی"
+    ],
+    "reigns": [
+      [
+        998,
+        1030
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "His campaigns and court linked Ghazna, Khurasan and northern India.",
+      "لشکرکشی‌ها و دربار او غزنه، خراسان و شمال هند را به هم پیوند داد."
+    ],
+    "sources": [
+      "chron",
+      "chron"
+    ],
+    "period": "period-ghaz"
+  },
+  {
+    "id": "tughril",
+    "name": [
+      "Tughril Beg",
+      "طغرل بیگ"
+    ],
+    "reigns": [
+      [
+        1037,
+        1063
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "The Seljuk ruler entered Baghdad in 1055, marking a change in the balance of power at the caliphal court.",
+      "در ۱۰۵۵ وارد بغداد شد و توازن قدرت در دربار خلافت را دگرگون کرد."
+    ],
+    "sources": [
+      "chron",
+      "chron"
+    ],
+    "period": "period-seljuk"
+  },
+  {
+    "id": "alp",
+    "name": [
+      "Alp Arslan",
+      "آلب ارسلان"
+    ],
+    "reigns": [
+      [
+        1063,
+        1072
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Tughril’s nephew extended Seljuk power toward the Caucasus and Anatolia.",
+      "برادرزادهٔ طغرل قدرت سلجوقیان را به سوی قفقاز و آناتولی گسترش داد."
+    ],
+    "sources": [
+      "chron",
+      "chron"
+    ],
+    "period": "period-seljuk"
+  },
+  {
+    "id": "malik",
+    "name": [
+      "Malik Shah I",
+      "ملکشاه یکم"
+    ],
+    "reigns": [
+      [
+        1072,
+        1092
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Alp Arslan’s son ruled a Seljuk empire whose court supported astronomy and administration.",
+      "پسر آلب ارسلان بر قلمروی فرمان راند که دربارش از نجوم و دیوان‌سالاری حمایت می‌کرد."
+    ],
+    "sources": [
+      "chron",
+      "chron"
+    ],
+    "period": "period-seljuk"
+  },
+  {
+    "id": "muhammad-k",
+    "name": [
+      "Muhammad II of Khwarazm",
+      "علاءالدین محمد خوارزمشاه"
+    ],
+    "reigns": [
+      [
+        1200,
+        1220
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "His empire faced the Mongol invasion beginning in 1219.",
+      "قلمرو او از ۱۲۱۹ با یورش مغول روبه‌رو شد."
+    ],
+    "sources": [
+      "chron",
+      "chron"
+    ],
+    "period": "period-khwar"
+  },
+  {
+    "id": "hulagu",
+    "name": [
+      "Hulagu",
+      "هولاکو"
+    ],
+    "reigns": [
+      [
+        1256,
+        1265
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Founded the Ilkhanate and took Baghdad in 1258.",
+      "ایلخانان را بنیان گذاشت و در ۱۲۵۸ بغداد را گرفت."
+    ],
+    "sources": [
+      "chron",
+      "chron"
+    ],
+    "period": "period-ilkhan"
+  },
+  {
+    "id": "abaqa",
+    "name": [
+      "Abaqa",
+      "اباقا"
+    ],
+    "reigns": [
+      [
+        1265,
+        1282
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Son of Hulagu and his successor as Ilkhan.",
+      "پسر هولاکو و جانشین او در مقام ایلخان."
+    ],
+    "sources": [
+      "chron",
+      "chron"
+    ],
+    "period": "period-ilkhan"
+  },
+  {
+    "id": "timur-r",
+    "name": [
+      "Timur",
+      "تیمور"
+    ],
+    "reigns": [
+      [
+        1370,
+        1405
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "His conquests linked Central Asia, Iran and neighboring regions under a campaigning court.",
+      "فتوحات او آسیای میانه، ایران و سرزمین‌های همسایه را زیر فرمان درباری لشکرکش قرار داد."
+    ],
+    "sources": [
+      "chron",
+      "chron"
+    ],
+    "period": "period-timur"
+  },
+  {
+    "id": "shahrukh",
+    "name": [
+      "Shah Rukh",
+      "شاهرخ تیموری"
+    ],
+    "reigns": [
+      [
+        1405,
+        1447
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Timur’s son governed from Herat, an important center of Timurid artistic patronage.",
+      "پسر تیمور از هرات حکومت کرد؛ شهری که از کانون‌های هنر تیموری بود."
+    ],
+    "sources": [
+      "renaissance",
+      "chron"
+    ],
+    "period": "period-timur"
+  },
+  {
+    "id": "ismail",
+    "name": [
+      "Ismail I",
+      "شاه اسماعیل یکم"
+    ],
+    "reigns": [
+      [
+        1501,
+        1524
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Proclaimed shah in Tabriz, he founded the Safavid dynasty.",
+      "در تبریز به شاهی رسید و دولت صفوی را بنیاد گذاشت."
+    ],
+    "sources": [
+      "chron",
+      "chron"
+    ],
+    "period": "period-safavid"
+  },
+  {
+    "id": "tahmasp",
+    "name": [
+      "Tahmasp I",
+      "شاه تهماسب یکم"
+    ],
+    "reigns": [
+      [
+        1524,
+        1576
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Son of Ismail I, he sponsored manuscript painting and moved the royal seat to Qazvin.",
+      "پسر اسماعیل یکم بود؛ از نگارگری پشتیبانی کرد و مقر شاهی را به قزوین برد."
+    ],
+    "sources": [
+      "chron",
+      "chron"
+    ],
+    "period": "period-safavid"
+  },
+  {
+    "id": "abbas",
+    "name": [
+      "Abbas I",
+      "شاه عباس یکم"
+    ],
+    "reigns": [
+      [
+        1588,
+        1629
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "He made Isfahan his capital and linked its new square to palaces, mosques and the bazaar.",
+      "اصفهان را پایتخت کرد و میدان جدید شهر را به کاخ‌ها، مسجدها و بازار پیوند داد."
+    ],
+    "sources": [
+      "square",
+      "chron"
+    ],
+    "period": "period-safavid"
+  },
+  {
+    "id": "nader",
+    "name": [
+      "Nader Shah",
+      "نادرشاه"
+    ],
+    "reigns": [
+      [
+        1736,
+        1747
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "His election on the Mughan plain formally inaugurated Afsharid kingship.",
+      "انتخاب او در دشت مغان آغاز رسمی پادشاهی افشاریان بود."
+    ],
+    "sources": [
+      "admin",
+      "chron"
+    ],
+    "period": "period-afshar"
+  },
+  {
+    "id": "karim",
+    "name": [
+      "Karim Khan Zand",
+      "کریم‌خان زند"
+    ],
+    "reigns": [
+      [
+        1751,
+        1779
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Ruling from Shiraz, he used the title vakil and supported the city’s commercial rebuilding.",
+      "از شیراز با عنوان وکیل فرمان راند و به بازسازی تجاری شهر پرداخت."
+    ],
+    "sources": [
+      "admin",
+      "chron"
+    ],
+    "period": "period-zand"
+  },
+  {
+    "id": "agha",
+    "name": [
+      "Agha Mohammad Khan",
+      "آقامحمدخان قاجار"
+    ],
+    "reigns": [
+      [
+        1789,
+        1797
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Founded the Qajar dynasty and was crowned in 1796.",
+      "دودمان قاجار را بنیان گذاشت و در ۱۷۹۶ تاج‌گذاری کرد."
+    ],
+    "sources": [
+      "modern",
+      "chron"
+    ],
+    "period": "period-qajar"
+  },
+  {
+    "id": "fath",
+    "name": [
+      "Fath Ali Shah",
+      "فتحعلی‌شاه"
+    ],
+    "reigns": [
+      [
+        1797,
+        1834
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "His reign saw wars with Russia and the treaties of Golestan and Turkmenchay.",
+      "جنگ با روسیه و عهدنامه‌های گلستان و ترکمانچای در دوران او رخ داد."
+    ],
+    "sources": [
+      "modern",
+      "chron"
+    ],
+    "period": "period-qajar"
+  },
+  {
+    "id": "mozaffar",
+    "name": [
+      "Mozaffar al-Din Shah",
+      "مظفرالدین‌شاه"
+    ],
+    "reigns": [
+      [
+        1896,
+        1907
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Approved the constitutional decree in 1906.",
+      "در ۱۹۰۶ فرمان مشروطیت را امضا کرد."
+    ],
+    "sources": [
+      "modern"
+    ],
+    "period": "period-qajar"
+  },
+  {
+    "id": "reza",
+    "name": [
+      "Reza Shah",
+      "رضاشاه"
+    ],
+    "reigns": [
+      [
+        1925,
+        1941
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "The first Pahlavi shah centralized the state and abdicated during the Allied occupation.",
+      "نخستین شاه پهلوی قدرت دولت مرکزی را گسترش داد و هنگام اشغال متفقین کناره گرفت."
+    ],
+    "sources": [
+      "modern"
+    ],
+    "period": "period-pahlavi"
+  },
+  {
+    "id": "mohammad",
+    "name": [
+      "Mohammad Reza Shah",
+      "محمدرضاشاه"
+    ],
+    "reigns": [
+      [
+        1941,
+        1979
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Succeeded his father in 1941. His departure in 1979 preceded the end of the monarchy.",
+      "در ۱۹۴۱ جانشین پدر شد. خروج او در ۱۹۷۹ پیش از پایان سلطنت بود."
+    ],
+    "sources": [
+      "modern"
+    ],
+    "period": "period-pahlavi"
+  },
+  {
+    "id": "khomeini",
+    "name": [
+      "Ruhollah Khomeini",
+      "روح‌الله خمینی"
+    ],
+    "reigns": [
+      [
+        1979,
+        1989
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Leader of the 1979 revolution and first Supreme Leader of the Islamic Republic.",
+      "رهبر انقلاب ۱۳۵۷ و نخستین رهبر جمهوری اسلامی."
+    ],
+    "sources": [
+      "primer"
+    ],
+    "period": "period-republic"
+  },
+  {
+    "id": "ali-k",
+    "name": [
+      "Ali Khamenei",
+      "علی خامنه‌ای"
+    ],
+    "reigns": [
+      [
+        1989,
+        2026
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Succeeded Khomeini as Supreme Leader in 1989.",
+      "در ۱۹۸۹ به عنوان رهبر جمهوری اسلامی جانشین خمینی شد."
+    ],
+    "sources": [
+      "succ26"
+    ],
+    "period": "period-republic"
+  },
+  {
+    "id": "mojtaba",
+    "name": [
+      "Mojtaba Khamenei",
+      "مجتبی خامنه‌ای"
+    ],
+    "reigns": [
+      [
+        2026,
+        2026
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "In March 2026 the Assembly of Experts named him to succeed his father as Supreme Leader.",
+      "در مارس ۲۰۲۶ مجلس خبرگان او را به جانشینی پدرش در مقام رهبری برگزید."
+    ],
+    "sources": [
+      "succ26"
+    ],
+    "period": "period-republic"
+  },
+  {
+    "id": "ferdowsi",
+    "name": [
+      "Ferdowsi",
+      "فردوسی"
+    ],
+    "reigns": [],
+    "life": [
+      940,
+      1020
+    ],
+    "activity": null,
+    "bio": [
+      "Poet of Tus who brought Persian epic traditions together in the Shahnameh. His lifespan is approximate.",
+      "شاعر توس که سنت‌های حماسی ایران را در شاهنامه گرد آورد. تاریخ زندگی تقریبی است."
+    ],
+    "sources": [
+      "epic"
+    ],
+    "approx": true
+  },
+  {
+    "id": "tusi",
+    "name": [
+      "Nasir al-Din Tusi",
+      "خواجه نصیرالدین طوسی"
+    ],
+    "reigns": [],
+    "life": [
+      1201,
+      1274
+    ],
+    "activity": null,
+    "bio": [
+      "Mathematician and astronomer associated with the observatory at Maragha.",
+      "ریاضی‌دان و ستاره‌شناس و از بنیان‌گذاران رصدخانهٔ مراغه."
+    ],
+    "sources": [
+      "chron"
+    ],
+    "approx": false,
+    "period": "period-ilkhan"
+  },
+  {
+    "id": "avicenna",
+    "name": [
+      "Avicenna",
+      "ابن سینا"
+    ],
+    "reigns": [],
+    "life": [
+      980,
+      1037
+    ],
+    "activity": null,
+    "bio": [
+      "Physician and philosopher whose Canon of Medicine circulated in Arabic and Latin. His birth year is approximate.",
+      "پزشک و فیلسوف؛ قانون او به عربی و لاتین رواج یافت. سال تولد تقریبی است."
+    ],
+    "sources": [
+      "chron"
+    ],
+    "approx": true
+  },
+  {
+    "id": "gohar",
+    "name": [
+      "Goharshad",
+      "گوهرشاد"
+    ],
+    "reigns": [],
+    "life": null,
+    "activity": [
+      1418,
+      1418
+    ],
+    "bio": [
+      "Timurid patron of architecture, associated with major religious foundations in Mashhad and Herat.",
+      "بانی بناهای مذهبی در دورهٔ تیموری، به‌ویژه در مشهد و هرات."
+    ],
+    "sources": [
+      "renaissance"
+    ],
+    "approx": false,
+    "period": "period-timur"
+  },
+  {
+    "id": "ebadi",
+    "name": [
+      "Shirin Ebadi",
+      "شیرین عبادی"
+    ],
+    "reigns": [],
+    "life": null,
+    "activity": [
+      2003,
+      2003
+    ],
+    "bio": [
+      "Iranian lawyer awarded the Nobel Peace Prize in 2003.",
+      "حقوق‌دان ایرانی و برندهٔ جایزهٔ صلح نوبل در ۲۰۰۳."
+    ],
+    "sources": [
+      "nobel"
+    ],
+    "approx": false
+  },
+  {
+    "id": "narges",
+    "name": [
+      "Narges Mohammadi",
+      "نرگس محمدی"
+    ],
+    "reigns": [],
+    "life": null,
+    "activity": [
+      2023,
+      2023
+    ],
+    "bio": [
+      "Human rights advocate awarded the Nobel Peace Prize in 2023.",
+      "فعال حقوق بشر و برندهٔ جایزهٔ صلح نوبل در ۲۰۲۳."
+    ],
+    "sources": [
+      "nobel"
+    ],
+    "approx": false
+  },
+  {
+    "id": "astyages",
+    "name": [
+      "Astyages",
+      "آستیاگ"
+    ],
+    "reigns": [
+      [
+        -585,
+        -550
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "The last Median king was defeated by Cyrus. The beginning of his reign is approximate.",
+      "آخرین شاه ماد از کوروش شکست خورد. سال آغاز فرمانروایی تقریبی است."
+    ],
+    "sources": [
+      "chron"
+    ],
+    "period": "period-media"
+  },
+  {
+    "id": "umar",
+    "name": [
+      "Umar ibn al-Khattab",
+      "عمر بن خطاب"
+    ],
+    "reigns": [
+      [
+        634,
+        644
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "During his caliphate Arab armies took much of the Sasanian west.",
+      "در دورهٔ خلافت او سپاه عرب بخش بزرگی از غرب قلمرو ساسانی را گرفت."
+    ],
+    "sources": [
+      "chron"
+    ],
+    "period": "period-rashidun"
+  },
+  {
+    "id": "mansur",
+    "name": [
+      "Al-Mansur",
+      "منصور عباسی"
+    ],
+    "reigns": [
+      [
+        754,
+        775
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "The second Abbasid caliph founded Baghdad on the Tigris.",
+      "دومین خلیفهٔ عباسی بغداد را در کرانهٔ دجله بنا کرد."
+    ],
+    "sources": [
+      "chron"
+    ],
+    "period": "period-abbasid"
+  },
+  {
+    "id": "hisham",
+    "name": [
+      "Hisham ibn Abd al-Malik",
+      "هشام بن عبدالملک"
+    ],
+    "reigns": [
+      [
+        724,
+        743
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "During his caliphate Umayyad armies fought in Transoxiana as well as the Caucasus.",
+      "در خلافت او سپاهیان اموی در فرارود و قفقاز جنگیدند."
+    ],
+    "sources": [
+      "chron"
+    ],
+    "period": "period-umayyad"
+  },
+  {
+    "id": "chinggis",
+    "name": [
+      "Chinggis Khan",
+      "چنگیزخان"
+    ],
+    "reigns": [
+      [
+        1206,
+        1227
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "The Mongol ruler launched the invasion of the Khwarazmian domains.",
+      "فرمانروای مغول دستور یورش به قلمرو خوارزمشاهیان را داد."
+    ],
+    "sources": [
+      "chron"
+    ],
+    "period": "period-mongol"
+  },
+  {
+    "id": "mubariz",
+    "name": [
+      "Mubariz al-Din Muhammad",
+      "مبارزالدین محمد"
+    ],
+    "reigns": [
+      [
+        1314,
+        1358
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "The Muzaffarid ruler expanded from Yazd and took Shiraz.",
+      "فرمانروای مظفری از یزد قدرت خود را گسترش داد و شیراز را گرفت."
+    ],
+    "sources": [
+      "chron"
+    ],
+    "period": "period-muzaffar"
+  },
+  {
+    "id": "shuja",
+    "name": [
+      "Shah Shuja",
+      "شاه شجاع"
+    ],
+    "reigns": [
+      [
+        1358,
+        1384
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Mubariz al-Din’s son governed in Fars amid rivalry between Muzaffarid princes.",
+      "پسر مبارزالدین در دوران رقابت شاهزادگان مظفری بر فارس حکومت کرد."
+    ],
+    "sources": [
+      "chron"
+    ],
+    "period": "period-muzaffar"
+  },
+  {
+    "id": "uways",
+    "name": [
+      "Shaykh Uways",
+      "شیخ اویس جلایری"
+    ],
+    "reigns": [
+      [
+        1356,
+        1374
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Under Uways the Jalayirid domains included Baghdad and Tabriz.",
+      "در دوران اویس، بغداد و تبریز در قلمرو جلایریان بودند."
+    ],
+    "sources": [
+      "chron"
+    ],
+    "period": "period-jalayir"
+  },
+  {
+    "id": "jahan",
+    "name": [
+      "Jahan Shah",
+      "جهانشاه قره‌قویونلو"
+    ],
+    "reigns": [
+      [
+        1438,
+        1467
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "The Qara Qoyunlu ruler expanded from Azerbaijan before his defeat by Uzun Hasan.",
+      "فرمانروای قره‌قویونلو پیش از شکست از اوزون حسن، از آذربایجان قلمرو خود را گسترش داد."
+    ],
+    "sources": [
+      "aq"
+    ],
+    "period": "period-qara"
+  },
+  {
+    "id": "uzun",
+    "name": [
+      "Uzun Hasan",
+      "اوزون حسن"
+    ],
+    "reigns": [
+      [
+        1453,
+        1478
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Led the Aq Qoyunlu and moved his political center to Tabriz after defeating rivals in western Iran.",
+      "فرمانروای آق‌قویونلو پس از پیروزی بر رقیبان در غرب ایران مرکز سیاسی خود را به تبریز برد."
+    ],
+    "sources": [
+      "aq"
+    ],
+    "period": "period-aq"
+  },
+  {
+    "id": "mahmud-h",
+    "name": [
+      "Mahmud Hotak",
+      "محمود هوتکی"
+    ],
+    "reigns": [
+      [
+        1722,
+        1725
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Following the siege of Isfahan he took the Safavid capital and claimed the throne.",
+      "پس از محاصرهٔ اصفهان پایتخت صفوی را گرفت و مدعی تاج و تخت شد."
+    ],
+    "sources": [
+      "admin"
+    ],
+    "period": "period-hotak"
+  },
+  {
+    "id": "ashraf",
+    "name": [
+      "Ashraf Hotak",
+      "اشرف هوتکی"
+    ],
+    "reigns": [
+      [
+        1725,
+        1729
+      ]
+    ],
+    "life": null,
+    "bio": [
+      "Mahmud’s cousin succeeded him at Isfahan. His defeat ended Hotak power there.",
+      "پسرعموی محمود جانشین او در اصفهان شد. شکست او به فرمانروایی هوتکیان در آنجا پایان داد."
+    ],
+    "sources": [
+      "hot"
+    ],
+    "period": "period-hotak"
+  },
+  {
+    "id": "untash",
+    "name": [
+      "Untash-Napirisha",
+      "اونتاش‌ناپیریشا"
+    ],
+    "reigns": [],
+    "activity": [
+      -1250,
+      -1250
+    ],
+    "life": null,
+    "bio": [
+      "Middle Elamite king who commissioned the sanctuary at Dur-Untash. The marker dates the complex approximately.",
+      "شاه ایلام میانه که دستور ساخت نیایشگاه دوراونتاش را داد. نشانگر، تاریخ تقریبی مجموعه را مشخص می‌کند."
+    ],
+    "sources": [
+      "ziggurat"
+    ],
+    "period": "period-elam"
   }
 ]

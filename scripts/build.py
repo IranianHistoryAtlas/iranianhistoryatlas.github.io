@@ -9,6 +9,9 @@ def datasets(folder):
 def build(output):
     data=datasets('data')
     geo=datasets('geo')
+    for item in data['artifacts']:
+        jpg=(ROOT/'images'/(item['id']+'.jpg')).read_bytes()
+        item['image']='data:image/jpeg;base64,'+base64.b64encode(jpg).decode()
     relief=base64.b64encode((ROOT/'geo/relief.jpg').read_bytes()).decode()
     assignments={'DATA':data,'GEO':geo,'RELIEF':'data:image/jpeg;base64,'+relief}
     encoded='\n'.join('const '+key+'='+json.dumps(value,ensure_ascii=False).replace('<','\\u003c')+';' for key,value in assignments.items())
