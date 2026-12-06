@@ -1,5 +1,5 @@
-let view={x:494,y:249,zoom:1};
-const coastColor='#f2e8cc',water='#bdd9d9';
+let view={x:494,y:249,unit:1.3,zoom:1},autoFit=true,manualSignature='',lastFrame=null;
+const coastColor='#eee5cf',water='#c9dce1';
 const entityNames={'Achaemenid Empire':['Achaemenid Empire','شاهنشاهی هخامنشی'],'Meroe':['Meroë','مروئه'],'Greek city-states':['Greek city-states','دولت‌شهرهای یونان'],'Saba':['Saba','سبا'],'Magadha':['Magadha','مگده']};
 for(const [en,fa] of Object.entries(DATA.mapnames))entityNames[en]=[en,fa];
 const siteVisible=p=>year>=p.start&&year<=(p.end??LAST);
@@ -7,10 +7,15 @@ const geoPath=geometry=>{
  const lines={Polygon:()=>geometry.coordinates,MultiPolygon:()=>geometry.coordinates.flat(),LineString:()=>[geometry.coordinates],MultiLineString:()=>geometry.coordinates}[geometry.type]();
  return lines.map(line=>line.map(([x,y],i)=>(i?'L':'M')+coords.x(x).toFixed(1)+' '+coords.y(y).toFixed(1)).join('')+(geometry.type.includes('Polygon')?'Z':'')).join('')
 };
-const mapPaths=Object.fromEntries(Object.entries(GEO).map(([k,fc])=>[k,fc.features.map(f=>({name:f.properties.NAME,path:geoPath(f.geometry),geometry:f.geometry}))]));
+function geometryBounds(geometry){
+ let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+ function visit(a){if(typeof a[0]==='number'){const x=coords.x(a[0]),y=coords.y(a[1]);minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y)}else for(const v of a)visit(v)}
+ visit(geometry.coordinates);return [minX,minY,maxX,maxY];
+}
+const mapPaths=Object.fromEntries(Object.entries(GEO).map(([k,fc])=>[k,fc.features.map(f=>({name:f.properties.NAME,path:geoPath(f.geometry),geometry:f.geometry,bounds:geometryBounds(f.geometry)}))]));
 const paths=(layer,attrs)=>mapPaths[layer].map(f=>'<path d="'+f.path+'" '+attrs+'/>').join('');
 const mapLabel=(x,y,label,cls)=>'<text class="'+cls+'" x="'+coords.x(x)+'" y="'+coords.y(y)+'" text-anchor="middle">'+label+'</text>';
-function placeFocus(id){if(!id)return;focusPlace=id;const [x,y]=byId[id].coord;view.x=coords.x(x);view.y=coords.y(y)}
+function placeFocus(id){if(!id)return;focusPlace=id;if(!autoFit){const [x,y]=byId[id].coord;view.x=coords.x(x);view.y=coords.y(y)}}
 const territorialMaps=DATA.snapshots.filter(snapshot=>mapPaths[snapshot.geometry]?.length)
  .sort((a,b)=>a.year-b.year);
 function nearestTerritorialMap(selectedYear){
@@ -35,39 +40,87 @@ function labelPosition(geometry){
  for(const ring of rings){let twice=0,x=0,y=0;for(let i=0;i<ring.length-1;i++){const a=ring[i],b=ring[i+1],d=a[0]*b[1]-b[0]*a[1];twice+=d;x+=(a[0]+b[0])*d;y+=(a[1]+b[1])*d}if(Math.abs(twice)>area){area=Math.abs(twice);best=[x/(3*twice),y/(3*twice)]}}
  return best;
 }
-function renderMap(){
+// Fit the Iranian historical region, not the entire world or distant contemporary empires.
+// The selected polity is always included when its geometry is present.
+const contextOnly=new Set(['Ottoman Empire','Mughal Empire','Russian Empire','Egypt','Assyria','Babylonia','Hittites','Greek city-states','Saba','Meroe','Magadha','Afghanistan']);
+function boundsForFit(ref,compareRef){
+ const b=[Infinity,Infinity,-Infinity,-Infinity],include=(a)=>{if(!a||!a.every(Number.isFinite))return;b[0]=Math.min(b[0],a[0]);b[1]=Math.min(b[1],a[1]);b[2]=Math.max(b[2],a[2]);b[3]=Math.max(b[3],a[3])};
+ const point=(p)=>{const x=coords.x(p[0]),y=coords.y(p[1]);include([x,y,x,y])};
+ for(const snap of [ref,compareRef].filter(Boolean)){
+  for(const f of mapPaths[snap.geometry]){
+   const id='period-'+(f.name===snap.primary?snap.period:realmPeriods[f.name]);
+   if(f.name===snap.primary||(snap.entities.includes(f.name)&&!contextOnly.has(f.name))||id===preferredPeriod||id===selectedRecord)include(f.bounds);
+  }
+ }
+ const linked=new Set(linkedPlaces(selectedRecord));
+ for(const p of places.filter(siteVisible)){
+   const event=layers.events&&events.some(e=>e.place===p.id&&e.year===year&&(category==='all'||category===e.category));
+   // Long-lived heritage markers should not anchor the camera far away from a small polity.
+   if(event||focusPlace===p.id||linked.has(p.id)||(!ref&&((p.type==='city'||!p.type)?layers.cities:layers[p.type])))point(p.coord);
+ }
+ for(const t of themes.filter(t=>layers[t.type]&&inside(year,[t.start,t.end]))){
+   if(t.type==='regional'||t.id===selectedRecord||!ref||t.line){point(t.coord);for(const p of t.line||[])point(p)}
+ }
+ if(focusPlace&&byId[focusPlace]?.coord)point(byId[focusPlace].coord);
+ if(!b.every(Number.isFinite)){point([43,24]);point([66,42])}
+ // Minimum regional context prevents excessive zoom into a single archaeological point.
+ const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2,hw=Math.max((b[2]-b[0])/2,115),hh=Math.max((b[3]-b[1])/2,90);
+ return [cx-hw,cy-hh,cx+hw,cy+hh];
+}
+function enableAutoFit(){autoFit=true;view.zoom=1}
+function toggleAutoFit(){if(autoFit){autoFit=false;manualSignature=currentFitSignature();}else enableAutoFit();renderMap()}
+function currentFitSignature(){return [nearestTerritorialMap(year)?.id||currentPeriod()?.id,preferredPeriod||'',comparisonYear??''].join('|')}
+function mapFrame(){
  const map=$('map'),w=Math.max(1,map.clientWidth),h=Math.max(1,map.clientHeight);
  const box=map.getBoundingClientRect(),hud=$('hud').getBoundingClientRect(),timeline=$('timePane').getBoundingClientRect(),context=$('contextPane').getBoundingClientRect();
- const compact=matchMedia('(max-width:800px)').matches;
- const inspector=$('modal');const dockOpen=inspector.open&&inspector.classList.contains('record-dock');
- const dock=dockOpen?inspector.getBoundingClientRect():context;
- const rightDock=lang!=='fa';
- const left=compact?10:(rightDock?15:Math.max(15,dock.right-box.left+10));
- const right=compact?w-10:(rightDock?Math.min(w-15,dock.left-box.left-10):w-15);
- const top=clamp(hud.bottom-box.top+35,0,h-80);
- const bottom=clamp((compact?Math.min(timeline.top-38,context.top,dockOpen?dock.top:Infinity):timeline.top-38)-box.top,top+45,h);
- const safeW=Math.max(120,right-left),safeH=Math.max(100,bottom-top);
- const unit=Math.min(1168/safeW,838/safeH,Math.max((safeW<540?605:850)/safeW,456/safeH))/view.zoom;
- const vw=w*unit,vh=h*unit;
- const cx=clamp((left+right)/2,0,w),cy=clamp((top+bottom)/2,0,h);
- map.style.setProperty('--city-label',Math.max(12,unit*11.5)+'px');
- map.style.setProperty('--water-label',Math.max(12,unit*10.5)+'px');
+ const compact=matchMedia('(max-width:800px)').matches,inspector=$('modal'),dockOpen=inspector.open&&inspector.classList.contains('record-dock'),dock=dockOpen?inspector.getBoundingClientRect():context;
+ const rightDock=lang!=='fa',margin=18;
+ let left=margin,right=w-margin;
+ if(!compact){if(rightDock)right=Math.min(right,dock.left-box.left-15);else left=Math.max(left,dock.right-box.left+15)}
+ if(right-left<120){left=margin;right=w-margin}
+ const top=clamp(hud.bottom-box.top+54,0,h-100);
+ const bottom=clamp((compact?Math.min(timeline.top-38,context.top,dockOpen?dock.top:Infinity):timeline.top-38)-box.top,top+55,h-margin);
+ return {w,h,left,right,top,bottom,cx:(left+right)/2,cy:(top+bottom)/2,safeW:Math.max(100,right-left),safeH:Math.max(55,bottom-top)};
+}
+function renderMap(){
+ const map=$('map'),frame=mapFrame(),{w,h,cx,cy,safeW,safeH}=frame;
+ const reference=layers.borders?nearestTerritorialMap(year):null;
+ const compareRef=comparisonYear!==null&&layers.borders?territorialMaps.find(s=>s.year===comparisonYear):null;
+ const sig=currentFitSignature();
+ // Manual exploration remains fixed within the current reconstruction; crossing a
+ // reconstruction or explicitly selecting a period resumes automatic fitting.
+ if(!autoFit&&manualSignature!==sig)enableAutoFit();
+ const b=boundsForFit(reference,compareRef);
+ if(autoFit){
+   view.x=(b[0]+b[2])/2;view.y=(b[1]+b[3])/2;
+   const padX=Math.min(45,safeW*.12),padY=Math.min(32,safeH*.14);
+   view.unit=Math.max((b[2]-b[0])/Math.max(45,safeW-2*padX),(b[3]-b[1])/Math.max(40,safeH-2*padY));
+   view.zoom=1;
+ }
+ const unit=clamp(view.unit/view.zoom,.12,18),vw=w*unit,vh=h*unit;
+ lastFrame={...frame,unit,bounds:b};
+ map.style.setProperty('--city-label',Math.max(8,unit*11.5)+'px');
+ map.style.setProperty('--water-label',Math.max(8,unit*11)+'px');
+ map.style.setProperty('--realm-label',Math.max(10,unit*13)+'px');
+ map.style.setProperty('--thematic-label',Math.max(8,unit*10.5)+'px');
  map.setAttribute('viewBox',[view.x-cx*unit,view.y-cy*unit,vw,vh].join(' '));
  map.setAttribute('aria-label',tr('Historical map, ','نقشهٔ تاریخی، ')+date(year));
- const reference=layers.borders?nearestTerritorialMap(year):null;
+ map.dataset.autoFit=String(autoFit);map.dataset.fitBounds=b.join(',');map.dataset.safeFrame=[frame.left,frame.top,frame.right,frame.bottom].join(',');
+ $('autoFit').setAttribute('aria-pressed',String(autoFit));$('autoFitLabel').textContent=autoFit?tr('Auto','خودکار'):tr('Manual','دستی');
+ $('autoFit').title=autoFit?tr('Automatic territory fitting enabled; click for manual view','تنظیم خودکار قلمرو فعال است؛ برای نمای دستی کلیک کنید'):tr('Resume automatic territory fitting','فعال‌کردن تنظیم خودکار قلمرو');
+ $('autoFit').setAttribute('aria-label',$('autoFit').title);
  const realmColor=reference?byId['period-'+reference.period].color:null;
- const compareRef=comparisonYear!==null&&layers.borders?territorialMaps.find(s=>s.year===comparisonYear):null;
  $('comparisonDate').hidden=comparisonYear===null;
  $('comparisonDate').textContent=compareRef?tr('Blue outline · c. ','خط آبی · حدود ')+date(compareRef.year):tr('Comparison unavailable','مقایسه در دسترس نیست');
  const caption=$('borderDate');
  caption.hidden=!reference;
  caption.textContent=reference?tr('Border reference · c. ','مرجع مرزها · حدود ')+date(reference.year):'';
  const land=paths('land','');
- let s='<defs><clipPath id="continental">'+land+'</clipPath></defs>';
- s+='<rect x="-2000" y="-2000" width="5000" height="5000" fill="'+water+'"/>'+paths('land','fill="'+coastColor+'" stroke="#8baaa0" stroke-width=".9"');
- if(layers.relief)s+='<image x="'+coords.x(13)+'" y="'+coords.y(55)+'" width="1168" height="838.5" preserveAspectRatio="none" href="'+RELIEF+'" clip-path="url(#continental)" style="mix-blend-mode:multiply" opacity=".39"/>';
- for(let lon=20;lon<=80;lon+=10)s+='<path class="graticule" d="M'+coords.x(lon)+' -300v1500"/>';
- for(let lat=20;lat<=50;lat+=10)s+='<path class="graticule" d="M-400 '+coords.y(lat)+'h2200"/>';
+ let s='<defs><clipPath id="continental">'+land+'</clipPath><linearGradient id="reliefX"><stop offset="0" stop-color="black"/><stop offset=".12" stop-color="white"/><stop offset=".88" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient><linearGradient id="reliefY" x2="0" y2="1"><stop offset="0" stop-color="black"/><stop offset=".12" stop-color="white"/><stop offset=".88" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient><mask id="fadeX" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#reliefX)"/></mask><mask id="fadeY" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#reliefY)"/></mask></defs>';
+ s+='<rect x="'+(view.x-cx*unit)+'" y="'+(view.y-cy*unit)+'" width="'+vw+'" height="'+vh+'" fill="'+water+'"/>'+paths('land','fill="'+coastColor+'" stroke="#8baaa0" stroke-width=".9"');
+ if(layers.relief)s+='<g clip-path="url(#continental)"><g mask="url(#fadeX)"><image mask="url(#fadeY)" x="'+coords.x(13)+'" y="'+coords.y(55)+'" width="1168" height="838.5" preserveAspectRatio="none" href="'+RELIEF+'" style="mix-blend-mode:multiply" opacity=".34"/></g></g>';
+ for(let lon=-180;lon<=180;lon+=10)s+='<path class="graticule" d="M'+coords.x(lon)+' '+coords.y(90)+'V'+coords.y(-90)+'"/>';
+ for(let lat=-80;lat<=80;lat+=10)s+='<path class="graticule" d="M'+coords.x(-180)+' '+coords.y(lat)+'H'+coords.x(180)+'"/>';
  if(reference){
   for(const f of mapPaths[reference.geometry]){
    const id='period-'+(f.name===reference.primary?reference.period:realmPeriods[f.name]);
@@ -139,8 +192,9 @@ function renderMap(){
 $('map').addEventListener('click',e=>{const t=e.target.closest('[data-territory],[data-map-entity]');if(!t||mapDragged)return;const r=byId[t.dataset.territory];if(r){preferredPeriod=inside(year,[r.start,r.end])?r.id:null;openRecord(r.id,false)}else if(t.dataset.mapEntity){const name=decodeURIComponent(t.dataset.mapEntity),ref=nearestTerritorialMap(year);if(ref)show(tr('Mapped political entity','قلمرو روی نقشه'),'<h2>'+local(entityLabel(name))+'</h2><p>'+tr('Approximate reference geometry dated ','هندسهٔ مرجع تقریبی به تاریخ ')+date(ref.year)+'</p><p>'+tr('This shape comes from a dated source reconstruction. No independent political chronology is inferred.','این شکل از بازسازی تاریخ‌دار منبع آمده است؛ گاه‌شمار سیاسی مستقل از آن استنباط نمی‌شود.')+'</p>'+refs(ref.sources),true)}});
 $('map').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-territory],[data-map-entity]')){e.preventDefault();e.stopPropagation();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 let mapDragged=false;
-function mapZoom(f){view.zoom=clamp(view.zoom*f,.8,4);renderMap()}
-function resetMap(){view={x:494,y:249,zoom:1};renderMap()}
+function manualView(){if(autoFit){autoFit=false;manualSignature=currentFitSignature();view.unit=lastFrame?.unit||view.unit;view.zoom=1}}
+function mapZoom(f){manualView();view.zoom=clamp(view.zoom*f,.35,12);renderMap()}
+function resetMap(){enableAutoFit();renderMap()}
 const pointers=new Map();
 let lastPinch=0;
 $('map').onpointerdown=e=>{if(!pointers.size)mapDragged=false;pointers.set(e.pointerId,[e.clientX,e.clientY]);if(!e.target.closest('[data-record],[data-territory],[data-map-entity]'))$('map').setPointerCapture(e.pointerId)};
@@ -151,8 +205,10 @@ $('map').onpointermove=e=>{
  pointers.set(e.pointerId,[e.clientX,e.clientY]);
  if(pointers.size===2){const [a,b]=[...pointers.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(lastPinch)mapZoom(d/lastPinch);lastPinch=d;return}
  const vb=$('map').viewBox.baseVal,k=vb.width/$('map').clientWidth;
- view.x=clamp(view.x-(e.clientX-last[0])*k,30,960);view.y=clamp(view.y-(e.clientY-last[1])*k,50,550);renderMap();
+ manualView();view.x=clamp(view.x-(e.clientX-last[0])*k,coords.x(-100),coords.x(150));view.y=clamp(view.y-(e.clientY-last[1])*k,coords.y(80),coords.y(-30));renderMap();
 };
 $('map').addEventListener('click',e=>{if(mapDragged){e.stopImmediatePropagation();mapDragged=false}},true);
 window.addEventListener('pointerup',e=>{pointers.delete(e.pointerId);lastPinch=0});
 for(const end of ['pointerup','pointercancel','lostpointercapture'])$('map').addEventListener(end,e=>{pointers.delete(e.pointerId);lastPinch=0});
+
+$('map').addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey)return;e.preventDefault();mapZoom(Math.exp(-clamp(e.deltaY,-150,150)*.002))},{passive:false});
