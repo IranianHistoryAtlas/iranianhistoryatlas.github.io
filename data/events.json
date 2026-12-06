@@ -1066,5 +1066,65 @@
     "sources": [
       "qajarChron"
     ]
+  },
+  {
+    "id": "khayyam-euclid",
+    "year": 1077,
+    "name": [
+      "Khayyam completes Euclid commentary",
+      "پایان شرح اقلیدس خیام"
+    ],
+    "place": null,
+    "people": [
+      "khayyam"
+    ],
+    "category": "culture",
+    "bio": [
+      "A documented work of mathematics completed in December 1077.",
+      "اثری مستند در ریاضیات که در دسامبر ۱۰۷۷ تکمیل شد."
+    ],
+    "sources": [
+      "khayyam"
+    ]
+  },
+  {
+    "id": "saadi-golestan",
+    "year": 1258,
+    "name": [
+      "Completion of the Golestan",
+      "تألیف گلستان"
+    ],
+    "place": "shiraz",
+    "people": [
+      "saadi"
+    ],
+    "category": "culture",
+    "bio": [
+      "Saadi completed his influential work combining prose and verse.",
+      "سعدی اثر اثرگذار خود را در ترکیب نثر و نظم به پایان رساند."
+    ],
+    "sources": [
+      "saadi"
+    ]
+  },
+  {
+    "id": "seljuk-movement-1035",
+    "year": 1035,
+    "name": [
+      "Seljuq migration into Khurasan",
+      "مهاجرت سلجوقیان به خراسان"
+    ],
+    "place": null,
+    "people": [
+      "tughril"
+    ],
+    "category": "society",
+    "bio": [
+      "Oghuz groups under Seljuq leaders crossed into Khurasan; the related map line represents a broad regional movement only.",
+      "گروه‌های اوغوز تحت رهبری سلجوقیان به خراسان رفتند؛ خط نقشه تنها نمایانگر جابه‌جایی کلی منطقه‌ای است."
+    ],
+    "sources": [
+      "seljukMovement"
+    ]
   }
 ]
