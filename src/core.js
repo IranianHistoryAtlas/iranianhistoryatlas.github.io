@@ -43,3 +43,37 @@ function stop(){if(timer!==null)clearTimeout(timer);timer=null;updatePlaybackCon
 function actionable(id,content){return '<g class="hit'+(selectedRecord===id?' is-selected':'')+'" role="button" tabindex="0" data-record="'+id+'" aria-label="'+local(byId[id].name)+'">'+content+'</g>'}
 
 function linkedPlaces(id){const r=byId[id];if(!r)return [];const links=[...(r.places||[]),...(r.place?[r.place]:[]),...(r.links||[]),...events.filter(e=>e.people.includes(id)&&e.place).map(e=>e.place)];return [...new Set(links)].filter(k=>byId[k]?.coord)}
+
+// Political records describe documented periods of activity, not necessarily
+// the complete worldwide lifetime of an empire. Map candidates are coherent
+// dated reconstructions: reject an entire incompatible snapshot, never splice polygons.
+const realmPeriods={'Achaemenid Empire':'acha','Elam':'elam','Empire of Alexander':'mac','Seleucid Kingdom':'seleucid','Parthia':'arsacid','Parthian Empire':'arsacid','Sasanian Empire':'sasanian','Umayyad Caliphate':'umayyad','Abbasid Caliphate':'abbasid','Samanid Empire':'saman','Saffarids':'saffar','Buyid Emirate':'buyid','Buwayhid Emirates':'buyid','Ghaznavid Emirate':'ghaz','Seljuk Empire':'seljuk','Khwarazmian dynasty':'khwar','Ilkhanate':'ilkhan','Timurid Empire':'timur','Timurid Emirates':'timur','Emirate of the White Sheep Turks':'aq','Safavid Empire':'safavid'};
+const datedMaps=DATA.snapshots.filter(s=>GEO[s.geometry]?.features?.length).sort((a,b)=>a.year-b.year);
+const mapPeriodIds=new Map(datedMaps.map(s=>[s.id,[...new Set([
+ 'period-'+s.period,
+ ...GEO[s.geometry].features.map(f=>realmPeriods[f.properties.NAME]).filter(Boolean).map(id=>'period-'+id)
+])]]));
+function mapCandidateCompatible(s,n){
+ if(!inside(n,s.valid)||!mapPeriodIds.get(s.id).every(id=>byId[id]&&inside(n,[byId[id].start,byId[id].end])))return false;
+ // A documented change of territorial control prevents borrowing a map
+ // from the other side of the change, even when both polities still exist.
+ return !(DATA.maptransitions||[]).some(t=>t.period==='period-'+s.period&&(
+   n===t.year&&s.year!==n || (ordinal(n)<ordinal(t.year))!==(ordinal(s.year)<ordinal(t.year))
+ ));
+}
+function resolveMapReference(n){
+ let nearest=null;
+ for(const s of datedMaps){
+  if(!mapCandidateCompatible(s,n))continue;
+  if(!nearest||Math.abs(ordinal(s.year)-ordinal(n))<Math.abs(ordinal(nearest.year)-ordinal(n)))nearest=s;
+ }
+ return nearest;
+}
+function historicalStateAt(n,preferred=null){
+ const activePeriods=periodsAt(n);
+ const primaryPeriod=activePeriods.find(p=>p.id===preferred)||activePeriods.at(-1);
+ const activeRulers=people.filter(p=>p.reigns.some(r=>inside(n,r)));
+ const mapReference=resolveMapReference(n);
+ return {selectedYear:n,activePeriods,primaryPeriod,activeRulers,mapReference,
+  mapReferenceYear:mapReference?.year??null,events:events.filter(e=>e.year===n)};
+}

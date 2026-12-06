@@ -5,7 +5,7 @@ function render(){
  const labels={brand:['Iranian History Atlas','اطلس تاریخ ایران'],brandSub:['اطلس تاریخ ایران','Iranian History Atlas'],search:['⌕  Search','⌕  جستجو'],language:['فارسی','English'],sources:['Sources & notes','منابع و یادداشت‌ها'],period:['Ancient Iran  /  550–330 BCE','ایران باستان  /  ۵۵۰–۳۳۰ پ.م.'],title:['The Achaemenid Empire','شاهنشاهی هخامنشی'],legendTitle:['Map key','راهنمای نقشه'],layers:['Layers','لایه‌ها'],contextLabel:['On the throne','بر تخت شاهی'],gene:['Family ties','پیوندهای خانوادگی'],succession:['Political succession','جانشینی سیاسی'],eventLabel:['Nearest recorded event','نزدیک‌ترین رویداد ثبت‌شده'],dragHint:['Drag to travel · ← → one year','برای حرکت بکشید · ← → یک سال'],openProfile:['Explore profile ›','مشاهدهٔ زندگی‌نامه ‹'],relatedLabel:['Connected records at this date','رکوردهای مرتبط در این تاریخ']};
  for(const [id,pair] of Object.entries(labels))$(id).textContent=local(pair);
  for(const [id,en,fa] of [['theme','Appearance','روشنایی'],['mplus','Zoom map in','بزرگ‌نمایی نقشه'],['mminus','Zoom map out','کوچک‌نمایی نقشه'],['reset','Reset map','بازنشانی نقشه'],['expandMap','Full-screen atlas','اطلس تمام‌صفحه'],['tplus','Zoom timeline in','بزرگ‌نمایی زمان'],['tminus','Zoom timeline out','کوچک‌نمایی زمان'],['earlier','Previous year','سال قبل'],['later','Next year','سال بعد'],['editYear','Go to year','رفتن به سال'],['category','Filter events','فیلتر رویدادها'],['close','Close','بستن'],['chart','Interactive timeline','گاه‌شمار تعاملی']]){$(id).title=tr(en,fa);$(id).setAttribute('aria-label',tr(en,fa))}
- const period=currentPeriod();
+ const state=historicalStateAt(year,preferredPeriod),period=state.primaryPeriod;
  $('title').textContent=local(period.name);
  $('homeAtlas').textContent=tr('⌂  Atlas home','⌂  خانهٔ اطلس');$('installAtlas').textContent=tr('Install / add to home screen','نصب / افزودن به صفحهٔ اصلی');$('authorSite').textContent=tr('Pouya Hosseini · personal website','پویا حسینی · وب‌سایت شخصی');$('atlasCopyright').textContent=tr('© 2026 Pouya Hosseini · original project contributions','© ۲۰۲۶ پویا حسینی · مشارکت‌های اصیل پروژه');
  $('travelLabel').textContent=tr('Travel through history','سفر در تاریخ');$('theme').textContent=document.documentElement.hasAttribute('data-dark')?tr('☀ Light appearance','☀ نمای روشن'):tr('◐ Dark appearance','◐ نمای تیره');$('menuToggle').setAttribute('aria-label',tr('Iranian History Atlas · menu','اطلس تاریخ ایران · منو'));
@@ -26,7 +26,7 @@ function render(){
  $('year').textContent=number(year);$('era').textContent=year<0?tr('BCE','پ.م.'):tr('CE','م.');
  $('earlier').disabled=year===FIRST;
  $('later').disabled=year===LAST;
- const rulers=active().filter(r=>!preferredPeriod||period.id!==preferredPeriod||r.period===preferredPeriod);$('who').textContent=rulers.map(p=>local(p.name)).join(' / ');
+ const rulers=state.activeRulers.filter(r=>!preferredPeriod||period.id!==preferredPeriod||r.period===preferredPeriod);$('who').textContent=rulers.map(p=>local(p.name)).join(' / ');
  $('desc').textContent=rulers.length===1?local(rulers[0].bio):tr('Several reigns meet in this calendar year. Explore the succession for individual accounts.','در این سال چند پادشاهی به هم می‌رسند. برای جزئیات، جانشینی‌ها را بررسی کنید.');
  if(!rulers.length){
   $('contextLabel').textContent=tr('Historical context','زمینهٔ تاریخی');
@@ -43,7 +43,7 @@ function render(){
  if(list.dataset.records!==signature){list.replaceChildren(...rulerRecords.map(p=>{const b=document.createElement('button');b.type='button';b.textContent=local(p.name)+' ›';b.onclick=()=>openRecord(p.id,false);return b}));list.dataset.records=signature}
  const ev=[...events].filter(e=>category==='all'||category===e.category).sort((a,b)=>Math.abs(a.year-year)-Math.abs(b.year-year))[0];
  $('nearEvent').textContent=ev?date(ev.year)+' · '+local(ev.name):tr('No matching event','رویداد مرتبطی نیست');$('nearEvent').onclick=ev?()=>openRecord(ev.id):null;
- const connected=[...events.filter(e=>e.year===year&&(category==='all'||category===e.category)),...themes.filter(t=>inside(year,[t.start,t.end])&&layers[t.type])];
+ const connected=[...state.events.filter(e=>category==='all'||category===e.category),...themes.filter(t=>inside(year,[t.start,t.end])&&layers[t.type])];
  const related=selectedRecord?linkedPlaces(selectedRecord).map(id=>byId[id]).filter(p=>inside(year,[p.start,p.end??LAST])):[];
  $('relatedMap').innerHTML=[...new Map([...related,...connected].map(r=>[r.id,r])).values()].map(r=>button(r.id,local(r.name))).join('')||'<p>'+tr('No additional linked record at this year.','رکورد مرتبط دیگری برای این سال ثبت نشده است.')+'</p>';
  renderPlaybackControls();

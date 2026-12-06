@@ -90,3 +90,16 @@ class HistoricalData(unittest.TestCase):
         for f in g['features']:
             for x,y in points(f['geometry']['coordinates']):
                 self.assertTrue(-25.01<=x<=115.01 and -5.01<=y<=75.01)
+
+ def test_map_chronological_constraints(self):
+    periods={p['id']:p for p in load('periods')}
+    sources=load('sources')
+    for s in load('snapshots'):
+        p=periods['period-'+s['period']]
+        a,b=s['valid']
+        self.assertTrue(p['start']<=a<=s['year']<=b<=p['end'],s['id'])
+    for t in load('maptransitions'):
+        p=periods[t['period']]
+        self.assertTrue(p['start']<=t['year']<=p['end'])
+        self.assertTrue(t['sources'] and set(t['sources'])<=set(sources))
+        self.assertTrue(len(t['note'])==2 and all(t['note']))

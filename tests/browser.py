@@ -16,6 +16,41 @@ with sync_playwright() as pw:
     page.wait_for_function("document.querySelectorAll('#map [data-record]').length >= 5")
     assert 'Approx.' in page.locator('#legend').text_content(), (width, page.locator('#legend').text_content(), errors)
     print(f'Initial map and catalogue rendered at {width}px', flush=True)
+    # Full-range computational audit of the actual application resolver, not a second selector.
+    if width==1380:
+        audit=page.evaluate("""() => {
+          let count=0, mapped=0, issues=[];
+          for(let n=FIRST;n<=LAST;n++){
+            if(!n)continue;
+            count++;
+            const s=historicalStateAt(n),m=s.mapReference;
+            if(!s.primaryPeriod||!s.activePeriods.includes(s.primaryPeriod))issues.push([n,'period']);
+            if(s.activeRulers.some(p=>!p.reigns.some(r=>inside(n,r))))issues.push([n,'ruler']);
+            if(s.events.some(e=>e.year!==n))issues.push([n,'event']);
+            if(m){mapped++;
+              if(!inside(n,m.valid)||!mapPeriodIds.get(m.id).every(id=>inside(n,[byId[id].start,byId[id].end])))issues.push([n,'map']);
+              if(!mapCandidateCompatible(m,n))issues.push([n,'transition']);
+            }
+          }
+          return {count,mapped,issues};
+        }""")
+        assert audit['count']==63026 and not audit['issues'], audit
+        print('Historical state audit:',audit,flush=True)
+    # Mandatory Safavid transition regression, desktop and narrow viewport.
+    page.evaluate("preferredPeriod=null; navigate(1643)")
+    assert page.locator('#title').inner_text()=='Safavid dynasty'
+    assert 'Abbas II' in page.locator('#who').text_content()
+    assert page.locator('#map .territorial-path').count()==0
+    assert page.locator('#borderDate').is_hidden()
+    assert page.evaluate("resolveMapReference(1643)===null")
+    assert page.evaluate("resolveMapReference(1649)===null")
+    page.evaluate("navigate(1650)")
+    assert '1650' in page.locator('#borderDate').text_content()
+    assert page.locator('#map .territorial-path').count()>0
+    if width==1380:
+        out=ROOT/'mobile-preview';out.mkdir(exist_ok=True)
+        page.screenshot(path=str(out/'desktop-safavid-1650.jpg'),animations='disabled',type='jpeg',quality=78)
+    page.evaluate("navigate(-500)")
     if width==1380:
         # Representative desktop capture from the exact tested source, not a reconstruction.
         page.set_viewport_size({'width':1440,'height':920})

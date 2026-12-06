@@ -16,23 +16,14 @@ const mapPaths=Object.fromEntries(Object.entries(GEO).map(([k,fc])=>[k,fc.featur
 const paths=(layer,attrs)=>mapPaths[layer].map(f=>'<path d="'+f.path+'" '+attrs+'/>').join('');
 const mapLabel=(x,y,label,cls)=>'<text class="'+cls+'" x="'+coords.x(x)+'" y="'+coords.y(y)+'" text-anchor="middle">'+label+'</text>';
 function placeFocus(id){if(!id)return;focusPlace=id;if(!autoFit){const [x,y]=byId[id].coord;view.x=coords.x(x);view.y=coords.y(y)}}
-const territorialMaps=DATA.snapshots.filter(snapshot=>mapPaths[snapshot.geometry]?.length)
- .sort((a,b)=>a.year-b.year);
-function nearestTerritorialMap(selectedYear){
- let nearest=null;
- for(const snapshot of territorialMaps){
-  if(!inside(selectedYear,snapshot.valid))continue;
-  if(!nearest||Math.abs(snapshot.year-selectedYear)<Math.abs(nearest.year-selectedYear))nearest=snapshot;
- }
- return nearest;
-}
+const territorialMaps=datedMaps;
+function nearestTerritorialMap(selectedYear){return resolveMapReference(selectedYear)}
 const politicalPalette=['#b08c54','#926da4','#b98169','#6d8baf','#6c9c96','#aa9a57'];
 function territoryColor(name,ref){
  if(name===ref.primary)return byId['period-'+ref.period].color;
  let hash=0;for(const c of name)hash=(hash*31+c.charCodeAt(0))>>>0;
  return politicalPalette[hash%politicalPalette.length];
 }
-const realmPeriods={'Achaemenid Empire':'acha','Elam':'elam','Empire of Alexander':'mac','Seleucid Kingdom':'seleucid','Parthia':'arsacid','Parthian Empire':'arsacid','Sasanian Empire':'sasanian','Umayyad Caliphate':'umayyad','Abbasid Caliphate':'abbasid','Samanid Empire':'saman','Saffarids':'saffar','Buyid Emirate':'buyid','Buwayhid Emirates':'buyid','Ghaznavid Emirate':'ghaz','Seljuk Empire':'seljuk','Khwarazmian dynasty':'khwar','Ilkhanate':'ilkhan','Timurid Empire':'timur','Timurid Emirates':'timur','Emirate of the White Sheep Turks':'aq','Safavid Empire':'safavid'};
 const entityLabel=name=>entityNames[name]||[name,name];
 function labelPosition(geometry){
  const rings=geometry.type==='Polygon'?[geometry.coordinates[0]]:geometry.type==='MultiPolygon'?geometry.coordinates.map(p=>p[0]):[];
@@ -174,7 +165,7 @@ function renderMap(){
  $('comparisonDate').textContent=compareRef?tr('Blue outline · c. ','خط آبی · حدود ')+date(compareRef.year):tr('Comparison unavailable','مقایسه در دسترس نیست');
  const caption=$('borderDate');
  caption.hidden=!reference;
- caption.textContent=reference?tr('Border reference · c. ','مرجع مرزها · حدود ')+date(reference.year):'';
+ caption.textContent=reference?tr('Border reference · c. ','مرجع مرزها · حدود ')+date(reference.year)+(reference.year!==year?tr(' · reference only',' · فقط مرجع'):''):'';
  const land=paths('land','');
  let s='<defs><clipPath id="continental">'+land+'</clipPath><linearGradient id="reliefX"><stop offset="0" stop-color="black"/><stop offset=".12" stop-color="white"/><stop offset=".88" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient><linearGradient id="reliefY" x2="0" y2="1"><stop offset="0" stop-color="black"/><stop offset=".12" stop-color="white"/><stop offset=".88" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient><mask id="fadeX" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#reliefX)"/></mask><mask id="fadeY" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#reliefY)"/></mask></defs>';
  s+='<rect x="'+(view.x-cx*unit)+'" y="'+(view.y-cy*unit)+'" width="'+vw+'" height="'+vh+'" fill="'+water+'"/>'+paths('land','fill="'+coastColor+'" stroke="#8baaa0" stroke-width=".9"');
@@ -232,9 +223,9 @@ function renderMap(){
  const keys=[...new Set(places.filter(p=>layers.cities&&siteVisible(p)).flatMap(p=>p.control.filter(([a,b])=>inside(year,[a,b])).map(v=>v[2])))];
  const key=(symbol,label,color='')=>'<div class="keyitem"><i class="swatch '+symbol+'" style="--symbol:'+color+'"></i><span>'+label+'</span></div>';
  const items=[];
- if(reference){items.push('<p class="mapnote">'+tr('Approx. extent','گسترهٔ تقریبی')+' · '+date(reference.year)+'</p>');for(const name of new Set(mapPaths[reference.geometry].map(f=>f.name)))items.push(key('territory',local(entityLabel(name)),territoryColor(name,reference)))}
+ if(reference){items.push('<p class="mapnote">'+tr('Approx. extent','گسترهٔ تقریبی')+' · '+date(reference.year)+(reference.year!==year?' · '+tr('Different from selected year; not verified for this date.','متفاوت با سال انتخابی؛ برای این تاریخ تأیید نشده است.'):'')+'</p>');for(const name of new Set(mapPaths[reference.geometry].map(f=>f.name)))items.push(key('territory',local(entityLabel(name)),territoryColor(name,reference)))}
  if(compareRef)items.push(key('compare-line',tr('Comparison outline','خط مقایسه')+' · '+date(compareRef.year)));
- if(!reference&&layers.borders)items.push('<p class="mapnote">'+tr('Sites shown; no dated political boundary in this interval.','مکان‌ها نمایش داده شده‌اند؛ برای این بازه مرز سیاسی تاریخ‌دار در دست نیست.')+'</p>');
+ if(!reference&&layers.borders)items.push('<p class="mapnote">'+tr('Sites shown; no compatible dated political reconstruction for this year.','مکان‌ها نمایش داده شده‌اند؛ برای این سال بازسازی سیاسی تاریخ‌دار سازگار در دست نیست.')+'</p>');
  if(layers.cities)items.push(key('capital',tr('Capital / royal center','پایتخت / مرکز شاهی')),key('city',tr('City / site','شهر / محوطه')));
  for(const k of keys)items.push(key('affiliation',local(DATA.polities[k].name),DATA.polities[k].color));
  if(layers.archaeology)items.push(key('archaeo-key',tr('Archaeological site','محوطهٔ باستان‌شناسی')));

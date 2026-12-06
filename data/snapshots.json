@@ -306,7 +306,7 @@
     "geometry": "realm-700",
     "year": 700,
     "valid": [
-      651,
+      661,
       750
     ],
     "primary": "Umayyad Caliphate",
@@ -343,7 +343,7 @@
     "year": 900,
     "valid": [
       821,
-      1003
+      999
     ],
     "primary": "Samanid Empire",
     "entities": [
@@ -455,7 +455,7 @@
     "geometry": "realm-1400",
     "year": 1400,
     "valid": [
-      1336,
+      1370,
       1507
     ],
     "primary": "Timurid Empire",
@@ -616,7 +616,7 @@
     "geometry": "realm-1783",
     "year": 1783,
     "valid": [
-      1737,
+      1751,
       1794
     ],
     "primary": "Persia",

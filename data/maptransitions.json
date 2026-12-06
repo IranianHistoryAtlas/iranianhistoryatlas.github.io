@@ -1,0 +1,24 @@
+[
+  {
+    "year": 1638,
+    "period": "period-safavid",
+    "sources": [
+      "shahSafi"
+    ],
+    "note": [
+      "Kandahar passed to the Mughal Empire. Do not extrapolate a pre-loss snapshot across this transition.",
+      "قندهار به دست گورکانیان افتاد؛ نقشهٔ پیش از این تغییر را به سال‌های پس از آن تعمیم ندهید."
+    ]
+  },
+  {
+    "year": 1649,
+    "period": "period-safavid",
+    "sources": [
+      "abbasII"
+    ],
+    "note": [
+      "Safavid reconquest of Kandahar. Do not extrapolate the later reconstruction backward across this transition.",
+      "بازپس‌گیری قندهار به دست صفویان؛ بازسازی بعدی را به سال‌های پیش از این تغییر تعمیم ندهید."
+    ]
+  }
+]
