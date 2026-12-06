@@ -1,7 +1,7 @@
 Iranian History Atlas · اطلس تاریخ ایران
 Independent project by Pouya Hosseini
 https://drpouyahosseini.github.io/projects.html
-Canonical atlas: https://persianmusicscales.github.io/iranian-history-atlas/
+Canonical atlas: https://iranianhistoryatlas.github.io/
 
 Copyright © 2026 Pouya Hosseini, to the extent of his copyrightable original contributions.
 Other contributors and third-party rights holders retain their respective rights.
