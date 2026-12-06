@@ -84,19 +84,20 @@ with sync_playwright() as pw:
     page.wait_for_function("() => {const m=document.querySelector('#map'),v=m.viewBox.baseVal,[a,b,c,d]=m.dataset.fitBounds.split(',').map(Number),[l,t,r,bt]=m.dataset.safeFrame.split(',').map(Number),u=v.width/m.clientWidth;return (a-v.x)/u>=l-2&&(c-v.x)/u<=r+2&&(b-v.y)/u>=t-2&&(d-v.y)/u<=bt+2}")
     page.evaluate('setTimelineHeight(180)')
     open_timeline()
-    speed=page.locator('#playSpeed')
+    speed=page.locator('#mobileSpeed' if width<500 else '#playSpeed')
+    play=page.locator('#mobilePlay' if width<500 else '#play')
     assert speed.input_value()=='1'
     for multiplier in ['1','2','3','4','5']:
         speed.select_option(multiplier)
         assert page.evaluate('nextPlaybackYear(-1)')==1
         assert page.evaluate('playbackDelay()')==round(520/int(multiplier))
     open_timeline()
-    page.locator('#play').click()
+    play.click()
     page.wait_for_function('year > -500')
     speed.select_option('2')
     assert page.locator('#play').get_attribute('aria-pressed')=='true'
     open_timeline()
-    page.locator('#play').click()
+    play.click()
     assert page.locator('#play').get_attribute('aria-pressed')=='false'
     speed.select_option('adaptive')
     assert page.evaluate('playbackStride(FIRST)')>1
@@ -105,7 +106,7 @@ with sync_playwright() as pw:
         while(n<LAST && count++<100000){const next=nextPlaybackYear(n);if(next<=n||next===0)return false;n=next;seen.add(ordinal(n))}
         return n===LAST&&playbackMilestones.every(m=>seen.has(m));
     }""")
-    assert page.locator('#playRate').is_visible()
+    assert page.locator('#playRate').is_visible() if width>=500 else speed.input_value()=='adaptive'
     speed.select_option('1')
     page.locator('#editYear').click()
     page.locator('#yearInput').fill('500')
@@ -226,10 +227,10 @@ with sync_playwright() as pw:
     page.locator('#close').click()
     page.evaluate('setTimelineHeight(240)')
     open_timeline()
-    page.locator('#playSpeed').select_option('3')
+    speed.select_option('3')
     page.reload()
     open_timeline()
-    assert page.locator('#playSpeed').input_value()=='3'
+    assert speed.input_value()=='3'
     assert page.evaluate('timelineHeight')==240
     assert not errors,errors
     page.close()

@@ -57,6 +57,10 @@ with sync_playwright() as pw:
         assert page.locator('#contextPane').is_visible()
         assert 'Darius I' in page.locator('#mobileRulerList').inner_text()
         assert page.locator('#desc').is_hidden()
+        page.locator('#mobileMoreContext').tap()
+        assert page.locator('#desc').is_visible()
+        page.locator('#mobileMoreContext').tap()
+        assert page.locator('#desc').is_hidden()
         assert page.locator('#legend').is_hidden()
         page.locator('#mobileLegend').tap()
         assert page.locator('#legend').is_visible() and page.locator('#who').is_hidden()
@@ -66,6 +70,11 @@ with sync_playwright() as pw:
         page.locator('#mobileContextClose').tap()
         assert page.locator('#contextPane').is_hidden()
         assert page.locator('#map').get_attribute('viewBox')==before
+        page.locator('#mobileRulerName').tap()
+        assert page.locator('#mobileRulerList button').first.is_visible()
+        page.locator('#mobileRulerList button').first.tap()
+        assert page.locator('dialog h2').inner_text()=='Darius I'
+        page.locator('#close').tap()
         page.locator('#mobileTools').tap()
         assert page.locator('#layers').is_visible() and page.locator('#compare').is_visible()
         page.locator('#mplus').tap()

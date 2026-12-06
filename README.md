@@ -4,7 +4,7 @@ Explore Iran and the wider Iranian historical world from the Paleolithic Zagros 
 
 ## Optional background sound
 
-Open the logo menu and select Background sound to listen to the original ambient composition by Pouya Hosseini. It is intentionally quiet, loops with soft fades, pauses when the app is hidden and starts when the browser permits, or following the visitor's first interaction. A persistent mute preference and the mobile bottom-bar speaker control allow immediate opt-out. The recording is not required for initial rendering and and is not part of the required offline cache. See [soundtrack rights](audio/README.md) and [NOTICE.txt](NOTICE.txt). The recording has separate reserved rights.
+Open the logo menu and select Background sound to listen to the original ambient composition by Pouya Hosseini. It is intentionally quiet, loops with soft fades, pauses when the app is hidden and starts when the browser permits, or following the visitor's first interaction. A persistent mute preference and the mobile bottom-bar speaker control allow immediate opt-out. The recording is not required for initial rendering and is not part of the required offline cache. See [soundtrack rights](audio/README.md) and [NOTICE.txt](NOTICE.txt). The recording has separate reserved rights.
 
 ## Run locally
 
