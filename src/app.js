@@ -12,7 +12,7 @@ function render(){
  $('browse').innerHTML=periods.map(p=>'<option value="'+p.id+'" '+(p===period?'selected':'')+'>'+local(p.name)+' · '+date(p.start)+'</option>').join('');
  $('whole').textContent=tr('Whole timeline','تمام گاه‌شمار');
  $('beginDate').textContent=date(FIRST);$('endDate').textContent=date(LAST);
- $('travel').value=ordinal(year);$('travel').setAttribute('aria-label',tr('Travel through all years','حرکت در تمام سال‌ها'));$('travel').setAttribute('aria-valuetext',date(year));
+ $('travel').min=ordinal(FIRST);$('travel').max=ordinal(LAST);$('travel').value=ordinal(year);$('travel').setAttribute('aria-label',tr('Travel through all years','حرکت در تمام سال‌ها'));$('travel').setAttribute('aria-valuetext',date(year));
  $('compare').textContent=comparisonYear===null?tr('Compare','مقایسه'):tr('Compare · on','مقایسه · فعال');
  $('compare').setAttribute('aria-pressed',String(comparisonYear!==null));
  $('toggleTimeline').textContent=$('timePane').classList.contains('compact-time')?tr('Expand chronology','گسترش گاه‌شمار'):tr('Minimize chronology','کوچک‌کردن گاه‌شمار');
@@ -33,7 +33,7 @@ function render(){
  const ev=[...events].filter(e=>category==='all'||category===e.category).sort((a,b)=>Math.abs(a.year-year)-Math.abs(b.year-year))[0];
  $('nearEvent').textContent=ev?date(ev.year)+' · '+local(ev.name):tr('No matching event','رویداد مرتبطی نیست');$('nearEvent').onclick=ev?()=>openRecord(ev.id):null;
  const connected=[...events.filter(e=>e.year===year&&(category==='all'||category===e.category)),...themes.filter(t=>inside(year,[t.start,t.end])&&layers[t.type])];
- const related=selectedRecord?linkedPlaces(selectedRecord).map(id=>byId[id]):[];
+ const related=selectedRecord?linkedPlaces(selectedRecord).map(id=>byId[id]).filter(p=>inside(year,[p.start,p.end??LAST])):[];
  $('relatedMap').innerHTML=[...new Map([...related,...connected].map(r=>[r.id,r])).values()].map(r=>button(r.id,local(r.name))).join('')||'<p>'+tr('No additional linked record at this year.','رکورد مرتبط دیگری برای این سال ثبت نشده است.')+'</p>';
  $('play').textContent=timer?tr('Ⅱ Pause','Ⅱ مکث'):tr('▷ Play','▷ پخش');
  $('category').innerHTML=['all','conquest','succession','building','culture','society'].map(k=>'<option value="'+k+'" '+(category===k?'selected':'')+'>'+local(names[k])+'</option>').join('');
@@ -43,7 +43,7 @@ function render(){
  $('lineLegend').textContent=(mode==='gene'?tr('━ Parent–child   ··· Marriage','━ والد و فرزند   ··· ازدواج'):tr('⇢ Political successor','⇢ جانشین سیاسی'))+tr('   |   Thick bar: reign   ·   Thin: lifespan   ·   ◆ Event','   |   ضخیم: پادشاهی   ·   نازک: طول عمر   ·   ◆ رویداد');
  renderMap();renderTimeline();
 }
-function show(heading,html,dock=false){stop();panel=heading;const dialog=$('modal');if(dialog.open&&dialog.classList.contains('record-dock')!==dock)dialog.close();dialog.classList.toggle('record-dock',dock);$('dialogKind').textContent=heading;$('body').innerHTML=html;if(!dialog.open){if(dock)dialog.show();else dialog.showModal()}$('play').textContent=tr('▷ Play','▷ پخش')}
+function show(heading,html,dock=false){stop();panel=heading;const dialog=$('modal');if(dialog.open&&dialog.classList.contains('record-dock')!==dock)dialog.close();dialog.classList.toggle('record-dock',dock);$('dialogKind').textContent=heading;$('body').innerHTML=html;if(!dialog.open){if(dock)dialog.show();else dialog.showModal()}$('play').textContent=tr('▷ Play','▷ پخش');if(dock)scheduleWorkspace()}
 function refs(ids){return '<ul>'+ids.map(k=>'<li><a target="_blank" rel="noopener" href="'+sources[k][1]+'">'+sources[k][0]+'</a></li>').join('')+'</ul>'}
 function openRecord(id,jump=true){
  const r=byId[id];if(!r)return;
