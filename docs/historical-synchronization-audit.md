@@ -34,3 +34,5 @@ Stage 5 CI passed (47669183137). Targeted review of remaining source records and
 
 ## Stage 7 — visual review
 Stage 6 CI passed (47670621440), including 63,026 years and 630 boundary years. Inspected actual desktop and phone previews from CI logs; desktop realm and Ecbatana labels overlapped and two map controls used missing font glyphs. Extended collision avoidance, replaced glyphs with SVGs, and gave contextual polity labels independent visible rows. Added visual-review browser tests and screenshots for historical, modern, mobile, desktop, RTL and dark layouts. See docs/visual-review.md. No historical data or geometries changed. CI and post-change screenshot review pending; no merge or deployment.
+
+Stage 7 follow-up: nine actual first-pass screenshots reviewed. Small-screen Fit rows crowded the map and landscape controls. Revised actual mobile height budget, compact controls and RTL contextual heading; new viewport-gap and heading extent checks. No change to historical dates, geometry, playback functionality or desktop sizing behavior.

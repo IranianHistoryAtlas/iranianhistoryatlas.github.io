@@ -37,3 +37,5 @@ Stage 5 CI passed (47669183137). All 100 previously unreviewed reference records
 
 ## Stage 7 update
 Stage 6 CI passed (47670621440). Actual desktop and phone baseline images inspected. Fixed overlapping desktop Ecbatana/realm labels, unreadable narrow contextual timeline labels and missing reset/fullscreen glyphs. Added representative desktop/mobile/RTL/dark screenshot and layout regressions. See docs/visual-review.md. Stage 7 CI and post-change screenshots must be checked. Historical blockers remain unchanged; keep PR #13 draft pending owner acceptance.
+
+Stage 7 first visual pass confirmed desktop label and icon fixes and identified short-screen timeline crowding. A follow-up reserves map space and keeps controls within the compact viewport; explanatory footer omitted on short screens only. CI and final preview inspection pending.

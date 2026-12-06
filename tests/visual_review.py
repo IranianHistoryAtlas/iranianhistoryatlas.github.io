@@ -30,7 +30,18 @@ def open_context(page,year,window=130):
     assert page.locator('#chart').get_attribute('data-selected-year')==str(year)
     assert page.locator('#map').get_attribute('data-selected-year')==str(year)
     no_overflow(page)
+    if page.viewport_size['height']<=680:
+        assert page.evaluate("""() => {
+          const hud=document.querySelector('#hud').getBoundingClientRect(),
+                pane=document.querySelector('#timePane').getBoundingClientRect(),
+                controls=document.querySelector('#timePane .controls').getBoundingClientRect(),
+                chart=document.querySelector('#chart').getBoundingClientRect();
+          return pane.top-hud.bottom>=60 && controls.bottom<=innerHeight+1 && chart.height>=70;
+        }"""),('compact chronology consumes map space or clips controls',page.viewport_size)
 def check_neighbor_labels(page,ids):
+    heading=page.locator('#chart [data-neighbor-heading]')
+    assert heading.count()==1
+    assert heading.evaluate("el=>{const b=el.getBBox();return b.x>=-1 && b.x+b.width<=el.ownerSVGElement.viewBox.baseVal.width+1}"),'heading clipped'
     for id in ids:
         label=page.locator(f'#chart [data-neighbor-label="{id}"]')
         assert label.count()==1,id

@@ -67,21 +67,25 @@ function changePlaybackSpeed(value){
  if(timer!==null){clearTimeout(timer);schedulePlayback()}
  updatePlaybackControls();scheduleWorkspace();
 }
+function timelineMinHeight(){return mobileLayout.matches&&innerHeight<=450&&innerWidth>innerHeight?72:95}
 function timelineMaxHeight(){
- const atlas=$('atlas').getBoundingClientRect(),hud=$('hud').getBoundingClientRect();
- const mobile=mobileLayout.matches;
- const controls=$('timePane').querySelector('.toolshelf').offsetHeight;
- const footer=$('timePane').querySelector('.timelinefoot').offsetHeight;
- return Math.max(95,Math.floor(atlas.bottom-hud.bottom-controls-footer-$('timelineResize').parentElement.offsetHeight-(mobile?205:205)));
+ const atlas=$('atlas').getBoundingClientRect(),hud=$('hud').getBoundingClientRect(),pane=$('timePane');
+ const mobile=mobileLayout.matches,controls=pane.querySelector('.toolshelf').offsetHeight,footer=pane.querySelector('.timelinefoot').offsetHeight;
+ // On a phone the date/playback strip is part of the panel, not a floating control.
+ // Budget its actual height and reserve a usable map strip rather than letting
+ // Fit rows cover the workspace on small or landscape devices.
+ const dateHeight=mobile?pane.querySelector('.mapDate').offsetHeight:0;
+ const reserve=mobile?(innerHeight<=450?68:innerHeight<=680?105:140):205;
+ return Math.max(timelineMinHeight(),Math.floor(atlas.bottom-hud.bottom-controls-footer-$('timelineResize').parentElement.offsetHeight-dateHeight-reserve-(mobile?14:0)));
 }
 function syncTimelineHeight(){
- const max=timelineMaxHeight(),actual=Math.round(clamp(timelineHeight,95,max)),style=document.documentElement.style;
+ const min=timelineMinHeight(),max=timelineMaxHeight(),actual=Math.round(clamp(timelineHeight,min,max)),style=document.documentElement.style;
  if(style.getPropertyValue('--timeline-limit')!==actual+'px')style.setProperty('--timeline-limit',actual+'px');
  const handle=$('timelineResize'),compact=$('timePane').classList.contains('compact-time');
- handle.setAttribute('aria-valuemin',compact?'39':'95');handle.setAttribute('aria-valuemax',String(max));
+ handle.setAttribute('aria-valuemin',String(compact?39:min));handle.setAttribute('aria-valuemax',String(max));
  handle.setAttribute('aria-valuenow',String(compact?39:actual));
  handle.setAttribute('aria-valuetext',number(compact?39:actual)+tr(' pixels',' پیکسل'));
- if($('size')){$('size').max=String(max);$('size').value=String(actual)}
+ if($('size')){$('size').min=String(min);$('size').max=String(max);$('size').value=String(actual)}
 }
 function refreshTimelinePanel(){
  syncTimelineHeight();
@@ -91,7 +95,7 @@ function refreshTimelinePanel(){
 }
 function setTimelineHeight(value,persist=true){
  $('timePane').classList.remove('compact-time');
- timelineHeight=Math.round(clamp(value,95,timelineMaxHeight()));
+ timelineHeight=Math.round(clamp(value,timelineMinHeight(),timelineMaxHeight()));
  if(persist)remember('timeline-height',timelineHeight);
  refreshTimelinePanel();
 }
@@ -131,7 +135,7 @@ resizeHandle.addEventListener('dblclick',fitTimelineRows);
 resizeHandle.addEventListener('keydown',e=>{
  if(!['ArrowUp','ArrowDown','Home','End'].includes(e.key))return;e.preventDefault();e.stopPropagation();
  const h=$('chart').clientHeight;
- setTimelineHeight(e.key==='Home'?95:e.key==='End'?timelineMaxHeight():h+(e.key==='ArrowUp'?1:-1)*(e.shiftKey?80:24));
+ setTimelineHeight(e.key==='Home'?timelineMinHeight():e.key==='End'?timelineMaxHeight():h+(e.key==='ArrowUp'?1:-1)*(e.shiftKey?80:24));
 });
 $('fitRows').onclick=fitTimelineRows;
 $('wideFigures').onclick=()=>{showWideFigures=!showWideFigures;renderTimeline();if(showWideFigures)fitTimelineRows()};
@@ -174,7 +178,7 @@ function renderTimeline(state=historicalStateAt(year,preferredPeriod)){
  }
  if(contextPolities.length){
   const top=26+mainBandHeight;
-  s+='<text x="5" y="'+(top+13)+'" class="tick" font-weight="bold">'+tr('Neighboring polities · documented relationships','حکومت‌های همسایه · روابط مستند')+'</text>';
+  s+='<text data-neighbor-heading="true" x="'+(lang==='fa'?w-5:5)+'" y="'+(top+13)+'" text-anchor="'+(lang==='fa'?'end':'start')+'" direction="ltr" unicode-bidi="plaintext" class="tick" font-weight="bold">'+tr('Neighboring polities · documented relationships','حکومت‌های همسایه · روابط مستند')+'</text>';
   for(const [i,p] of contextPolities.entries()){
    const intervals=contextRelations.filter(v=>v.neighboringPolityId===p.id);
    const y=top+20+i*33,label=local(p.name),selected=selectedRecord===p.id;
