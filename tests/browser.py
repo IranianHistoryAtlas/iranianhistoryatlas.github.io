@@ -20,6 +20,36 @@ with sync_playwright() as pw:
     assert map_box['width'] >= width-2
     badge=page.locator('.mapDate').bounding_box()
     assert abs((badge['x']+badge['width']/2)-(chart_box['x']+chart_box['width']/2))<2
+    # The brand remains compact until deliberately expanded.
+    assert page.locator('#atlasMenu').is_hidden()
+    page.locator('#menuToggle').click()
+    assert page.locator('#atlasMenu').is_visible()
+    page.keyboard.press('Escape')
+    assert page.locator('#atlasMenu').is_hidden()
+    assert page.locator('#autoFit').get_attribute('aria-pressed')=='true'
+    page.locator('#mplus').click()
+    assert page.locator('#autoFit').get_attribute('aria-pressed')=='false'
+    page.locator('#autoFit').click()
+    assert page.locator('#autoFit').get_attribute('aria-pressed')=='true'
+    def fit_is_inside():
+        return page.evaluate("""() => {
+            const m=document.getElementById('map'),v=m.viewBox.baseVal;
+            const [a,b,c,d]=m.dataset.fitBounds.split(',').map(Number);
+            const [l,t,r,bt]=m.dataset.safeFrame.split(',').map(Number);
+            const u=v.width/m.clientWidth;
+            return (a-v.x)/u>=l-2 && (c-v.x)/u<=r+2 &&
+                   (b-v.y)/u>=t-2 && (d-v.y)/u<=bt+2;
+        }""")
+    assert fit_is_inside(), (width, 'initial camera')
+    initial_view=page.locator('#map').get_attribute('viewBox')
+    page.locator('#browse').select_option('period-saman')
+    assert fit_is_inside(), (width, 'Samanid camera')
+    assert page.locator('#map').get_attribute('viewBox')!=initial_view
+    page.locator('#browse').select_option('period-acha')
+    page.locator('#editYear').click()
+    page.locator('#yearInput').fill('500')
+    page.locator('#yearInput').press('Enter')
+    assert fit_is_inside(), (width, 'Achaemenid camera')
     page.locator('#compare').click()
     page.locator('#compareSelect').select_option('-400')
     page.locator('#applyCompare').click()
@@ -53,12 +83,12 @@ with sync_playwright() as pw:
     assert page.locator('dialog').evaluate("el=>el.open&&!el.matches(':modal')")
     assert page.locator('#map [data-record=\"susa\"].is-selected').count()==1
     page.locator('#close').click()
-    page.locator('#search').click()
+    page.locator('#menuToggle').click();page.locator('#search').click()
     page.locator('#query').fill('بابل')
     page.locator('#results [data-record="bab"]').click()
     assert page.locator('#year').inner_text()=='539' and page.locator('dialog h2').inner_text()=='Capture of Babylon'
     page.locator('#close').click()
-    page.locator('#sources').click();page.locator('[data-year="-400"]').click()
+    page.locator('#menuToggle').click();page.locator('#sources').click();page.locator('[data-year="-400"]').click()
     assert page.locator('#who').inner_text()=='Artaxerxes II'
     page.locator('#succession').click()
     chart=page.locator('#chart');chart.focus();page.keyboard.press('ArrowRight')
@@ -67,7 +97,7 @@ with sync_playwright() as pw:
     page.mouse.move(x,y);page.mouse.down();page.mouse.move(x+55,y,steps=6);page.mouse.up()
     assert int(page.locator('#year').inner_text())>399
     assert page.locator('#map .realm').is_visible() and page.locator('#borderDate').is_visible()
-    page.locator('#language').click()
+    page.locator('#menuToggle').click();page.locator('#language').click()
     assert page.locator('html').get_attribute('dir')=='rtl' and chart.get_attribute('dir')=='ltr'
     page.locator('#layers').click();page.locator('[data-layer="modern"]').check();page.locator('#close').click()
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -75,7 +105,8 @@ with sync_playwright() as pw:
         page.locator('#browse').select_option(option)
         assert page.locator('#title').inner_text() and page.locator('#who').inner_text()
         assert page.locator('#browse').input_value()==option
-    page.locator('#language').click()
+        assert fit_is_inside(), (width, option)
+    page.locator('#menuToggle').click();page.locator('#language').click()
     page.locator('#browse').select_option('period-arsacid')
     page.locator('#editYear').click();page.locator('#yearEra').select_option('-1')
     page.locator('#yearInput').fill('1');page.locator('#yearInput').press('Enter')
@@ -83,16 +114,16 @@ with sync_playwright() as pw:
     assert page.locator('#year').inner_text()=='1' and page.locator('#era').inner_text()=='CE'
     page.locator('#earlier').click()
     assert page.locator('#year').inner_text()=='1' and page.locator('#era').inner_text()=='BCE'
-    page.locator('#whole').click()
+    page.locator('#menuToggle').click();page.locator('#whole').click()
     assert page.locator('#chart [data-record^="period-"]').count()==page.locator('#browse option').count()
-    page.locator('#search').click();page.locator('#query').fill('۲۰۲۶');page.locator('[data-year="2026"]').click()
+    page.locator('#menuToggle').click();page.locator('#search').click();page.locator('#query').fill('۲۰۲۶');page.locator('[data-year="2026"]').click()
     assert page.locator('#title').inner_text()=='Islamic Republic of Iran' and page.locator('#later').is_disabled()
-    page.locator('#search').click();page.locator('#query').fill('Ferdowsi')
+    page.locator('#menuToggle').click();page.locator('#search').click();page.locator('#query').fill('Ferdowsi')
     page.locator('#results [data-record="ferdowsi"]').click()
     page.locator('.artifact img').scroll_into_view_if_needed()
     page.wait_for_function("document.querySelector('.artifact img')?.naturalWidth>0")
     page.locator('#close').click()
-    page.locator('#search').click();page.locator('#query').fill('Pasargadae')
+    page.locator('#menuToggle').click();page.locator('#search').click();page.locator('#query').fill('Pasargadae')
     page.locator('#results [data-record="pasargadae"]').click()
     assert page.locator('dialog h2').inner_text()=='Pasargadae'
     assert page.locator('#map [data-record="pasargadae"].is-selected').count()==1
@@ -102,7 +133,7 @@ with sync_playwright() as pw:
     page.locator('#toggleTimeline').click()
     assert page.locator('#timePane').evaluate("el=>el.classList.contains('compact-time')")
     page.locator('#toggleTimeline').click()
-    page.locator('#search').click();page.locator('#query').fill('Persepolis Fortification Archive')
+    page.locator('#menuToggle').click();page.locator('#search').click();page.locator('#query').fill('Persepolis Fortification Archive')
     page.locator('#results [data-record="persepolis-tablets"]').click()
     assert page.locator('dialog h2').inner_text()=='Persepolis Fortification Archive'
     assert page.locator('#map [data-record="persepolis-tablets"]').count()==1

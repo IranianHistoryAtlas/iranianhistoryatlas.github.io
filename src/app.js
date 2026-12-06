@@ -7,6 +7,7 @@ function render(){
  for(const [id,en,fa] of [['theme','Appearance','روشنایی'],['mplus','Zoom map in','بزرگ‌نمایی نقشه'],['mminus','Zoom map out','کوچک‌نمایی نقشه'],['reset','Reset map','بازنشانی نقشه'],['expandMap','Full-screen atlas','اطلس تمام‌صفحه'],['tplus','Zoom timeline in','بزرگ‌نمایی زمان'],['tminus','Zoom timeline out','کوچک‌نمایی زمان'],['earlier','Previous year','سال قبل'],['later','Next year','سال بعد'],['editYear','Go to year','رفتن به سال'],['category','Filter events','فیلتر رویدادها'],['close','Close','بستن'],['chart','Interactive timeline','گاه‌شمار تعاملی']]){$(id).title=tr(en,fa);$(id).setAttribute('aria-label',tr(en,fa))}
  const period=currentPeriod();
  $('title').textContent=local(period.name);
+ $('travelLabel').textContent=tr('Travel through history','سفر در تاریخ');$('theme').textContent=document.documentElement.hasAttribute('data-dark')?tr('☀ Light appearance','☀ نمای روشن'):tr('◐ Dark appearance','◐ نمای تیره');$('menuToggle').setAttribute('aria-label',tr('Iranian History Atlas · menu','اطلس تاریخ ایران · منو'));
  $('period').textContent=date(period.start)+' – '+date(period.end);
  $('browseLabel').textContent=tr('Explore a period','انتخاب دوره');
  $('browse').innerHTML=periods.map(p=>'<option value="'+p.id+'" '+(p===period?'selected':'')+'>'+local(p.name)+' · '+date(p.start)+'</option>').join('');
@@ -125,13 +126,13 @@ document.addEventListener('change',e=>{if(e.target.dataset.layer){layers[e.targe
 $('openProfile').onclick=()=>{const a=active().filter(r=>!preferredPeriod||currentPeriod().id!==preferredPeriod||r.period===preferredPeriod);if(!a.length)openRecord(currentPeriod().id,false);else if(a.length===1)openRecord(a[0].id,false);else show(date(year),a.map(r=>button(r.id,local(r.name))).join(''))};
 function selectPeriod(p){
  stop();cancelAnimationFrame(momentum);preferredPeriod=p.id;branchRoot=null;
- span=clamp((ordinal(p.end)-ordinal(p.start))*1.4,25,ordinal(LAST)-ordinal(FIRST));resetMap();
+ span=clamp((ordinal(p.end)-ordinal(p.start))*1.4,25,ordinal(LAST)-ordinal(FIRST));enableAutoFit();
  navigate(historical(Math.round((ordinal(p.start)+ordinal(p.end))/2)));
 }
 $('browse').onchange=e=>selectPeriod(byId[e.target.value]);
 $('travel').oninput=e=>{stop();cancelAnimationFrame(momentum);preferredPeriod=null;navigate(historical(+e.target.value))};
 $('clearBranch').onclick=()=>{branchRoot=null;render()};
-$('whole').onclick=()=>{branchRoot=null;stop();cancelAnimationFrame(momentum);preferredPeriod=null;span=(ordinal(LAST)-ordinal(FIRST))*1.04;navigate(historical(Math.round((ordinal(FIRST)+ordinal(LAST))/2)))};
+$('whole').onclick=()=>{toggleMenu(false);branchRoot=null;stop();cancelAnimationFrame(momentum);preferredPeriod=null;span=(ordinal(LAST)-ordinal(FIRST))*1.04;navigate(historical(Math.round((ordinal(FIRST)+ordinal(LAST))/2)))};
 $('editYear').onclick=()=>{
  show(tr('Go to year','رفتن به سال'),'<form id="yearForm"><label>'+tr('Year','سال')+'<input id="yearInput" type="number" min="1" required value="'+Math.abs(year)+'"></label><select aria-label="'+tr('Era','مبدأ')+'" id="yearEra"><option value="-1">'+tr('BCE','پیش از میلاد')+'</option><option value="1">'+tr('CE','میلادی')+'</option></select><button>'+tr('Go','برو')+'</button></form>');
  $('yearEra').value=year<0?-1:1;
@@ -147,14 +148,20 @@ function comparisonPanel(){
 }
 $('compare').onclick=comparisonPanel;
 $('toggleTimeline').onclick=()=>{$('timePane').classList.toggle('compact-time');render();scheduleWorkspace()};
-$('search').onclick=searchPanel;$('sources').onclick=notes;$('layers').onclick=layerPanel;
+function toggleMenu(open){
+ $('atlasMenu').hidden=!open;$('menuToggle').setAttribute('aria-expanded',String(open));
+}
+$('menuToggle').onclick=()=>toggleMenu($('atlasMenu').hidden);
+document.addEventListener('pointerdown',e=>{if(!$('atlasMenu').hidden&&!e.target.closest('.atlas-brand'))toggleMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('atlasMenu').hidden){toggleMenu(false);$('menuToggle').focus()}});
+$('search').onclick=()=>{toggleMenu(false);searchPanel()};$('sources').onclick=()=>{toggleMenu(false);notes()};$('layers').onclick=layerPanel;
 $('close').onclick=()=>$('modal').close();
 $('modal').addEventListener('close',()=>{if(!$('modal').open&&$('modal').classList.contains('record-dock')){$('modal').classList.remove('record-dock');render();scheduleWorkspace()}});
-$('language').onclick=()=>{lang=lang==='fa'?'en':'fa';remember('language',lang);render()};
-$('theme').onclick=()=>{remember('dark',document.documentElement.toggleAttribute('data-dark'))};
+$('language').onclick=()=>{toggleMenu(false);lang=lang==='fa'?'en':'fa';remember('language',lang);render()};
+$('theme').onclick=()=>{remember('dark',document.documentElement.toggleAttribute('data-dark'));render();toggleMenu(false)};
 $('gene').onclick=()=>{mode='gene';render()};$('succession').onclick=()=>{mode='succession';render()};
 $('category').onchange=e=>{category=e.target.value;render()};
-$('mplus').onclick=()=>mapZoom(1.25);$('mminus').onclick=()=>mapZoom(.8);$('reset').onclick=resetMap;
+$('autoFit').onclick=()=>toggleAutoFit();$('mplus').onclick=()=>mapZoom(1.25);$('mminus').onclick=()=>mapZoom(.8);$('reset').onclick=resetMap;
 for(const [id,delta] of [['earlier',-1],['later',1]])$(id).onclick=()=>{stop();cancelAnimationFrame(momentum);navigate(advance(year,delta))};
  $('tplus').onclick=()=>timelineZoom(.65);$('tminus').onclick=()=>timelineZoom(1/.65);
 $('expandMap').onclick=()=>{

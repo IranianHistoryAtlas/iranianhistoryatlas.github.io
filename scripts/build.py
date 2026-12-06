@@ -9,6 +9,10 @@ def datasets(folder):
 def build(output):
     data=datasets('data')
     geo=datasets('geo')
+    # Wider source reconstructions supersede regional extracts in the portable build.
+    for key in list(data):
+        if key.startswith('widegeo_'):
+            geo.update(data.pop(key))
     for item in data['artifacts']:
         jpg=(ROOT/'images'/(item['id']+'.jpg')).read_bytes()
         item['image']='data:image/jpeg;base64,'+base64.b64encode(jpg).decode()
