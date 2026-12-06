@@ -1,6 +1,8 @@
 """Run against the portable build using Chromium and Python Playwright."""
 from pathlib import Path
 import os
+import base64
+import textwrap
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 with sync_playwright() as pw:
@@ -14,6 +16,18 @@ with sync_playwright() as pw:
     page.wait_for_function("document.querySelectorAll('#map [data-record]').length >= 5")
     assert 'Approx.' in page.locator('#legend').text_content(), (width, page.locator('#legend').text_content(), errors)
     print(f'Initial map and catalogue rendered at {width}px', flush=True)
+    if width==1380:
+        # Representative desktop capture from the exact tested source, not a reconstruction.
+        page.set_viewport_size({'width':1440,'height':920})
+        page.wait_for_function("document.querySelector('#map').clientWidth>=1438")
+        page.evaluate("document.fonts.ready")
+        page.screenshot(animations='disabled',type='jpeg',quality=78)
+        out=ROOT/'mobile-preview';out.mkdir(exist_ok=True)
+        shot=page.screenshot(path=str(out/'desktop-achaemenid.jpg'),animations='disabled',type='jpeg',quality=78)
+        for line in textwrap.wrap(base64.b64encode(shot).decode(),2048):print('DESKTOP_ATLAS_PREVIEW '+line)
+        page.set_viewport_size({'width':1380,'height':930})
+        page.wait_for_function("document.querySelector('#map').clientWidth>=1378 && document.querySelector('#map').clientWidth<=1382")
+
     def open_timeline():
         if width<500 and page.locator('#mobileTimeline').get_attribute('aria-expanded')=='false':
             page.locator('#mobileTimeline').click()

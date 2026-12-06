@@ -6,8 +6,8 @@
  let audio=null,desired=pref('ambient-enabled','true')!=='false',request=0,failed=false,pending=false,blocked=false;
  const update=()=>{
   const playing=!!audio&&!audio.paused&&!audio.ended;
-  const title=desired?tr('Turn background sound off','خاموش‌کردن صدای پس‌زمینه'):tr('Turn quiet background sound on','روشن‌کردن صدای آرام پس‌زمینه');
-  for(const b of [control,mobile]){b.setAttribute('aria-pressed',String(desired));b.title=title;b.setAttribute('aria-label',title);b.classList.toggle('is-playing',playing)}
+  const title=blocked&&desired?tr('Start quiet background sound','پخش صدای آرام پس‌زمینه'):desired?tr('Turn background sound off','خاموش‌کردن صدای پس‌زمینه'):tr('Turn quiet background sound on','روشن‌کردن صدای آرام پس‌زمینه');
+  for(const b of [control,mobile]){b.setAttribute('aria-pressed',String(desired&&!blocked));b.title=title;b.setAttribute('aria-label',title);b.classList.toggle('is-playing',playing)}
   label.textContent=desired?(blocked?tr('Background sound · tap to start','صدای پس‌زمینه · برای پخش لمس کنید'):tr('Background sound · on','صدای پس‌زمینه · روشن')):tr('Background sound · off','صدای پس‌زمینه · خاموش');
   status.textContent=failed?tr('Sound unavailable. Turn on again to retry online.','صدا در دسترس نیست. در حالت آنلاین دوباره روشن کنید.'):'';
  };
@@ -28,7 +28,7 @@
   try{Promise.resolve(audio.play()).then(()=>{if(token===request){pending=false;update()}}).catch(e=>unavailable(token,e))}catch(e){unavailable(token,e)}
   update();
  }
- const toggle=()=>{desired=!desired;failed=false;blocked=false;remember('ambient-enabled',String(desired));if(desired)play();else pause();update()};
+ const toggle=()=>{if(desired&&blocked){play();return}desired=!desired;failed=false;blocked=false;remember('ambient-enabled',String(desired));if(desired)play();else pause();update()};
  control.hidden=false;mobile.hidden=false;
  control.addEventListener('click',toggle);mobile.addEventListener('click',toggle);
  // Keep the first meaningful user activation available for iOS/other autoplay restrictions.

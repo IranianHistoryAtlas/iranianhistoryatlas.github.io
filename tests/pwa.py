@@ -1,4 +1,4 @@
-"""Exercise the hosted build at a project-subdirectory URL and offline."""
+"""Exercise the hosted build at its organization root URL and offline."""
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
@@ -10,11 +10,11 @@ import threading
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 with TemporaryDirectory() as temp:
-    shutil.copytree(ROOT/'dist',Path(temp)/'iranian-history-atlas')
-    server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=temp))
+    shutil.copytree(ROOT/'dist',Path(temp)/'site')
+    server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(Path(temp)/'site')))
     threading.Thread(target=server.serve_forever,daemon=True).start()
     try:
-        base=f'http://127.0.0.1:{server.server_port}/iranian-history-atlas/'
+        base=f'http://127.0.0.1:{server.server_port}/'
         with sync_playwright() as pw:
             browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM') or None,args=['--no-sandbox'])
             for width in (390,1380):
@@ -31,9 +31,13 @@ with TemporaryDirectory() as temp:
                 for icon in data['icons']:
                     assert page.request.get(base+icon['src']).ok
                 assert page.request.get(base+'icons/apple-touch-icon.png').ok
-                assert page.request.get(base+'NOTICE.txt').ok
+                notice=page.request.get(base+'NOTICE.txt')
+                assert notice.ok and 'Canonical atlas: https://iranianhistoryatlas.github.io/' in notice.text()
+                assert page.locator('link[rel=canonical]').get_attribute('href')=='https://iranianhistoryatlas.github.io/'
+                assert page.evaluate("new URL(document.querySelector('link[rel=manifest]').href).pathname")=='/manifest.webmanifest'
                 page.wait_for_function('!!navigator.serviceWorker.controller',timeout=30000)
-                assert page.evaluate('navigator.serviceWorker.controller.scriptURL').startswith(base)
+                assert page.evaluate('navigator.serviceWorker.controller.scriptURL')==base+'sw.js'
+                assert page.evaluate('navigator.serviceWorker.ready.then(r=>r.scope)')==base
                 page.locator('#later').click()
                 assert page.locator('#year').inner_text()=='499'
                 page.locator('#menuToggle').click()
@@ -55,4 +59,4 @@ with TemporaryDirectory() as temp:
                 context.close()
             browser.close()
     finally:server.shutdown()
-print('PWA project-scope, attribution, home reset and offline checks passed.')
+print('PWA root-scope, attribution, home reset and offline checks passed.')

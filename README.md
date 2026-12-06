@@ -1,5 +1,7 @@
 # Iranian History Atlas · اطلس تاریخ ایران
 
+[Open the official atlas](https://iranianhistoryatlas.github.io/)
+
 Explore Iran and the wider Iranian historical world from the Paleolithic Zagros to 2026 CE, in English or Persian. The initial view opens at 500 BCE. Drag the chronological network to move through time. Its vertical cursor controls the map, city affiliations, rulers and event context. Switch between family ties and political succession to read the same dates through different relationships.
 
 ## Optional background sound
@@ -38,7 +40,7 @@ python tests/browser.py
 
 A system Chromium binary may be supplied through the CHROMIUM environment variable. The browser test exercises the actual portable build at desktop and phone widths.
 
-For GitHub Pages, use a public repository named **iranian-history-atlas**, with the source files at its root and **Settings → Pages → Source → GitHub Actions**. The workflow validates every main-branch push and pull request. Successful main builds publish the dist directory. A manual workflow dispatch is also available.
+For GitHub Pages, use the public organization repository **IranianHistoryAtlas/iranianhistoryatlas.github.io**, with the source files at its root and **Settings → Pages → Source → GitHub Actions**. The workflow validates every main-branch push and pull request. Successful main builds publish the dist directory. A manual workflow dispatch is also available.
 
 ## Documentation
 
@@ -69,3 +71,7 @@ Independent project by [Pouya Hosseini](https://drpouyahosseini.github.io/projec
 ## Mobile map-first workspace
 
 On phones, the atlas begins with a nearly full-screen map. The compact logo opens navigation and the period selector sits beside it. Floating Rulers, Key and Tools buttons open one temporary panel at a time; tap the same button, close control or outside the panel to dismiss it. The fixed date bar retains year navigation; Timeline opens the full resizable chronology, including playback and filters. Record details open in a dismissible dock. Dated border references remain visible, and the automatic camera fits the unobstructed map area. The desktop workspace remains unchanged.
+
+## Address migration
+
+The official website is https://iranianhistoryatlas.github.io/. The repository was transferred to its own organization with its development history intact. An installed PWA from the former domain cannot be transferred automatically between origins; reinstall it from the official website. Language, appearance and other local preferences may need to be selected again. All existing licenses remain in force.
