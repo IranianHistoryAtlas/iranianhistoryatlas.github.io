@@ -1267,7 +1267,10 @@
     "sources": [
       "epic"
     ],
-    "approx": true
+    "approx": true,
+    "places": [
+      "tus"
+    ]
   },
   {
     "id": "tusi",
@@ -1289,7 +1292,10 @@
       "chron"
     ],
     "approx": false,
-    "period": "period-ilkhan"
+    "period": "period-ilkhan",
+    "places": [
+      "maragha"
+    ]
   },
   {
     "id": "avicenna",
@@ -1310,7 +1316,10 @@
     "sources": [
       "chron"
     ],
-    "approx": true
+    "approx": true,
+    "places": [
+      "bukhara"
+    ]
   },
   {
     "id": "gohar",
@@ -1332,7 +1341,10 @@
       "renaissance"
     ],
     "approx": false,
-    "period": "period-timur"
+    "period": "period-timur",
+    "places": [
+      "herat"
+    ]
   },
   {
     "id": "ebadi",
@@ -1986,5 +1998,102 @@
     "places": [
       "tehran"
     ]
+  },
+  {
+    "id": "biruni",
+    "name": [
+      "Abu Rayhan Biruni",
+      "ابوریحان بیرونی"
+    ],
+    "reigns": [],
+    "activity": [
+      1000,
+      1050
+    ],
+    "life": null,
+    "places": [
+      "ghazna"
+    ],
+    "bio": [
+      "Polymath from Khwarazm associated with the Ghaznavid court; active in mathematics, astronomy, chronology and the study of India. The activity interval is approximate.",
+      "دانشمند خوارزمی وابسته به دربار غزنوی و فعال در ریاضیات، اخترشناسی، گاه‌شماری و مطالعهٔ هند؛ بازهٔ فعالیت تقریبی است."
+    ],
+    "sources": [
+      "biruni",
+      "biruniDates"
+    ],
+    "approx": true
+  },
+  {
+    "id": "khayyam",
+    "name": [
+      "Omar Khayyam",
+      "عمر خیام"
+    ],
+    "reigns": [],
+    "activity": [
+      1077,
+      1077
+    ],
+    "life": null,
+    "places": [
+      "nishapur"
+    ],
+    "bio": [
+      "Mathematician whose 1077 commentary investigated problems in Euclidean geometry; the marker represents documented activity rather than lifespan.",
+      "ریاضی‌دانی که در شرح سال ۱۰۷۷ مسائل هندسهٔ اقلیدسی را بررسی کرد؛ نشانگر فعالیت مستند است، نه طول عمر."
+    ],
+    "sources": [
+      "khayyam"
+    ],
+    "approx": false
+  },
+  {
+    "id": "saadi",
+    "name": [
+      "Saadi of Shiraz",
+      "سعدی شیرازی"
+    ],
+    "reigns": [],
+    "activity": [
+      1257,
+      1258
+    ],
+    "life": null,
+    "places": [
+      "shiraz"
+    ],
+    "bio": [
+      "Poet associated with Shiraz and the Bustan and Golestan. This interval represents the composition dates of these major works, not his life dates.",
+      "شاعر وابسته به شیراز و آثار بوستان و گلستان؛ بازه به زمان تألیف این آثار مهم اشاره دارد، نه تاریخ زندگی."
+    ],
+    "sources": [
+      "saadi"
+    ],
+    "approx": false
+  },
+  {
+    "id": "hafez",
+    "name": [
+      "Hafez of Shiraz",
+      "حافظ شیرازی"
+    ],
+    "reigns": [],
+    "activity": null,
+    "life": [
+      1315,
+      1390
+    ],
+    "places": [
+      "shiraz"
+    ],
+    "bio": [
+      "Persian lyric poet associated with Shiraz. His recorded life dates are approximate.",
+      "شاعر غزل‌سرای فارسی وابسته به شیراز؛ تاریخ‌های زندگی تقریبی‌اند."
+    ],
+    "sources": [
+      "hafez"
+    ],
+    "approx": true
   }
 ]
