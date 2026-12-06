@@ -90,3 +90,66 @@ class HistoricalData(unittest.TestCase):
         for f in g['features']:
             for x,y in points(f['geometry']['coordinates']):
                 self.assertTrue(-25.01<=x<=115.01 and -5.01<=y<=75.01)
+
+ def test_map_chronological_constraints(self):
+    periods={p['id']:p for p in load('periods')}
+    sources=load('sources')
+    for s in load('snapshots'):
+        p=periods['period-'+s['period']]
+        a,b=s['valid']
+        self.assertTrue(p['start']<=a<=s['year']<=b<=p['end'],s['id'])
+    for t in load('maptransitions'):
+        p=periods[t['period']]
+        self.assertTrue(p['start']<=t['year']<=p['end'])
+        self.assertTrue(t['sources'] and set(t['sources'])<=set(sources))
+        self.assertTrue(len(t['note'])==2 and all(t['note']))
+
+ def test_neighbor_catalogue(self):
+    neighbors=load('neighbors'); rels=load('neighborrelations'); periods={p['id']:p for p in load('periods')}; sources=load('sources')
+    by_id={p['id']:p for p in neighbors}
+    other=load('people')+load('places')+load('events')+load('periods')+load('themes')
+    ids=[p['id'] for p in neighbors+rels+other]
+    self.assertEqual(len(ids),len(set(ids)))
+    maps={}
+    for f in (ROOT/'data').glob('widegeo_*.json'):maps.update(json.loads(f.read_text()))
+    names={f['properties']['NAME'] for m in maps.values() for f in m['features']}
+    aliases=[name for p in neighbors for name in p['mapNames']]
+    self.assertEqual(len(aliases),len(set(aliases)))
+    self.assertTrue(set(aliases)<=names)
+    for p in neighbors:
+        self.assertTrue(p['start']<=p['end'] and p['start']*p['end']!=0)
+        self.assertTrue(p['sources'] and set(p['sources'])<=set(sources))
+        for key in ['name','bio','uncertainty']:self.assertTrue(len(p[key])==2 and all(p[key]))
+    for r in rels:
+        p=periods[r['iranianPolityId']]; q=by_id[r['neighboringPolityId']]
+        self.assertTrue(max(p['start'],q['start'])<=r['validFrom']<=r['validUntil']<=min(p['end'],q['end']),r['id'])
+        self.assertIn(r['relationshipType'],['frontier-zone','disputed-frontier','territorial-border'])
+        self.assertTrue(r['sources'] and set(r['sources'])<=set(sources))
+        self.assertTrue(len(r['notes'])==2 and all(r['notes']))
+
+ def test_snapshot_review_metadata(self):
+    sources=load('sources')
+    for s in load('snapshots'):
+        if s.get('excluded') or 'reviewNote' in s:
+            self.assertTrue(s.get('reviewSources') and set(s['reviewSources'])<=set(sources))
+            self.assertTrue(len(s['reviewNote'])==2 and all(s['reviewNote']))
+    self.assertEqual({s['year'] for s in load('snapshots') if s.get('excluded')},{1715,1815})
+
+ def test_release_source_and_inventory_integrity(self):
+    from urllib.parse import urlparse
+    sources=load('sources')
+    for key,value in sources.items():
+        self.assertTrue(len(value)==2 and value[0],key)
+        parsed=urlparse(value[1]);self.assertIn(parsed.scheme,('http','https'),key)
+        self.assertTrue(parsed.netloc,key)
+    for dataset in ['people','events','places','periods','themes','neighbors','neighborrelations','maptransitions','snapshots','relationships']:
+        for record in load(dataset):
+            self.assertTrue(record.get('sources') and set(record['sources'])<=set(sources),(dataset,record.get('id')))
+    inventory=json.loads((ROOT/'docs/map-snapshot-inventory.json').read_text())['snapshots']
+    self.assertEqual(len(inventory),39)
+    self.assertEqual({s['id'] for s in inventory},{s['id'] for s in load('snapshots')})
+    for s in load('snapshots'):
+        item=next(i for i in inventory if i['id']==s['id'])
+        self.assertEqual(item['referenceYear'],s['year'])
+        self.assertEqual(item['valid'],s['valid'])
+        self.assertEqual(item['status']=='withheld',bool(s.get('excluded')))

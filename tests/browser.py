@@ -16,6 +16,108 @@ with sync_playwright() as pw:
     page.wait_for_function("document.querySelectorAll('#map [data-record]').length >= 5")
     assert 'Approx.' in page.locator('#legend').text_content(), (width, page.locator('#legend').text_content(), errors)
     print(f'Initial map and catalogue rendered at {width}px', flush=True)
+    # Full-range computational audit of the actual application resolver, not a second selector.
+    if width==1380:
+        audit=page.evaluate("""() => {
+          let count=0, mapped=0, issues=[];
+          for(let n=FIRST;n<=LAST;n++){
+            if(!n)continue;
+            count++;
+            const s=historicalStateAt(n),m=s.mapReference;
+            if(!s.primaryPeriod||!s.activePeriods.includes(s.primaryPeriod))issues.push([n,'period']);
+            if(s.activeRulers.some(p=>!p.reigns.some(r=>inside(n,r))))issues.push([n,'ruler']);
+            if(s.events.some(e=>e.year!==n))issues.push([n,'event']);
+            if(s.neighborRelationships.some(r=>!inside(n,[r.validFrom,r.validUntil])||!s.activePeriods.includes(byId[r.iranianPolityId])||!s.activeNeighboringPolities.includes(byId[r.neighboringPolityId])))issues.push([n,'neighbor']);
+            if(m){mapped++;
+              if(!inside(n,m.valid)||!mapPeriodIds.get(m.id).every(id=>inside(n,[byId[id].start,byId[id].end])))issues.push([n,'map']);
+              if(!mapCandidateCompatible(m,n))issues.push([n,'transition']);
+              if(!mapNeighborIds.get(m.id).every(id=>inside(n,[byId[id].start,byId[id].end])))issues.push([n,'neighbor-map']);
+            }
+          }
+          return {count,mapped,issues};
+        }""")
+        assert audit['count']==63026 and not audit['issues'], audit
+        print('Historical state audit:',audit,flush=True)
+    # Release boundary audit: independent expected sets on every relevant boundary.
+    if width==1380:
+        boundaries=page.evaluate("""() => {
+          const values=[...periods.flatMap(p=>[p.start,p.end]),...people.flatMap(p=>p.reigns.flat()),
+            ...neighbors.flatMap(p=>[p.start,p.end]),...neighborrelations.flatMap(r=>[r.validFrom,r.validUntil]),
+            ...DATA.snapshots.flatMap(s=>[s.year,...s.valid]),...DATA.maptransitions.map(t=>t.year),-1,1];
+          const years=[...new Set(values.flatMap(n=>[-1,0,1].map(d=>advance(n,d))))].filter(n=>n>=FIRST&&n<=LAST);
+          const issues=[];
+          const same=(a,b)=>a.map(p=>p.id).sort().join('|')===b.map(p=>p.id).sort().join('|');
+          for(const n of years){
+            const s=historicalStateAt(n);
+            if(!n||s.selectedYear!==n)issues.push([n,'year']);
+            if(!same(s.activePeriods,periods.filter(p=>p.start<=n&&n<=p.end)))issues.push([n,'period-set']);
+            if(!same(s.activeRulers,people.filter(p=>p.reigns.some(([a,b])=>a<=n&&n<=b))))issues.push([n,'ruler-set']);
+            if(!same(s.neighborRelationships,neighborrelations.filter(r=>r.validFrom<=n&&n<=r.validUntil)))issues.push([n,'relationship-set']);
+            if(s.mapReference&&s.mapReference.excluded)issues.push([n,'withheld']);
+          }
+          const old=playSpeed;playSpeed='adaptive';
+          for(const n of [...DATA.maptransitions.map(t=>t.year),...neighborrelations.flatMap(r=>[r.validFrom,advance(r.validUntil,1)])]){
+            if(n<=FIRST||n>LAST)continue;
+            if(nextPlaybackYear(advance(n,-1))!==n)issues.push([n,'adaptive-skip']);
+          }
+          playSpeed=old;
+          return {tested:years.length,issues};
+        }""")
+        assert not boundaries['issues'],boundaries
+        print('Transition boundary audit:',boundaries,flush=True)
+    # Mandatory Safavid transition regression, desktop and narrow viewport.
+    assert page.evaluate("[-550,-539,-525,-330,1709,1715,1722,1801,1813,1815,1828].every(n=>resolveMapReference(n)===null)")
+    assert page.evaluate("!datedMaps.some(s=>s.excluded)")
+    assert page.evaluate("historicalStateAt(1300).activeNeighboringPolities.map(p=>p.id).sort().join(',')")=='neighbor-golden-horde,neighbor-mamluk'
+    assert page.evaluate("historicalStateAt(2026).activeNeighboringPolities.map(p=>p.id).sort().join(',')")=='neighbor-afghanistan,neighbor-armenia,neighbor-azerbaijan,neighbor-iraq,neighbor-pakistan,neighbor-turkey,neighbor-turkmenistan'
+    assert page.evaluate("historicalStateAt(1980).activeNeighboringPolities.some(p=>p.id==='neighbor-ussr')")
+    assert page.evaluate("!historicalStateAt(1992).activeNeighboringPolities.some(p=>p.id==='neighbor-ussr')")
+    page.evaluate("preferredPeriod=null; navigate(1643)")
+    assert page.locator('#title').inner_text()=='Safavid dynasty'
+    assert 'Abbas II' in page.locator('#who').text_content()
+    assert page.locator('#map .territorial-path').count()==0
+    assert page.locator('#borderDate').is_hidden()
+    assert page.evaluate("resolveMapReference(1643)===null")
+    assert page.evaluate("resolveMapReference(1649)===null")
+    assert page.evaluate("historicalStateAt(1643).activeNeighboringPolities.map(p=>p.id).sort().join(',')")=='neighbor-bukhara,neighbor-mughal,neighbor-ottoman'
+    assert page.locator('#chart [data-neighbor-relation]').count()==0
+    page.evaluate("layers.neighbors=true;render()")
+    assert page.locator('#chart [data-neighbor-relation=adj-saf-bukhara]').count()==1
+    page.evaluate("openRecord('neighbor-bukhara')")
+    assert page.evaluate('year')==1643
+    assert 'No matching territorial reconstruction' in page.locator('#body').text_content()
+    assert page.locator('#map').get_attribute('data-reconstruction-status')=='unavailable'
+    page.evaluate("document.getElementById('language').click()")
+    assert 'خانات بخارا' in page.locator('#body').text_content() and page.evaluate('year')==1643
+    page.evaluate("document.getElementById('language').click()")
+    assert 'Khanate of Bukhara' in page.locator('#body').text_content()
+    page.locator('#close').click()
+    page.evaluate("navigate(1650)")
+    assert '1650' in page.locator('#borderDate').text_content()
+    assert page.locator('#map').get_attribute('data-reference-year')=='1650'
+    assert page.locator('#chart').get_attribute('data-selected-year')==page.locator('#map').get_attribute('data-selected-year')=='1650'
+    assert page.locator('#map .territorial-path').count()>0
+    assert page.locator('#map [data-territory=neighbor-ottoman] path').first.get_attribute('fill')==page.locator('#chart [data-neighbor-relation=adj-saf-ottoman]').get_attribute('fill')
+    page.evaluate("document.querySelector('#map [data-territory=neighbor-ottoman]').dispatchEvent(new MouseEvent('click',{bubbles:true}))")
+    assert page.evaluate('year')==1650
+    assert page.locator('#map [data-territory=neighbor-ottoman].is-selected').count()>0
+    assert page.locator('#chart [data-record=neighbor-ottoman].is-selected').count()>0
+    assert 'Changing frontier zone' in page.locator('#body').text_content()
+    page.locator('#close').click()
+    page.evaluate("lang='fa';render()")
+    assert 'حکومت‌های همسایه' in page.locator('#chart').text_content()
+    page.evaluate("lang='en';render()")
+    if width==1380:
+        out=ROOT/'mobile-preview';out.mkdir(exist_ok=True)
+        page.screenshot(path=str(out/'desktop-safavid-1650.jpg'),animations='disabled',type='jpeg',quality=78)
+    page.evaluate("navigate(999)")
+    assert page.evaluate("historicalStateAt(999).activeNeighboringPolities.some(p=>p.id==='neighbor-qarakhanid')")
+    assert page.locator('#chart [data-neighbor-relation=adj-saman-qarakhanid]').count()==1
+    page.evaluate("navigate(2026)")
+    assert page.locator('#chart [data-neighbor-relation=adj-republic-pakistan]').count()==1
+    if width==1380:
+        page.screenshot(path=str(out/'desktop-modern-context.jpg'),animations='disabled',type='jpeg',quality=78)
+    page.evaluate("layers.neighbors=false;remember('layers',JSON.stringify(layers));selectedRecord=null;navigate(-500)")
     if width==1380:
         # Representative desktop capture from the exact tested source, not a reconstruction.
         page.set_viewport_size({'width':1440,'height':920})
@@ -153,7 +255,7 @@ with sync_playwright() as pw:
     page.locator('#later').click()
     assert page.locator('#year').inner_text()=='499' and '500 BCE' in page.locator('#borderDate').inner_text() and page.locator('#map .realm').is_visible()
     page.locator('#earlier').click()
-    for selected,reference in [(497,500),(414,400),(550,500),(330,400),(500,500)]:
+    for selected,reference in [(497,500),(414,400),(500,500)]:
         page.locator('#editYear').click()
         page.locator('#yearInput').fill(str(selected))
         page.locator('#yearInput').press('Enter')

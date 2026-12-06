@@ -1,0 +1,116 @@
+[
+  {
+    "year": 1638,
+    "period": "period-safavid",
+    "sources": [
+      "shahSafi"
+    ],
+    "note": [
+      "Kandahar passed to the Mughal Empire. Do not extrapolate a pre-loss snapshot across this transition.",
+      "قندهار به دست گورکانیان افتاد؛ نقشهٔ پیش از این تغییر را به سال‌های پس از آن تعمیم ندهید."
+    ]
+  },
+  {
+    "year": 1649,
+    "period": "period-safavid",
+    "sources": [
+      "abbasII"
+    ],
+    "note": [
+      "Safavid reconquest of Kandahar. Do not extrapolate the later reconstruction backward across this transition.",
+      "بازپس‌گیری قندهار به دست صفویان؛ بازسازی بعدی را به سال‌های پیش از این تغییر تعمیم ندهید."
+    ]
+  },
+  {
+    "year": -539,
+    "period": "period-acha",
+    "sources": [
+      "chron",
+      "babyloniaHistory"
+    ],
+    "note": [
+      "Conquest of Babylon; a later imperial extent cannot be projected before conquest.",
+      "فتح بابل؛ گسترهٔ متأخر شاهنشاهی نباید به پیش از فتح تعمیم داده شود."
+    ]
+  },
+  {
+    "year": -525,
+    "period": "period-acha",
+    "sources": [
+      "chron"
+    ],
+    "note": [
+      "Conquest of Egypt; avoid extrapolating later imperial geometry across the conquest.",
+      "فتح مصر؛ از تعمیم قلمرو متأخر به پیش از فتح خودداری شود."
+    ]
+  },
+  {
+    "year": -330,
+    "period": "period-acha",
+    "sources": [
+      "chron"
+    ],
+    "note": [
+      "End of Achaemenid rule; annual bins cannot represent the transition exactly.",
+      "پایان فرمانروایی هخامنشی؛ بازهٔ سالانه گذار را دقیق نشان نمی‌دهد."
+    ]
+  },
+  {
+    "year": 1709,
+    "period": "period-safavid",
+    "sources": [
+      "hotakKandahar",
+      "kandaharFrontier"
+    ],
+    "note": [
+      "Kandahar revolt ended effective Safavid authority in the city.",
+      "قیام قندهار به حاکمیت مؤثر صفوی در شهر پایان داد."
+    ]
+  },
+  {
+    "year": 1722,
+    "period": "period-safavid",
+    "sources": [
+      "safavid",
+      "hotakKandahar"
+    ],
+    "note": [
+      "Fall of Isfahan; do not project pre-collapse geometry onto later nominal Safavid rule.",
+      "سقوط اصفهان؛ قلمرو پیش از سقوط به حکومت اسمی بعدی صفوی تعمیم داده نشود."
+    ]
+  },
+  {
+    "year": 1813,
+    "period": "period-qajar",
+    "sources": [
+      "russianBorder"
+    ],
+    "note": [
+      "Treaty of Golestan and annexation of Caucasian territories by Russia.",
+      "عهدنامهٔ گلستان و الحاق قلمروهای قفقاز به روسیه."
+    ]
+  },
+  {
+    "year": 1828,
+    "period": "period-qajar",
+    "sources": [
+      "russianBorder"
+    ],
+    "note": [
+      "Treaty of Turkmenchay moved the northern frontier.",
+      "عهدنامهٔ ترکمانچای مرز شمالی را تغییر داد."
+    ]
+  },
+  {
+    "year": 1801,
+    "period": "period-qajar",
+    "sources": [
+      "russianBorder",
+      "golestan"
+    ],
+    "note": [
+      "Russia formally annexed Georgia in 1801; an earlier Qajar reference cannot be extrapolated across that change.",
+      "روسیه در ۱۸۰۱ رسماً گرجستان را ضمیمه کرد؛ مرجع پیشین قاجاری نباید به پس از آن تعمیم یابد."
+    ]
+  }
+]

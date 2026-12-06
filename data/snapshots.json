@@ -27,8 +27,8 @@
       "early"
     ],
     "valid": [
-      -2700,
-      -701
+      -1550,
+      -1200
     ],
     "primary": "Elam",
     "entities": [
@@ -40,7 +40,15 @@
     ],
     "period": "elam",
     "upstream_file": "world_bc1500.geojson",
-    "upstream_blob_sha": "89bd098b3c5fd48c70031e97c05a8ea82824d476"
+    "upstream_blob_sha": "89bd098b3c5fd48c70031e97c05a8ea82824d476",
+    "reviewNote": [
+      "Egypt and Hittites are contemporaneous regional context, not verified direct neighbors. The combined source snapshot is limited to the approximate overlap of New Kingdom Egypt and Hittite power.",
+      "مصر و هیتی‌ها زمینهٔ منطقه‌ای هم‌زمان‌اند، نه همسایگان مستقیم تأییدشده. بازسازی به هم‌زمانی تقریبی مصر پادشاهی نو و قدرت هیتی محدود شد."
+    ],
+    "reviewSources": [
+      "egyptNew",
+      "hittiteHistory"
+    ]
   },
   {
     "id": "realm-bc1000",
@@ -306,7 +314,7 @@
     "geometry": "realm-700",
     "year": 700,
     "valid": [
-      651,
+      661,
       750
     ],
     "primary": "Umayyad Caliphate",
@@ -343,7 +351,7 @@
     "year": 900,
     "valid": [
       821,
-      1003
+      999
     ],
     "primary": "Samanid Empire",
     "entities": [
@@ -455,7 +463,7 @@
     "geometry": "realm-1400",
     "year": 1400,
     "valid": [
-      1336,
+      1370,
       1507
     ],
     "primary": "Timurid Empire",
@@ -609,14 +617,23 @@
     ],
     "period": "safavid",
     "upstream_file": "world_1715.geojson",
-    "upstream_blob_sha": "c827dd43bc7844521dfa6668c7d47011275a5745"
+    "upstream_blob_sha": "c827dd43bc7844521dfa6668c7d47011275a5745",
+    "excluded": true,
+    "reviewNote": [
+      "Source geometry places Kandahar (65.7°E, 31.6°N) inside Safavid territory, inconsistent with the 1709 revolt. Withheld pending a verified replacement.",
+      "هندسهٔ منبع قندهار را در قلمرو صفوی نشان می‌دهد که با قیام ۱۷۰۹ ناسازگار است؛ تا بازسازی معتبر کنار گذاشته شد."
+    ],
+    "reviewSources": [
+      "hotakKandahar",
+      "kandaharFrontier"
+    ]
   },
   {
     "id": "realm-1783",
     "geometry": "realm-1783",
     "year": 1783,
     "valid": [
-      1737,
+      1751,
       1794
     ],
     "primary": "Persia",
@@ -669,7 +686,15 @@
     ],
     "period": "qajar",
     "upstream_file": "world_1815.geojson",
-    "upstream_blob_sha": "62bd557369525d0e976faa094f8c4c4c023dc18d"
+    "upstream_blob_sha": "62bd557369525d0e976faa094f8c4c4c023dc18d",
+    "excluded": true,
+    "reviewNote": [
+      "Source geometry places Tbilisi (44.8°E, 41.7°N) inside Persia after Russian annexation of Georgia. Withheld pending a verified replacement.",
+      "هندسهٔ منبع تفلیس را پس از الحاق گرجستان به روسیه در قلمرو ایران نشان می‌دهد؛ تا بازسازی معتبر کنار گذاشته شد."
+    ],
+    "reviewSources": [
+      "russianBorder"
+    ]
   },
   {
     "id": "realm-1900",

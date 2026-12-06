@@ -5,7 +5,7 @@ function render(){
  const labels={brand:['Iranian History Atlas','اطلس تاریخ ایران'],brandSub:['اطلس تاریخ ایران','Iranian History Atlas'],search:['⌕  Search','⌕  جستجو'],language:['فارسی','English'],sources:['Sources & notes','منابع و یادداشت‌ها'],period:['Ancient Iran  /  550–330 BCE','ایران باستان  /  ۵۵۰–۳۳۰ پ.م.'],title:['The Achaemenid Empire','شاهنشاهی هخامنشی'],legendTitle:['Map key','راهنمای نقشه'],layers:['Layers','لایه‌ها'],contextLabel:['On the throne','بر تخت شاهی'],gene:['Family ties','پیوندهای خانوادگی'],succession:['Political succession','جانشینی سیاسی'],eventLabel:['Nearest recorded event','نزدیک‌ترین رویداد ثبت‌شده'],dragHint:['Drag to travel · ← → one year','برای حرکت بکشید · ← → یک سال'],openProfile:['Explore profile ›','مشاهدهٔ زندگی‌نامه ‹'],relatedLabel:['Connected records at this date','رکوردهای مرتبط در این تاریخ']};
  for(const [id,pair] of Object.entries(labels))$(id).textContent=local(pair);
  for(const [id,en,fa] of [['theme','Appearance','روشنایی'],['mplus','Zoom map in','بزرگ‌نمایی نقشه'],['mminus','Zoom map out','کوچک‌نمایی نقشه'],['reset','Reset map','بازنشانی نقشه'],['expandMap','Full-screen atlas','اطلس تمام‌صفحه'],['tplus','Zoom timeline in','بزرگ‌نمایی زمان'],['tminus','Zoom timeline out','کوچک‌نمایی زمان'],['earlier','Previous year','سال قبل'],['later','Next year','سال بعد'],['editYear','Go to year','رفتن به سال'],['category','Filter events','فیلتر رویدادها'],['close','Close','بستن'],['chart','Interactive timeline','گاه‌شمار تعاملی']]){$(id).title=tr(en,fa);$(id).setAttribute('aria-label',tr(en,fa))}
- const period=currentPeriod();
+ const state=historicalStateAt(year,preferredPeriod),period=state.primaryPeriod;
  $('title').textContent=local(period.name);
  $('homeAtlas').textContent=tr('⌂  Atlas home','⌂  خانهٔ اطلس');$('installAtlas').textContent=tr('Install / add to home screen','نصب / افزودن به صفحهٔ اصلی');$('authorSite').textContent=tr('Pouya Hosseini · personal website','پویا حسینی · وب‌سایت شخصی');$('atlasCopyright').textContent=tr('© 2026 Pouya Hosseini · original project contributions','© ۲۰۲۶ پویا حسینی · مشارکت‌های اصیل پروژه');
  $('travelLabel').textContent=tr('Travel through history','سفر در تاریخ');$('theme').textContent=document.documentElement.hasAttribute('data-dark')?tr('☀ Light appearance','☀ نمای روشن'):tr('◐ Dark appearance','◐ نمای تیره');$('menuToggle').setAttribute('aria-label',tr('Iranian History Atlas · menu','اطلس تاریخ ایران · منو'));
@@ -26,7 +26,7 @@ function render(){
  $('year').textContent=number(year);$('era').textContent=year<0?tr('BCE','پ.م.'):tr('CE','م.');
  $('earlier').disabled=year===FIRST;
  $('later').disabled=year===LAST;
- const rulers=active().filter(r=>!preferredPeriod||period.id!==preferredPeriod||r.period===preferredPeriod);$('who').textContent=rulers.map(p=>local(p.name)).join(' / ');
+ const rulers=state.activeRulers.filter(r=>!preferredPeriod||period.id!==preferredPeriod||r.period===preferredPeriod);$('who').textContent=rulers.map(p=>local(p.name)).join(' / ');
  $('desc').textContent=rulers.length===1?local(rulers[0].bio):tr('Several reigns meet in this calendar year. Explore the succession for individual accounts.','در این سال چند پادشاهی به هم می‌رسند. برای جزئیات، جانشینی‌ها را بررسی کنید.');
  if(!rulers.length){
   $('contextLabel').textContent=tr('Historical context','زمینهٔ تاریخی');
@@ -43,7 +43,7 @@ function render(){
  if(list.dataset.records!==signature){list.replaceChildren(...rulerRecords.map(p=>{const b=document.createElement('button');b.type='button';b.textContent=local(p.name)+' ›';b.onclick=()=>openRecord(p.id,false);return b}));list.dataset.records=signature}
  const ev=[...events].filter(e=>category==='all'||category===e.category).sort((a,b)=>Math.abs(a.year-year)-Math.abs(b.year-year))[0];
  $('nearEvent').textContent=ev?date(ev.year)+' · '+local(ev.name):tr('No matching event','رویداد مرتبطی نیست');$('nearEvent').onclick=ev?()=>openRecord(ev.id):null;
- const connected=[...events.filter(e=>e.year===year&&(category==='all'||category===e.category)),...themes.filter(t=>inside(year,[t.start,t.end])&&layers[t.type])];
+ const connected=[...state.events.filter(e=>category==='all'||category===e.category),...themes.filter(t=>inside(year,[t.start,t.end])&&layers[t.type])];
  const related=selectedRecord?linkedPlaces(selectedRecord).map(id=>byId[id]).filter(p=>inside(year,[p.start,p.end??LAST])):[];
  $('relatedMap').innerHTML=[...new Map([...related,...connected].map(r=>[r.id,r])).values()].map(r=>button(r.id,local(r.name))).join('')||'<p>'+tr('No additional linked record at this year.','رکورد مرتبط دیگری برای این سال ثبت نشده است.')+'</p>';
  renderPlaybackControls();
@@ -52,12 +52,26 @@ function render(){
  $('clearBranch').textContent=tr('Show all families','نمایش همهٔ خاندان‌ها');
  $('gene').setAttribute('aria-pressed',mode==='gene');$('succession').setAttribute('aria-pressed',mode!=='gene');
  $('lineLegend').textContent=(mode==='gene'?tr('━ Parent–child   ··· Marriage','━ والد و فرزند   ··· ازدواج'):tr('⇢ Political successor','⇢ جانشین سیاسی'))+tr('   |   Thick bar: reign   ·   Thin: lifespan   ·   ◆ Event','   |   ضخیم: پادشاهی   ·   نازک: طول عمر   ·   ◆ رویداد');
- renderMap();renderTimeline();
+ renderMap(state);renderTimeline(state);
 }
 function show(heading,html,dock=false){stop();if(mobileLayout.matches)setMobilePanel(null);panel=heading;const dialog=$('modal');if(dialog.open&&dialog.classList.contains('record-dock')!==dock)dialog.close();dialog.classList.toggle('record-dock',dock);$('dialogKind').textContent=heading;$('body').innerHTML=html;if(!dialog.open){if(dock)dialog.show();else dialog.showModal()}updatePlaybackControls();if(dock){if(mobileLayout.matches)setMobileTimeline(false);scheduleWorkspace()}}
 function refs(ids){return '<ul>'+ids.map(k=>'<li><a target="_blank" rel="noopener" href="'+sources[k][1]+'">'+sources[k][0]+'</a></li>').join('')+'</ul>'}
+function openNeighbor(r){
+ stop();cancelAnimationFrame(momentum);selectedRecord=r.id;layers.neighbors=true;remember('layers',JSON.stringify(layers));
+ const state=historicalStateAt(year,preferredPeriod),related=state.neighborRelationships.filter(v=>v.neighboringPolityId===r.id),reference=layers.borders?state.mapReference:null;
+ const mapped=reference&&mapNeighborIds.get(reference.id).includes(r.id);
+ const typeNames={'frontier-zone':['Changing frontier zone','منطقهٔ مرزی متغیر'],'disputed-frontier':['Contested frontier','مرز مورد منازعه'],'territorial-border':['Documented territorial border','مرز سرزمینی مستند']};
+ let html='<h2>'+local(r.name)+'</h2><p>'+local(r.bio)+'</p><p>'+tr(r.coverageEnd||r.coverageStart?'Catalogue coverage':'Conventional existence interval',r.coverageEnd||r.coverageStart?'پوشش فهرست':'بازهٔ قراردادی وجود')+' · '+date(r.start)+' – '+date(r.end)+'</p><p class="evidence-note">'+local(r.uncertainty)+'</p><h3>'+tr('Relationship at selected year','رابطه در سال انتخابی')+' · '+date(year)+'</h3>';
+ if(!related.length)html+='<p>'+tr('No relationship has been catalogued for this year. This is a coverage gap, not evidence of absence.','برای این سال رابطه‌ای فهرست نشده است؛ این کمبود پوشش است، نه دلیل نبود رابطه.')+'</p>';
+ for(const v of related)html+='<h4>'+local(byId[v.iranianPolityId].name)+' · '+local(typeNames[v.relationshipType])+'</h4><p>'+date(v.validFrom)+' – '+date(v.validUntil)+' · '+tr(v.confidenceLevel==='high'?'High confidence':'Moderate confidence',v.confidenceLevel==='high'?'اطمینان بالا':'اطمینان متوسط')+'</p><p>'+local(v.notes)+'</p>'+refs(v.sources);
+ html+='<h3>'+tr('Territorial reconstruction','بازسازی قلمرو')+'</h3><p>'+ (mapped?tr('Existing approximate map reference: ','مرجع تقریبی موجود: ')+date(reference.year):tr('No matching territorial reconstruction is displayed for this year.','برای این سال بازسازی قلمرو متناظری نمایش داده نشده است.'))+'</p>';
+ if(mapped)html+=refs(reference.sources);
+ html+='<details><summary>'+tr('Polity sources','منابع حکومت')+'</summary>'+refs(r.sources)+'</details>';
+ render();show(kind(r),html,true);
+}
 function openRecord(id,jump=true){
  const r=byId[id];if(!r)return;
+ if(neighbors.includes(r)){openNeighbor(r);return}
  selectedRecord=id;
  if(r.type&&r.type in layers)layers[r.type]=true;
  if(r.type==='city')layers.cities=true;
@@ -104,7 +118,7 @@ function openRecord(id,jump=true){
 function normalize(s){return s.normalize('NFKD').replace(/\p{M}/gu,'').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[۰-۹]/g,c=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c))).toLowerCase().trim()}
 function searchPanel(){
  show(tr('Search the atlas','جستجو در اطلس'),'<input id="query" type="search" aria-label="'+tr('Search','جستجو')+'" placeholder="'+tr('Name, place, event or year…','نام، مکان، رویداد یا سال…')+'"><div id="results"></div>');
- $('query').insertAdjacentHTML('afterend','<select id="searchType" aria-label="'+tr('Record type','نوع رکورد')+'">'+[['all',tr('All records','همهٔ رکوردها')],['period',tr('Periods & dynasties','دوره‌ها و دودمان‌ها')],['person',tr('People','چهره‌ها')],['place',tr('Places','مکان‌ها')],['event',tr('Events','رویدادها')],['theme',tr('Routes, regions & administration','راه‌ها، مناطق و اداره')],['family',tr('Family relationships','پیوندهای خانوادگی')]].map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select>');
+ $('query').insertAdjacentHTML('afterend','<select id="searchType" aria-label="'+tr('Record type','نوع رکورد')+'">'+[['all',tr('All records','همهٔ رکوردها')],['period',tr('Periods & dynasties','دوره‌ها و دودمان‌ها')],['neighbor',tr('Neighboring polities','حکومت‌های همسایه')],['person',tr('People','چهره‌ها')],['place',tr('Places','مکان‌ها')],['event',tr('Events','رویدادها')],['theme',tr('Routes, regions & administration','راه‌ها، مناطق و اداره')],['family',tr('Family relationships','پیوندهای خانوادگی')]].map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select>');
  $('searchType').insertAdjacentHTML('afterend','<select id="searchPeriod" aria-label="'+tr('Filter by period','فیلتر دوره')+'"><option value="">'+tr('All periods','همهٔ دوره‌ها')+'</option>'+periods.map(p=>'<option value="'+p.id+'">'+local(p.name)+'</option>').join('')+'</select><select id="searchRegion" aria-label="'+tr('Filter by region','فیلتر منطقه')+'"><option value="">'+tr('All regions','همهٔ مناطق')+'</option>'+Object.entries(regionNames).map(([id,n])=>'<option value="'+id+'">'+local(n)+'</option>').join('')+'</select>');
  const update=()=>{const q=normalize($('query').value),yr=q.match(/^(-?\d+)\s*(bce?|ce|ad|پ\.م\.|م\.)?$/);
  let output='';
@@ -114,7 +128,7 @@ function searchPanel(){
  }
  const type=$('searchType').value;
  const scope=byId[$('searchPeriod').value],region=$('searchRegion').value;
- const subset={period:periods,person:people,place:places,event:events,theme:themes,family:[],all:records}[type].filter(r=>{
+ const subset={period:periods,neighbor:neighbors,person:people,place:places,event:events,theme:themes,family:[],all:records}[type].filter(r=>{
   if(region&&r.region!==region&&byId[r.place]?.region!==region)return false;
   const a=anchor(r),b=r.end??r.reigns?.at(-1)?.[1]??r.life?.[1]??r.activity?.[1]??a;
   return !scope||(a<=scope.end&&b>=scope.start);
@@ -125,7 +139,7 @@ function searchPanel(){
  $('query').oninput=update;for(const id of ['searchType','searchPeriod','searchRegion'])$(id).onchange=update;update();$('query').focus();
 }
 function layerPanel(){
- const labels={periods:['Period and dynasty bands','نوار دوره‌ها و دودمان‌ها'],figures:['People and reigns','چهره‌ها و فرمانروایان'],kin:['Relationship lines','خطوط پیوند'],cities:['Cities and royal centers','شهرها و مراکز شاهی'],borders:['Dated political territories','قلمروهای سیاسی تاریخ‌دار'],modern:['Modern reference borders','مرزهای امروزی'],relief:['Shaded relief','ناهمواری‌ها'],events:['Event markers','نشان‌های رویداد'],life:['Lifespans','طول عمر'],archaeology:['Archaeological sites','محوطه‌های باستان‌شناسی'],heritage:['Monuments & heritage','یادمان‌ها و میراث'],route:['Schematic trade / communication routes','راه‌های نموداری تجارت و ارتباط'],admin:['Administrative reference points','نقاط مرجع اداری'],regional:['Regional political presence (not borders)','حضور سیاسی منطقه‌ای (نه مرز)'],battle:['Approximate battle regions','مناطق تقریبی نبرد'],hydrology:['Rivers and lakes','رودها و دریاچه‌ها'],migration:['Schematic historical migrations','مهاجرت‌های تاریخی نموداری'],campaign:['Schematic historical campaigns','لشکرکشی‌های تاریخی نموداری'],evidence:['Objects, inscriptions and archives','اشیا، کتیبه‌ها و بایگانی‌ها']};
+ const labels={periods:['Period and dynasty bands','نوار دوره‌ها و دودمان‌ها'],neighbors:['Neighboring polities · documented relationships','حکومت‌های همسایه · روابط مستند'],figures:['People and reigns','چهره‌ها و فرمانروایان'],kin:['Relationship lines','خطوط پیوند'],cities:['Cities and royal centers','شهرها و مراکز شاهی'],borders:['Dated political territories','قلمروهای سیاسی تاریخ‌دار'],modern:['Modern reference borders','مرزهای امروزی'],relief:['Shaded relief','ناهمواری‌ها'],events:['Event markers','نشان‌های رویداد'],life:['Lifespans','طول عمر'],archaeology:['Archaeological sites','محوطه‌های باستان‌شناسی'],heritage:['Monuments & heritage','یادمان‌ها و میراث'],route:['Schematic trade / communication routes','راه‌های نموداری تجارت و ارتباط'],admin:['Administrative reference points','نقاط مرجع اداری'],regional:['Regional political presence (not borders)','حضور سیاسی منطقه‌ای (نه مرز)'],battle:['Approximate battle regions','مناطق تقریبی نبرد'],hydrology:['Rivers and lakes','رودها و دریاچه‌ها'],migration:['Schematic historical migrations','مهاجرت‌های تاریخی نموداری'],campaign:['Schematic historical campaigns','لشکرکشی‌های تاریخی نموداری'],evidence:['Objects, inscriptions and archives','اشیا، کتیبه‌ها و بایگانی‌ها']};
  show(tr('Atlas layers','لایه‌های اطلس'),Object.entries(labels).map(([k,v])=>'<label><input type="checkbox" data-layer="'+k+'" '+(layers[k]?'checked':'')+'> '+local(v)+'</label>').join('')+'<hr><label>'+tr('Timeline height','ارتفاع گاه‌شمار')+' <input id="size" type="range" min="95" max="'+timelineMaxHeight()+'" value="'+clamp(timelineHeight,95,timelineMaxHeight())+'"></label>');
  $('size').oninput=e=>setTimelineHeight(Number(e.target.value));
 }
@@ -168,7 +182,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('atlasMenu').hid
 $('search').onclick=()=>{toggleMenu(false);searchPanel()};$('sources').onclick=()=>{toggleMenu(false);notes()};$('layers').onclick=layerPanel;
 $('close').onclick=()=>$('modal').close();
 $('modal').addEventListener('close',()=>{if(!$('modal').open&&$('modal').classList.contains('record-dock')){$('modal').classList.remove('record-dock');render();scheduleWorkspace()}});
-$('language').onclick=()=>{toggleMenu(false);lang=lang==='fa'?'en':'fa';remember('language',lang);render()};
+$('language').onclick=()=>{toggleMenu(false);lang=lang==='fa'?'en':'fa';remember('language',lang);const r=byId[selectedRecord];if($('modal').open&&$('modal').classList.contains('record-dock')&&neighbors.includes(r))openNeighbor(r);else render()};
 $('theme').onclick=()=>{remember('dark',document.documentElement.toggleAttribute('data-dark'));render();toggleMenu(false)};
 $('gene').onclick=()=>{mode='gene';render()};$('succession').onclick=()=>{mode='succession';render()};
 $('category').onchange=e=>{category=e.target.value;render()};
