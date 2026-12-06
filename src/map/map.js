@@ -73,7 +73,7 @@ function renderMap(){
    const id='period-'+(f.name===reference.primary?reference.period:realmPeriods[f.name]);
    const selected=id===selectedRecord||id===preferredPeriod;
    const path='<path class="territorial-path" d="'+f.path+'" fill="'+territoryColor(f.name,reference)+'" fill-opacity="'+(selected ? .55 : .36)+'" stroke="'+(selected?'#254e43':'#507660')+'" stroke-width="'+(selected?2:1.1)+'" stroke-dasharray="4 3"><title>'+local(entityLabel(f.name))+' · '+date(reference.year)+'</title></path>';
-   s+=byId[id]?'<g class="territory-hit" data-territory="'+id+'" role="button" tabindex="0" aria-label="'+local(entityLabel(f.name))+'">'+path+'</g>':path;
+   s+='<g class="territory-hit" '+(byId[id]?'data-territory="'+id+'"':'data-map-entity="'+encodeURIComponent(f.name)+'"')+' role="button" tabindex="0" aria-label="'+local(entityLabel(f.name))+'">'+path+'</g>';
   }
  }
  if(compareRef)for(const f of mapPaths[compareRef.geometry])if(f.name===compareRef.primary||compareRef.entities.includes(f.name))s+='<path class="comparison-outline" d="'+f.path+'" fill="none" stroke="#2559a4" stroke-width="2.4" stroke-dasharray="7 4" vector-effect="non-scaling-stroke" pointer-events="none"><title>'+local(entityLabel(f.name))+' · '+date(compareRef.year)+'</title></path>';
@@ -90,9 +90,12 @@ function renderMap(){
  const linked=new Set(linkedPlaces(selectedRecord));
  for(const t of themes.filter(t=>layers[t.type]&&inside(year,[t.start,t.end]))){
   const x=coords.x(t.coord[0]),y=coords.y(t.coord[1]);
-  if(t.type==='route'){
+  if(['route','campaign','migration'].includes(t.type)){
    const d=t.line.map(([a,b],i)=>(i?'L':'M')+coords.x(a)+' '+coords.y(b)).join(' ');
-   s+=actionable(t.id,'<path d="'+d+'" stroke="transparent" stroke-width="12" fill="none"/><path class="route-line" d="'+d+'" stroke="#925126" stroke-width="2.4" stroke-dasharray="6 4" fill="none" vector-effect="non-scaling-stroke"><title>'+local(t.name)+'</title></path>');
+   const color={route:'#925126',campaign:'#a34f42',migration:'#226d91'}[t.type];
+   s+=actionable(t.id,'<path d="'+d+'" stroke="transparent" stroke-width="12" fill="none"/><path class="route-line '+t.type+'-line" d="'+d+'" stroke="'+color+'" stroke-width="2.4" stroke-dasharray="'+(t.type==='migration'?'3 5':'6 4')+'" fill="none" vector-effect="non-scaling-stroke"><title>'+local(t.name)+'</title></path>');
+  }else if(t.type==='evidence'){
+   s+=actionable(t.id,'<rect x="'+(x+10)+'" y="'+(y-20)+'" width="13" height="16" rx="2" fill="#775083" stroke="#fff6dc"/><path d="M'+(x+13)+' '+(y-15)+'h7m-7 4h7" stroke="#fff6dc" stroke-width="1.3"/><title>'+local(t.name)+'</title>');
   }else{
    const regional=t.type==='regional',color=regional?(byId[t.period]?.color||'#775a8b'):'#846126';
    s+=actionable(t.id,'<circle cx="'+x+'" cy="'+y+'" r="'+(regional?13:10)+'" fill="'+color+'" fill-opacity=".12" stroke="'+color+'" stroke-width="2" stroke-dasharray="3 2"/><text class="thematic-label" x="'+x+'" y="'+(y-14)+'" text-anchor="middle" fill="'+color+'">'+local(t.name)+'</text>');
@@ -125,19 +128,22 @@ function renderMap(){
  if(layers.battle)items.push(key('battle-key',tr('Approximate battle region','منطقهٔ تقریبی نبرد')));
  if(layers.events)items.push(key('event-key',tr('Dated event','رویداد تاریخ‌دار')));
  if(layers.route)items.push(key('route-key',tr('Schematic road endpoints','پایانه‌های نموداری راه')));
+ if(layers.campaign)items.push(key('campaign-key',tr('Schematic campaign connections','پیوندهای نموداری لشکرکشی')));
+ if(layers.migration)items.push(key('migration-key',tr('Broad migration connector','پیوند کلی مهاجرت')));
+ if(layers.evidence)items.push(key('evidence-key',tr('Object / archival find site','محل کشف اشیا یا بایگانی')));
  if(layers.admin||layers.regional)items.push(key('region-key',tr('Regional reference, not borders','مرجع منطقه‌ای، نه مرز')));
  if(layers.modern)items.push(key('modern',tr('Modern border','مرز امروزی')));
  $('legend').innerHTML=items.join('');
 
 }
-$('map').addEventListener('click',e=>{const t=e.target.closest('[data-territory]');if(!t||mapDragged)return;const r=byId[t.dataset.territory];if(!r)return;preferredPeriod=inside(year,[r.start,r.end])?r.id:null;openRecord(r.id,false)});
-$('map').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-territory]')){e.preventDefault();e.stopPropagation();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+$('map').addEventListener('click',e=>{const t=e.target.closest('[data-territory],[data-map-entity]');if(!t||mapDragged)return;const r=byId[t.dataset.territory];if(r){preferredPeriod=inside(year,[r.start,r.end])?r.id:null;openRecord(r.id,false)}else if(t.dataset.mapEntity){const name=decodeURIComponent(t.dataset.mapEntity),ref=nearestTerritorialMap(year);if(ref)show(tr('Mapped political entity','قلمرو روی نقشه'),'<h2>'+local(entityLabel(name))+'</h2><p>'+tr('Approximate reference geometry dated ','هندسهٔ مرجع تقریبی به تاریخ ')+date(ref.year)+'</p><p>'+tr('This shape comes from a dated source reconstruction. No independent political chronology is inferred.','این شکل از بازسازی تاریخ‌دار منبع آمده است؛ گاه‌شمار سیاسی مستقل از آن استنباط نمی‌شود.')+'</p>'+refs(ref.sources),true)}});
+$('map').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-territory],[data-map-entity]')){e.preventDefault();e.stopPropagation();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 let mapDragged=false;
 function mapZoom(f){view.zoom=clamp(view.zoom*f,.8,4);renderMap()}
 function resetMap(){view={x:494,y:249,zoom:1};renderMap()}
 const pointers=new Map();
 let lastPinch=0;
-$('map').onpointerdown=e=>{if(!pointers.size)mapDragged=false;pointers.set(e.pointerId,[e.clientX,e.clientY]);if(!e.target.closest('[data-record],[data-territory]'))$('map').setPointerCapture(e.pointerId)};
+$('map').onpointerdown=e=>{if(!pointers.size)mapDragged=false;pointers.set(e.pointerId,[e.clientX,e.clientY]);if(!e.target.closest('[data-record],[data-territory],[data-map-entity]'))$('map').setPointerCapture(e.pointerId)};
 $('map').onpointermove=e=>{
  const last=pointers.get(e.pointerId);if(!last)return;
  if(Math.hypot(e.clientX-last[0],e.clientY-last[1])<2&&!mapDragged&&pointers.size===1)return;
