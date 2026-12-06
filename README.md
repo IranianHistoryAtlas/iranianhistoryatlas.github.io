@@ -78,4 +78,4 @@ The official website is https://iranianhistoryatlas.github.io/. The repository w
 
 ## Visual identity
 
-The map-and-timeline mark combines a simplified present-day Iran outline (Natural Earth, public domain) with abstract historical layers and a chronological axis. It does not represent a particular dynasty, historical frontier or political emblem. The SVG is the shared source for the inline brand and favicon; platform PNGs use the matching geometry.
+The approved map-and-timeline mark uses a faithful vector trace of the selected square artwork: a stylized Iran outline, abstract historical layers and five chronological milestones. It does not represent a particular dynasty, surveyed boundary, historical frontier or political emblem. The SVG is the shared source for the inline brand, favicon and platform PNGs. The maskable PNG adds a small amount of safe padding.
