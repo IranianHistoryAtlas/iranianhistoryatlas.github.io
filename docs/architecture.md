@@ -11,3 +11,7 @@ The overview, period selector, chronology, gallery and search all use the shared
 ## Map-first workspace (proposed redesign)
 
 The map is a full-stage SVG, with the navigation, chronological network, context and map tools positioned as overlays. The projection centers the geographic view in the unobstructed area rather than behind the dock. On narrow viewports the context collapses to a native disclosure; the timeline has a bounded scrollable height. Selecting a record uses a nonmodal detail dock rather than blocking the map. A shared record ID highlights the same record wherever it occurs in the map and timeline. Search, layer controls and direct year entry retain their accessible modal dialogs. Existing historical datasets and reconstruction intervals are unchanged.
+
+## Thematic integration
+
+The shared record index now includes themed geographic features and associated places. A record selection highlights related map markers and timeline items; clicking a territorial polygon opens its period at the current year instead of forcing a date jump. Date comparison uses a distinct outline from a second coherent dated snapshot, not an interpolation or mixed-year political map. Independent map layers expose schematic routes, administrative and regional reference markers, archaeological sites, heritage, battles and water features.
