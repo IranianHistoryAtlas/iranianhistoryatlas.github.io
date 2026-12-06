@@ -303,5 +303,138 @@
     "links": [
       "ghazna"
     ]
+  },
+  {
+    "id": "alexander-campaign",
+    "type": "campaign",
+    "name": [
+      "Alexander’s occupation of major centers",
+      "تصرف مراکز اصلی به‌دست اسکندر"
+    ],
+    "start": -331,
+    "end": -330,
+    "coord": [
+      48.25,
+      32.19
+    ],
+    "line": [
+      [
+        44.42,
+        32.54
+      ],
+      [
+        48.25,
+        32.189
+      ],
+      [
+        52.89,
+        29.935
+      ]
+    ],
+    "precision": "schematic",
+    "bio": [
+      "The three documented political centers mark the succession of major occupations in 331–330 BCE. Connecting lines are schematic, not reconstructed military itineraries.",
+      "سه مرکز سیاسی مستند توالی تصرف‌های عمده در سال‌های ۳۳۱–۳۳۰ پ.م. را نشان می‌دهند؛ خطوط نموداری‌اند، نه بازسازی مسیر نظامی."
+    ],
+    "sources": [
+      "alexander"
+    ],
+    "links": [
+      "babylon",
+      "susa",
+      "persepolis",
+      "alex"
+    ]
+  },
+  {
+    "id": "seljuk-migration",
+    "type": "migration",
+    "name": [
+      "Oghuz–Seljuq movement into Khurasan",
+      "جابه‌جایی اوغوز–سلجوقی به خراسان"
+    ],
+    "start": 1035,
+    "end": 1035,
+    "coord": [
+      61,
+      37.5
+    ],
+    "line": [
+      [
+        64.5,
+        40
+      ],
+      [
+        58.8,
+        36.21
+      ]
+    ],
+    "precision": "schematic",
+    "bio": [
+      "A regional connector from Transoxiana to Khurasan illustrates the documented migration of 1035. Endpoints represent broad regions, not camps or a surveyed route.",
+      "پیوند منطقه‌ای از فرارود به خراسان، مهاجرت مستند ۱۰۳۵ را نشان می‌دهد؛ پایانه‌ها نمایندهٔ مناطق کلی‌اند، نه اردوگاه یا مسیر دقیق."
+    ],
+    "sources": [
+      "seljukMovement"
+    ],
+    "links": [
+      "tughril",
+      "nishapur",
+      "seljuk-movement-1035"
+    ]
+  },
+  {
+    "id": "cyrus-cylinder",
+    "type": "evidence",
+    "name": [
+      "Cyrus Cylinder",
+      "منشور کوروش"
+    ],
+    "start": -539,
+    "end": -530,
+    "coord": [
+      44.42,
+      32.54
+    ],
+    "precision": "regional",
+    "bio": [
+      "A Babylonian clay foundation inscription composed after Cyrus took Babylon. The map indicates the archaeological find city; the original is held by the British Museum (90920). Display interval is a reign-context reference, not a precise object date.",
+      "کتیبه‌ای گِلی به زبان بابلی که پس از فتح بابل به‌دست کوروش ساخته شد؛ نقشه شهر محل کشف را نشان می‌دهد. اصل اثر در موزهٔ بریتانیا (۹۰۹۲۰) نگهداری می‌شود. بازهٔ نمایش مرجع دوران فرمانروایی است، نه تاریخ دقیق ساخت."
+    ],
+    "sources": [
+      "cylinder",
+      "cylinderText"
+    ],
+    "links": [
+      "babylon",
+      "cyrus",
+      "bab"
+    ]
+  },
+  {
+    "id": "persepolis-tablets",
+    "type": "evidence",
+    "name": [
+      "Persepolis Fortification Archive",
+      "بایگانی باروی تخت جمشید"
+    ],
+    "start": -509,
+    "end": -494,
+    "coord": [
+      52.89,
+      29.935
+    ],
+    "precision": "regional",
+    "bio": [
+      "Clay documents from the reign of Darius I provide evidence of administrative transactions and institutions. Marker represents the archive’s find site.",
+      "اسناد گِلی دوران داریوش یکم شواهدی دربارهٔ مبادلات و نهادهای اداری فراهم می‌کنند؛ نشانگر محل کشف بایگانی است."
+    ],
+    "sources": [
+      "fortification"
+    ],
+    "links": [
+      "persepolis",
+      "darius"
+    ]
   }
 ]
