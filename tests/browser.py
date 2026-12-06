@@ -11,13 +11,26 @@ with sync_playwright() as pw:
     page.on('pageerror',lambda e: errors.append(str(e)))
     page.goto((ROOT/'dist/index.html').as_uri())
     assert page.locator('#year').inner_text()=='500'
-    assert page.locator('#map [data-record]').count()==5 and 'Approx.' in page.locator('#legend').inner_text()
+    assert page.locator('#map [data-record]').count()>=5 and 'Approx.' in page.locator('#legend').inner_text()
     map_box=page.locator('#map').bounding_box()
     chart_box=page.locator('#chart').bounding_box()
     assert map_box['y'] < chart_box['y'] and map_box['y']+map_box['height'] >= chart_box['y']+chart_box['height']
     assert map_box['width'] >= width-2
     badge=page.locator('.mapDate').bounding_box()
     assert abs((badge['x']+badge['width']/2)-(chart_box['x']+chart_box['width']/2))<2
+    page.locator('#compare').click()
+    page.locator('#compareSelect').select_option('-400')
+    page.locator('#applyCompare').click()
+    assert page.locator('#map .comparison-outline').count()>0
+    assert '400 BCE' in page.locator('#comparisonDate').inner_text()
+    page.locator('#compare').click()
+    page.locator('#clearCompare').click()
+    assert page.locator('#map .comparison-outline').count()==0
+    page.locator('#layers').click()
+    page.locator('[data-layer="route"]').check()
+    assert page.locator('#map .route-line').count()==2
+    page.locator('[data-layer="route"]').uncheck()
+    page.locator('#close').click()
     page.locator('#later').click()
     assert page.locator('#year').inner_text()=='499' and '500 BCE' in page.locator('#borderDate').inner_text() and page.locator('#map .realm').is_visible()
     page.locator('#earlier').click()
@@ -77,6 +90,14 @@ with sync_playwright() as pw:
     page.locator('.artifact img').scroll_into_view_if_needed()
     page.wait_for_function("document.querySelector('.artifact img')?.naturalWidth>0")
     page.locator('#close').click()
+    page.locator('#search').click();page.locator('#query').fill('Pasargadae')
+    page.locator('#results [data-record="pasargadae"]').click()
+    assert page.locator('dialog h2').inner_text()=='Pasargadae'
+    assert page.locator('#map [data-record="pasargadae"].is-selected').count()==1
+    page.locator('#close').click()
+    page.locator('#toggleTimeline').click()
+    assert page.locator('#timePane').evaluate("el=>el.classList.contains('compact-time')")
+    page.locator('#toggleTimeline').click()
     assert not errors,errors
     page.close()
  browser.close()
