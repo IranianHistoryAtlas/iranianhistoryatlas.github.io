@@ -101,3 +101,40 @@ dialog.record-dock h2{font-size:27px}
  dialog.record-dock,[dir=rtl] dialog.record-dock{inset:auto 7px 7px;width:auto;max-width:none;max-height:52dvh;border-radius:10px;margin:0}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* Integrated thematic and comparison layers */
+#comparisonDate{padding:4px 8px;background:#eff5ff;color:#2559a4;border:1px solid #93aed7;border-radius:4px;font-size:12px}
+#compare[aria-pressed=true]{border:2px solid #2559a4}
+#map .realm{pointer-events:none;letter-spacing:1.1px;font-size:clamp(11px,1.3vw,16px)}
+#map .territory-hit{cursor:pointer}
+#map .territory-hit:hover .territorial-path{stroke-width:2.5;fill-opacity:.48}
+#map .thematic-label{font:600 11px Georgia,serif;paint-order:stroke;stroke:#fff8e4;stroke-width:2.5px;pointer-events:none}
+#map .hit.is-selected .route-line{stroke-width:4}
+#map .hit.is-selected .event-pin{stroke:#572b20;stroke-width:2.5}
+#relatedMap{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+#relatedMap button{font-size:11px;padding:4px 8px;min-height:30px;text-align:start}
+.compare-line{height:0;border-top:2px dashed #2559a4}
+.route-key{height:0;border-top:2px dashed #925126}
+.region-key{border:2px dotted #866d44;border-radius:50%;width:11px;height:11px;margin-inline:2px}
+.archaeo-key{background:#845e42;width:9px;height:9px;margin-inline:3px}
+.heritage-key{background:#865e91;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.battle-key{background:linear-gradient(45deg,transparent 42%,#a34f42 43% 57%,transparent 58%),linear-gradient(-45deg,transparent 42%,#a34f42 43% 57%,transparent 58%)}
+.event-key{width:9px;height:9px;margin-inline:3px;background:#b35737;transform:rotate(45deg)}
+.evidence-note{border-inline-start:3px solid var(--gold);padding-inline-start:8px;font-size:13px;color:var(--muted)}
+#timePane.compact-time #chart{max-height:39px}
+#timePane.compact-time .timelinefoot{display:none}
+#toggleTimeline{white-space:normal}
+#contextPane summary{display:block}
+#contextPane summary::before{content:'▾';float:inline-end}
+#contextPane details:not([open]) summary::before{content:'›'}
+#contextPane[hidden],#comparisonDate[hidden]{display:none}
+[dir=rtl] #contextPane{left:12px;right:auto}
+@media(max-width:800px){
+ #atlas{min-height:690px}
+ #contextPane,[dir=rtl] #contextPane{left:7px;right:7px}
+ .maphead,.maphead button{font-size:11px}
+ .maptools{inset:calc(var(--hud-height) + 77px) auto auto 9px}
+ .hud .brand strong{font-size:15px}
+ #map .realm{font-size:14px}
+ .toolshelf .tabs{flex-wrap:wrap;max-width:100%}
+}
