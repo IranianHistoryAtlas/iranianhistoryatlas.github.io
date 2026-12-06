@@ -236,3 +236,5 @@ html.resizing-timeline,html.resizing-timeline *{cursor:ns-resize!important;user-
  .timeline-resize-bar button{font-size:10px;padding-inline:5px;min-height:28px}
  #playRate{font-size:9px}
 }
+
+#chart{scrollbar-gutter:stable}
