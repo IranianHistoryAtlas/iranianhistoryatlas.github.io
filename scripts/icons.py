@@ -5,7 +5,7 @@ from xml.etree import ElementTree as ET
 def png_icon(path,size,maskable=False):
     svg=ET.fromstring((Path(__file__).resolve().parents[1]/'pwa/icon.svg').read_text())
     n=size*2
-    scale=n/512*(.93 if maskable else 1)
+    scale=n/512*(.63 if maskable else 1)
     offset=(n-512*scale)/2
     paper=bytes.fromhex('faf5e8')
     pixels=bytearray(paper)*(n*n)

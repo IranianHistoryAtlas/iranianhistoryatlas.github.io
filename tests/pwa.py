@@ -25,11 +25,12 @@ with TemporaryDirectory() as temp:
                 page.goto(base)
                 assert page.locator('#year').inner_text()=='500'
                 icon=page.request.get(base+'icons/icon.svg')
-                assert icon.ok and 'iranAtlasMap' in icon.text()
-                assert page.locator('.atlas-logo #iranAtlasMap').count()==1
+                assert icon.ok and 'heritageArchitecture' in icon.text()
+                assert page.locator('.atlas-logo #heritageArchitecture').count()==1
                 assert page.locator('.atlas-logo').get_attribute('viewBox')=='0 0 512 512'
-                assert page.locator('.atlas-logo circle[fill="#faf5e8"]').count()==5
-                assert 'iranAtlasMap' in page.evaluate("decodeURIComponent(document.querySelector('link[rel=icon]').href)")
+                assert page.locator('.atlas-logo #heritageSun[fill="#b25b39"]').count()==1
+                assert page.locator('.atlas-logo circle').count()==0
+                assert 'heritageArchitecture' in page.evaluate("decodeURIComponent(document.querySelector('link[rel=icon]').href)")
                 manifest=page.request.get(base+'manifest.webmanifest')
                 assert manifest.ok
                 data=manifest.json()
