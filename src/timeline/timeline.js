@@ -23,7 +23,7 @@ function renderTimeline(){
  for(let n=Math.ceil(left/step)*step;n<=right;n+=step){if(!n||n<FIRST||n>LAST)continue;s+='<path class="grid" d="M'+x(n)+' 22V'+height+'"/><text class="tick" x="'+x(n)+'" y="19" text-anchor="middle">'+(left<0&&right>0?date(n):number(n))+'</text>'}
  for(const {p,a,b,lane} of bands){
   const y=26+lane*19,label=local(p.name),selected=p.id===currentPeriod()?.id;
-  s+=actionable(p.id,'<rect x="'+a+'" y="'+y+'" width="'+Math.max(1,b-a)+'" height="16" rx="3" fill="'+p.color+'"><title>'+label+'</title></rect>'+(b-a>label.length*7+9?'<text x="'+(a+5)+'" y="'+(y+12)+'" style="font:11px sans-serif;fill:'+('white')+'">'+label+'</text>':''));
+  s+=actionable(p.id,'<rect x="'+a+'" y="'+y+'" width="'+Math.max(1,b-a)+'" height="16" rx="3" fill="'+p.color+'" '+(selected?'stroke="var(--ink)" stroke-width="1.6"':'')+'><title>'+label+'</title></rect>'+(b-a>label.length*7+9?'<text x="'+(a+5)+'" y="'+(y+12)+'" style="font:11px sans-serif;fill:'+('white')+'">'+label+'</text>':''));
  }
  const yy=r=>52+bandHeight+r.i*32;
  for(const e of relationships.filter(e=>!layers.kin?false:mode==='gene'?e.kind!=='succession':e.kind==='succession')){
@@ -45,6 +45,7 @@ function renderTimeline(){
  if(layers.events)for(const e of filtered){const px=x(e.year),y=height-13;s+=actionable(e.id,'<circle cx="'+px+'" cy="'+y+'" r="11" fill="transparent"/><path d="M'+px+' '+(y-5)+'l5 5 -5 5 -5 -5Z" fill="#af7639"><title>'+local(e.name)+'</title></path>')}
  s+='<path class="cursor" d="M'+w/2+' 0V'+height+'"/><path d="M'+(w/2-5)+' 0h10l-5 7z" fill="#b04735"/></svg>';
  $('chart').innerHTML=s;
+ $('chart').setAttribute('aria-label',tr('Chronology at ','گاه‌شمار در ')+date(year));
 }
 function timelineZoom(f){span=clamp(span*f,8,2*(ordinal(LAST)-ordinal(FIRST)));renderTimeline()}
 $('chart').onpointerdown=e=>{if(e.button!==0)return;cancelAnimationFrame(momentum);stop();suppressClick=false;drag={start:e.clientX,year:ordinal(year),last:e.clientX,time:performance.now(),velocity:0,moved:false};};
