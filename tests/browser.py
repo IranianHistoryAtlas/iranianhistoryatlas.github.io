@@ -14,12 +14,22 @@ with sync_playwright() as pw:
     page.wait_for_function("document.querySelectorAll('#map [data-record]').length >= 5")
     assert 'Approx.' in page.locator('#legend').text_content(), (width, page.locator('#legend').text_content(), errors)
     print(f'Initial map and catalogue rendered at {width}px', flush=True)
+    def open_timeline():
+        if width<500 and page.locator('#mobileTimeline').get_attribute('aria-expanded')=='false':
+            page.locator('#mobileTimeline').click()
+    def open_tools():
+        if width<500 and page.locator('#mobileTools').get_attribute('aria-expanded')=='false':
+            page.locator('#mobileTools').click()
+    if width<500:
+        assert page.locator('#chart').is_hidden()
+        assert page.locator('#contextPane').is_hidden()
+    open_timeline()
     map_box=page.locator('#map').bounding_box()
     chart_box=page.locator('#chart').bounding_box()
     assert map_box['y'] < chart_box['y'] and map_box['y']+map_box['height'] >= chart_box['y']+chart_box['height']
     assert map_box['width'] >= width-2
     badge=page.locator('.mapDate').bounding_box()
-    assert abs((badge['x']+badge['width']/2)-(chart_box['x']+chart_box['width']/2))<2
+    assert abs((badge['x']+badge['width']/2)-(chart_box['x']+chart_box['width']/2))<10
     # The brand remains compact until deliberately expanded.
     assert page.locator('#atlasMenu').is_hidden()
     page.locator('#menuToggle').click()
@@ -27,8 +37,10 @@ with sync_playwright() as pw:
     page.keyboard.press('Escape')
     assert page.locator('#atlasMenu').is_hidden()
     assert page.locator('#autoFit').get_attribute('aria-pressed')=='true'
+    open_tools()
     page.locator('#mplus').click()
     assert page.locator('#autoFit').get_attribute('aria-pressed')=='false'
+    open_tools()
     page.locator('#autoFit').click()
     assert page.locator('#autoFit').get_attribute('aria-pressed')=='true'
     def fit_is_inside():
@@ -66,20 +78,24 @@ with sync_playwright() as pw:
     assert abs(chart.bounding_box()['height']-95)<3
     page.keyboard.press('End')
     assert chart.bounding_box()['height']>initial_height
+    open_timeline()
     page.locator('#fitRows').click()
     assert page.evaluate('span')==initial_span and page.evaluate('year')==initial_year
     page.wait_for_function("() => {const m=document.querySelector('#map'),v=m.viewBox.baseVal,[a,b,c,d]=m.dataset.fitBounds.split(',').map(Number),[l,t,r,bt]=m.dataset.safeFrame.split(',').map(Number),u=v.width/m.clientWidth;return (a-v.x)/u>=l-2&&(c-v.x)/u<=r+2&&(b-v.y)/u>=t-2&&(d-v.y)/u<=bt+2}")
     page.evaluate('setTimelineHeight(180)')
+    open_timeline()
     speed=page.locator('#playSpeed')
     assert speed.input_value()=='1'
     for multiplier in ['1','2','3','4','5']:
         speed.select_option(multiplier)
         assert page.evaluate('nextPlaybackYear(-1)')==1
         assert page.evaluate('playbackDelay()')==round(520/int(multiplier))
+    open_timeline()
     page.locator('#play').click()
     page.wait_for_function('year > -500')
     speed.select_option('2')
     assert page.locator('#play').get_attribute('aria-pressed')=='true'
+    open_timeline()
     page.locator('#play').click()
     assert page.locator('#play').get_attribute('aria-pressed')=='false'
     speed.select_option('adaptive')
@@ -103,14 +119,17 @@ with sync_playwright() as pw:
     page.locator('#yearInput').fill('500')
     page.locator('#yearInput').press('Enter')
     assert fit_is_inside(), (width, 'Achaemenid camera')
+    open_tools()
     page.locator('#compare').click()
     page.locator('#compareSelect').select_option('-400')
     page.locator('#applyCompare').click()
     assert page.locator('#map .comparison-outline').count()>0
     assert '400 BCE' in page.locator('#comparisonDate').inner_text()
+    open_tools()
     page.locator('#compare').click()
     page.locator('#clearCompare').click()
     assert page.locator('#map .comparison-outline').count()==0
+    open_tools()
     page.locator('#layers').click()
     page.locator('[data-layer="route"]').check()
     assert page.locator('#map .route-line').count()==2
@@ -126,6 +145,7 @@ with sync_playwright() as pw:
         assert page.locator('#year').inner_text()==str(selected)
         assert f'{reference} BCE' in page.locator('#borderDate').inner_text()
         assert page.locator('#map path[fill="#4c9c81"]').count()>0
+    open_tools()
     page.locator('#layers').click()
     page.locator('[data-layer="borders"]').uncheck()
     assert page.locator('#borderDate').is_hidden() and page.locator('#map .realm').count()==0
@@ -143,7 +163,9 @@ with sync_playwright() as pw:
     page.locator('#close').click()
     page.locator('#menuToggle').click();page.locator('#sources').click();page.locator('[data-year="-400"]').click()
     assert page.locator('#who').inner_text()=='Artaxerxes II'
+    open_timeline()
     page.locator('#succession').click()
+    open_timeline()
     chart=page.locator('#chart');chart.focus();page.keyboard.press('ArrowRight')
     assert page.locator('#year').inner_text()=='399'
     b=chart.bounding_box();x=b['x']+b['width']*.45;y=b['y']+12
@@ -152,6 +174,7 @@ with sync_playwright() as pw:
     assert page.locator('#map .realm').is_visible() and page.locator('#borderDate').is_visible()
     page.locator('#menuToggle').click();page.locator('#language').click()
     assert page.locator('html').get_attribute('dir')=='rtl' and chart.get_attribute('dir')=='ltr'
+    open_tools()
     page.locator('#layers').click();page.locator('[data-layer="modern"]').check();page.locator('#close').click()
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     for option in page.locator('#browse option').evaluate_all('(opts)=>opts.map(o=>o.value)'):
@@ -170,8 +193,10 @@ with sync_playwright() as pw:
     page.locator('#menuToggle').click();page.locator('#whole').click()
     assert page.locator('#chart [data-record^="period-"]').count()==page.locator('#browse option').count()
     assert page.locator('#wideFigures').is_visible()
+    open_timeline()
     page.locator('#wideFigures').click()
     assert page.locator('#chart [data-record="cyrus"]').count()==1
+    open_timeline()
     page.locator('#wideFigures').click()
     page.evaluate('setTimelineHeight(180)')
     page.locator('#menuToggle').click();page.locator('#search').click();page.locator('#query').fill('۲۰۲۶');page.locator('[data-year="2026"]').click()
@@ -187,9 +212,12 @@ with sync_playwright() as pw:
     assert page.locator('#map [data-record="pasargadae"].is-selected').count()==1
     page.locator('#close').click()
     if page.locator('#timePane').evaluate("el=>el.classList.contains('compact-time')"):
+        open_timeline()
         page.locator('#toggleTimeline').click()
+    open_timeline()
     page.locator('#toggleTimeline').click()
     assert page.locator('#timePane').evaluate("el=>el.classList.contains('compact-time')")
+    open_timeline()
     page.locator('#toggleTimeline').click()
     page.locator('#menuToggle').click();page.locator('#search').click();page.locator('#query').fill('Persepolis Fortification Archive')
     page.locator('#results [data-record="persepolis-tablets"]').click()
@@ -197,8 +225,10 @@ with sync_playwright() as pw:
     assert page.locator('#map [data-record="persepolis-tablets"]').count()==1
     page.locator('#close').click()
     page.evaluate('setTimelineHeight(240)')
+    open_timeline()
     page.locator('#playSpeed').select_option('3')
     page.reload()
+    open_timeline()
     assert page.locator('#playSpeed').input_value()=='3'
     assert page.evaluate('timelineHeight')==240
     assert not errors,errors

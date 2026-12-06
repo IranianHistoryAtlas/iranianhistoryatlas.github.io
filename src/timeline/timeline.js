@@ -62,10 +62,10 @@ function changePlaybackSpeed(value){
 }
 function timelineMaxHeight(){
  const atlas=$('atlas').getBoundingClientRect(),hud=$('hud').getBoundingClientRect();
- const mobile=matchMedia('(max-width:800px)').matches;
+ const mobile=mobileLayout.matches;
  const controls=$('timePane').querySelector('.toolshelf').offsetHeight;
  const footer=$('timePane').querySelector('.timelinefoot').offsetHeight;
- return Math.max(95,Math.floor(atlas.bottom-hud.bottom-controls-footer-$('timelineResize').parentElement.offsetHeight-(mobile?230:205)));
+ return Math.max(95,Math.floor(atlas.bottom-hud.bottom-controls-footer-$('timelineResize').parentElement.offsetHeight-(mobile?165:205)));
 }
 function syncTimelineHeight(){
  const max=timelineMaxHeight(),actual=Math.round(clamp(timelineHeight,95,max)),style=document.documentElement.style;
@@ -131,7 +131,7 @@ $('wideFigures').onclick=()=>{showWideFigures=!showWideFigures;renderTimeline();
 $('playSpeed').onchange=e=>changePlaybackSpeed(e.target.value);
 
 function renderTimeline(){
- const w=$('chart').clientWidth,origin=ordinal(year)-span/2,left=historical(Math.floor(origin)),right=historical(Math.ceil(origin+span)),x=n=>(ordinal(n)-origin)*w/span;
+ const w=Math.max(1,$('chart').clientWidth),origin=ordinal(year)-span/2,left=historical(Math.floor(origin)),right=historical(Math.ceil(origin+span)),x=n=>(ordinal(n)-origin)*w/span;
  const filtered=events.filter(e=>(category==='all'||category===e.category)&&inside(e.year,[left,right]));
  const rows=[],entry=new Map(),family=branchRoot?familyMembers(branchRoot):null;
  const candidates=[];

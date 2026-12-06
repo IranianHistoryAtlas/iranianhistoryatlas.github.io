@@ -70,11 +70,38 @@ function boundsForFit(ref,compareRef){
 function enableAutoFit(){autoFit=true;view.zoom=1}
 function toggleAutoFit(){if(autoFit){autoFit=false;manualSignature=currentFitSignature();}else enableAutoFit();renderMap()}
 function currentFitSignature(){return [nearestTerritorialMap(year)?.id||currentPeriod()?.id,preferredPeriod||'',comparisonYear??''].join('|')}
-function mapFrame(){
+function fitUnit(bounds,width,height){
+ const padX=mobileLayout.matches?Math.min(18,width*.055):Math.min(45,width*.12);
+ const padY=mobileLayout.matches?Math.min(24,height*.09):Math.min(32,height*.14);
+ return Math.max((bounds[2]-bounds[0])/Math.max(45,width-2*padX),(bounds[3]-bounds[1])/Math.max(40,height-2*padY));
+}
+function mapFrame(bounds){
  const map=$('map'),w=Math.max(1,map.clientWidth),h=Math.max(1,map.clientHeight);
  const box=map.getBoundingClientRect(),hud=$('hud').getBoundingClientRect(),timeline=$('timePane').getBoundingClientRect(),context=$('contextPane').getBoundingClientRect();
- const compact=matchMedia('(max-width:800px)').matches,inspector=$('modal'),dockOpen=inspector.open&&inspector.classList.contains('record-dock'),dock=dockOpen?inspector.getBoundingClientRect():context;
+ const compact=mobileLayout.matches,inspector=$('modal'),dockOpen=inspector.open&&inspector.classList.contains('record-dock'),dock=dockOpen?inspector.getBoundingClientRect():context;
  const rightDock=lang!=='fa',margin=18;
+ if(compact){
+  // Temporary panels overlay the map; only the permanent header, shortcut rail and chronology reserve camera space.
+  const rail=$('mobileRail').getBoundingClientRect();
+  const bottom=clamp(timeline.top-box.top-10,Math.min(70,h-8),h-8);
+  let left=12,right=w-12,top=clamp(hud.bottom-box.top+42,0,Math.max(0,bottom-55));
+  const railBottom=rail.bottom-box.top+8;
+  // Retain a centred, full-width fit when the actual territory already clears the shortcut rail.
+  // Otherwise compare two unobstructed rectangles and use the one giving the larger map.
+  const railEdge=rightDock?rail.left-box.left-5:rail.right-box.left+5;
+  const fullW=right-left,fullH=bottom-top,fullUnit=fitUnit(bounds,fullW,fullH);
+  const halfW=(bounds[2]-bounds[0])/2/fullUnit,halfH=(bounds[3]-bounds[1])/2/fullUnit;
+  const centreX=(left+right)/2,centreY=(top+bottom)/2;
+  const clearsRail=centreY-halfH>=railBottom||(rightDock?centreX+halfW<=railEdge:centreX-halfW>=railEdge);
+  if(!clearsRail){
+   const belowTop=Math.max(top,railBottom),sideLeft=rightDock?left:Math.max(left,railEdge),sideRight=rightDock?Math.min(right,railEdge):right;
+   const belowUnit=bottom-belowTop>=55?fitUnit(bounds,fullW,bottom-belowTop):Infinity;
+   const sideUnit=sideRight-sideLeft>=120?fitUnit(bounds,sideRight-sideLeft,fullH):Infinity;
+   if(belowUnit<=sideUnit&&Number.isFinite(belowUnit))top=belowTop;
+   else if(Number.isFinite(sideUnit)){left=sideLeft;right=sideRight}
+  }
+  return {w,h,left,right,top,bottom,cx:(left+right)/2,cy:(top+bottom)/2,safeW:Math.max(100,right-left),safeH:Math.max(55,bottom-top)};
+ }
  let left=margin,right=w-margin;
  if(!compact){if(rightDock)right=Math.min(right,dock.left-box.left-15);else left=Math.max(left,dock.right-box.left+15)}
  if(right-left<120){left=margin;right=w-margin}
@@ -97,27 +124,44 @@ function declutterLabels(map,unit,frame){
   if(collides&&!el.closest('.is-selected'))el.setAttribute('visibility','hidden');
   else placed.push(a);
  }
+ // City names are already decluttered. On phones, move realm labels a short distance
+ // rather than printing them over a city; preserve the political name if no clear
+ // position is available.
+ if(mobileLayout.matches){
+  const offsets=[[0,0],[0,-16],[0,16],[0,-28],[0,28],[-12,-16],[12,-16],[-12,16],[12,16]];
+  for(const el of labels.filter(el=>el.classList.contains('realm'))){
+   let box;try{box=el.getBBox()}catch{continue}
+   const a=[(box.x-vb.x)/unit,(box.y-vb.y)/unit,(box.x+box.width-vb.x)/unit,(box.y+box.height-vb.y)/unit];
+   if(a[2]<0||a[0]>frame.w||a[3]<0||a[1]>frame.h)continue;
+   const candidates=offsets.map(([dx,dy])=>({dx,dy,b:[a[0]+dx,a[1]+dy,a[2]+dx,a[3]+dy]}));
+   const score=b=>placed.reduce((sum,p)=>sum+Math.max(0,Math.min(b[2]+2,p[2]+2)-Math.max(b[0]-2,p[0]-2))*Math.max(0,Math.min(b[3]+2,p[3]+2)-Math.max(b[1]-2,p[1]-2)),0);
+   const usable=candidates.filter(({b})=>b[0]>=2&&b[2]<=frame.w-2&&b[1]>=frame.top&&b[3]<=frame.bottom);
+   const best=(usable.length?usable:candidates.slice(0,1)).map(v=>({...v,score:score(v.b)})).sort((a,b)=>a.score-b.score)[0];
+   if(best.dx)el.setAttribute('x',String(+el.getAttribute('x')+best.dx*unit));
+   if(best.dy)el.setAttribute('y',String(+el.getAttribute('y')+best.dy*unit));
+   placed.push(best.b);
+  }
+ }
 }
 function renderMap(){
- const map=$('map'),frame=mapFrame(),{w,h,cx,cy,safeW,safeH}=frame;
+ const map=$('map');
  const reference=layers.borders?nearestTerritorialMap(year):null;
  const compareRef=comparisonYear!==null&&layers.borders?territorialMaps.find(s=>s.year===comparisonYear):null;
  const sig=currentFitSignature();
  // Manual exploration remains fixed within the current reconstruction; crossing a
  // reconstruction or explicitly selecting a period resumes automatic fitting.
  if(!autoFit&&manualSignature!==sig)enableAutoFit();
- const b=boundsForFit(reference,compareRef);
+ const b=boundsForFit(reference,compareRef),frame=mapFrame(b),{w,h,cx,cy,safeW,safeH}=frame;
  if(autoFit){
    view.x=(b[0]+b[2])/2;view.y=(b[1]+b[3])/2;
-   const padX=Math.min(45,safeW*.12),padY=Math.min(32,safeH*.14);
-   view.unit=Math.max((b[2]-b[0])/Math.max(45,safeW-2*padX),(b[3]-b[1])/Math.max(40,safeH-2*padY));
+   view.unit=fitUnit(b,safeW,safeH);
    view.zoom=1;
  }
  const unit=Math.max(.12,view.unit/view.zoom),vw=w*unit,vh=h*unit;
  lastFrame={...frame,unit,bounds:b};
  map.style.setProperty('--city-label',Math.max(8,unit*11.5)+'px');
  map.style.setProperty('--water-label',Math.max(8,unit*11)+'px');
- map.style.setProperty('--realm-label',Math.max(10,unit*13)+'px');
+ map.style.setProperty('--realm-label',Math.max(10,unit*(mobileLayout.matches?12:13))+'px');
  map.style.setProperty('--thematic-label',Math.max(8,unit*10.5)+'px');
  map.setAttribute('viewBox',[view.x-cx*unit,view.y-cy*unit,vw,vh].join(' '));
  map.setAttribute('aria-label',tr('Historical map, ','نقشهٔ تاریخی، ')+date(year));

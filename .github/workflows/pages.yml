@@ -16,7 +16,17 @@ jobs:
       - run: pip install playwright==1.56.0
       - name: Test with the runner’s installed Chrome
         run: CHROMIUM="$(command -v google-chrome)" python tests/browser.py
+      - name: Test mobile floating panels and compact map workspace
+        if: ${{ !cancelled() }}
+        run: CHROMIUM="$(command -v google-chrome)" python tests/mobile.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-preview
+          path: mobile-preview
+          if-no-files-found: ignore
       - name: Test hosted PWA, home reset and offline launch
+        if: ${{ !cancelled() }}
         run: CHROMIUM="$(command -v google-chrome)" python tests/pwa.py
       - uses: actions/upload-pages-artifact@v3
         with:
