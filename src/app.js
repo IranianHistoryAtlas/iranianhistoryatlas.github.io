@@ -43,7 +43,7 @@ function render(){
  $('lineLegend').textContent=(mode==='gene'?tr('━ Parent–child   ··· Marriage','━ والد و فرزند   ··· ازدواج'):tr('⇢ Political successor','⇢ جانشین سیاسی'))+tr('   |   Thick bar: reign   ·   Thin: lifespan   ·   ◆ Event','   |   ضخیم: پادشاهی   ·   نازک: طول عمر   ·   ◆ رویداد');
  renderMap();renderTimeline();
 }
-function show(heading,html,dock=false){stop();panel=heading;const dialog=$('modal');if(dialog.open&&dialog.classList.contains('record-dock')!==dock)dialog.close();dialog.classList.toggle('record-dock',dock);$('dialogKind').textContent=heading;$('body').innerHTML=html;if(!dialog.open){if(dock)dialog.show();else dialog.showModal()}$('play').textContent=tr('▷ Play','▷ پخش');if(dock)scheduleWorkspace()}
+function show(heading,html,dock=false){stop();panel=heading;const dialog=$('modal');if(dialog.open&&dialog.classList.contains('record-dock')!==dock)dialog.close();dialog.classList.toggle('record-dock',dock);$('dialogKind').textContent=heading;$('body').innerHTML=html;if(!dialog.open){if(dock)dialog.show();else dialog.showModal()}$('play').textContent=tr('▷ Play','▷ پخش');if(dock){if(matchMedia('(max-width:800px)').matches)$('timePane').classList.add('compact-time');scheduleWorkspace()}}
 function refs(ids){return '<ul>'+ids.map(k=>'<li><a target="_blank" rel="noopener" href="'+sources[k][1]+'">'+sources[k][0]+'</a></li>').join('')+'</ul>'}
 function openRecord(id,jump=true){
  const r=byId[id];if(!r)return;
@@ -77,7 +77,7 @@ function openRecord(id,jump=true){
  if(r.coord)html+='<p dir="ltr">'+r.coord[1]+'° N · '+r.coord[0]+'° E</p>';
  if(r.precision)html+='<p class="evidence-note">'+tr('Geographic precision: ','دقت جغرافیایی: ')+local(({schematic:['schematic connector, not surveyed','پیوند نموداری، نه مسیر نقشه‌برداری‌شده'],regional:['regional locator, no territorial claim','نشانگر منطقه‌ای، بدون ادعای مرزی']})[r.precision]||[r.precision,r.precision])+'</p>';
  if(r.start!==undefined&&!periods.includes(r))html+='<p>'+tr('Display interval','بازهٔ نمایش')+' · '+date(r.start)+' – '+date(r.end??LAST)+'</p>';
- for(const k of [...new Set([...(r.links||[]),...(r.places||[]),...people.filter(p=>p.places?.includes(id)).map(p=>p.id)])])html+=button(k,local(byId[k].name));
+ for(const k of [...new Set([...(r.links||[]),...(r.places||[]),...themes.filter(t=>t.links?.includes(id)).map(t=>t.id),...people.filter(p=>p.places?.includes(id)).map(p=>p.id)])])html+=button(k,local(byId[k].name));
  for(const e of relationships.filter(e=>e.a===id||e.b===id)){const first=e.a===id,other=byId[first?e.b:e.a],label=e.kind==='parent'?(first?tr('Child','فرزند'):tr('Parent','والد')):e.kind==='succession'?(first?tr('Successor','جانشین'):tr('Predecessor','پیشین')):local(names.marriage);
  html+=button(other.id,label+' · '+local(other.name))}
  for(const linked of [...(r.people||[]),...(r.place?[r.place]:[]),...events.filter(e=>e.place===id||e.people.includes(id)).map(e=>e.id)])html+=button(linked,local(byId[linked].name));
@@ -114,7 +114,7 @@ function searchPanel(){
  $('query').oninput=update;for(const id of ['searchType','searchPeriod','searchRegion'])$(id).onchange=update;update();$('query').focus();
 }
 function layerPanel(){
- const labels={periods:['Period and dynasty bands','نوار دوره‌ها و دودمان‌ها'],figures:['People and reigns','چهره‌ها و فرمانروایان'],kin:['Relationship lines','خطوط پیوند'],cities:['Cities and royal centers','شهرها و مراکز شاهی'],borders:['Dated political territories','قلمروهای سیاسی تاریخ‌دار'],modern:['Modern reference borders','مرزهای امروزی'],relief:['Shaded relief','ناهمواری‌ها'],events:['Event markers','نشان‌های رویداد'],life:['Lifespans','طول عمر'],archaeology:['Archaeological sites','محوطه‌های باستان‌شناسی'],heritage:['Monuments & heritage','یادمان‌ها و میراث'],route:['Schematic trade / communication routes','راه‌های نموداری تجارت و ارتباط'],admin:['Administrative reference points','نقاط مرجع اداری'],regional:['Regional political presence (not borders)','حضور سیاسی منطقه‌ای (نه مرز)'],battle:['Approximate battle regions','مناطق تقریبی نبرد'],hydrology:['Rivers and lakes','رودها و دریاچه‌ها']};
+ const labels={periods:['Period and dynasty bands','نوار دوره‌ها و دودمان‌ها'],figures:['People and reigns','چهره‌ها و فرمانروایان'],kin:['Relationship lines','خطوط پیوند'],cities:['Cities and royal centers','شهرها و مراکز شاهی'],borders:['Dated political territories','قلمروهای سیاسی تاریخ‌دار'],modern:['Modern reference borders','مرزهای امروزی'],relief:['Shaded relief','ناهمواری‌ها'],events:['Event markers','نشان‌های رویداد'],life:['Lifespans','طول عمر'],archaeology:['Archaeological sites','محوطه‌های باستان‌شناسی'],heritage:['Monuments & heritage','یادمان‌ها و میراث'],route:['Schematic trade / communication routes','راه‌های نموداری تجارت و ارتباط'],admin:['Administrative reference points','نقاط مرجع اداری'],regional:['Regional political presence (not borders)','حضور سیاسی منطقه‌ای (نه مرز)'],battle:['Approximate battle regions','مناطق تقریبی نبرد'],hydrology:['Rivers and lakes','رودها و دریاچه‌ها'],migration:['Schematic historical migrations','مهاجرت‌های تاریخی نموداری'],campaign:['Schematic historical campaigns','لشکرکشی‌های تاریخی نموداری'],evidence:['Objects, inscriptions and archives','اشیا، کتیبه‌ها و بایگانی‌ها']};
  show(tr('Atlas layers','لایه‌های اطلس'),Object.entries(labels).map(([k,v])=>'<label><input type="checkbox" data-layer="'+k+'" '+(layers[k]?'checked':'')+'> '+local(v)+'</label>').join('')+'<hr><label>'+tr('Timeline height','ارتفاع گاه‌شمار')+' <input id="size" type="range" min="95" max="320" value="'+Number(pref('timeline-height','180'))+'"></label>');
  $('size').oninput=e=>{document.documentElement.style.setProperty('--timeline-limit',e.target.value+'px');remember('timeline-height',e.target.value)};
 }
@@ -149,7 +149,7 @@ $('compare').onclick=comparisonPanel;
 $('toggleTimeline').onclick=()=>{$('timePane').classList.toggle('compact-time');render();scheduleWorkspace()};
 $('search').onclick=searchPanel;$('sources').onclick=notes;$('layers').onclick=layerPanel;
 $('close').onclick=()=>$('modal').close();
-$('modal').addEventListener('close',()=>{if(!$('modal').open&&$('modal').classList.contains('record-dock')){$('modal').classList.remove('record-dock');scheduleWorkspace()}});
+$('modal').addEventListener('close',()=>{if(!$('modal').open&&$('modal').classList.contains('record-dock')){$('modal').classList.remove('record-dock');render();scheduleWorkspace()}});
 $('language').onclick=()=>{lang=lang==='fa'?'en':'fa';remember('language',lang);render()};
 $('theme').onclick=()=>{remember('dark',document.documentElement.toggleAttribute('data-dark'))};
 $('gene').onclick=()=>{mode='gene';render()};$('succession').onclick=()=>{mode='succession';render()};
