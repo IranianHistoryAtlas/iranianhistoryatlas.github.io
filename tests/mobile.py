@@ -40,6 +40,16 @@ with sync_playwright() as pw:
             }""")
         page.wait_for_function("() => {const m=document.querySelector('#map');return m.dataset.safeFrame && +m.dataset.safeFrame.split(',')[3]>innerHeight/2}")
         assert checkfit(), (width,height,'initial')
+        if width==390:
+            assert page.evaluate("""() => {
+                const realm=[...document.querySelectorAll('#map .realm')].find(x=>x.textContent==='Achaemenid Empire');
+                const city=[...document.querySelectorAll('#map .mapname')].find(x=>x.textContent==='Ecbatana');
+                if(!realm||!city)return false;
+                if(city.getAttribute('visibility')==='hidden')return true;
+                const a=realm.getBoundingClientRect(),b=city.getBoundingClientRect();
+                return a.right<=b.left || b.right<=a.left || a.bottom<=b.top || b.bottom<=a.top;
+            }"""), 'realm and city labels overlap'
+
         before=page.locator('#map').get_attribute('viewBox')
         page.locator('#mobileContext').tap()
         assert page.locator('#contextPane').is_visible()
