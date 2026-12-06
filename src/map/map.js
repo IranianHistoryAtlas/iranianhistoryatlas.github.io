@@ -22,11 +22,21 @@ function nearestTerritorialMap(selectedYear){
  return nearest;
 }
 function renderMap(){
- const map=$('map'),w=map.clientWidth,h=map.clientHeight,unit=Math.min(1168/w,838/h,Math.max((w<540?605:850)/w,456/h))/view.zoom;
+ const map=$('map'),w=Math.max(1,map.clientWidth),h=Math.max(1,map.clientHeight);
+ const box=map.getBoundingClientRect(),hud=$('hud').getBoundingClientRect(),timeline=$('timePane').getBoundingClientRect(),context=$('contextPane').getBoundingClientRect();
+ const compact=matchMedia('(max-width:800px)').matches;
+ const rightDock=lang!=='fa';
+ const left=compact?10:(rightDock?15:Math.max(15,context.right-box.left+10));
+ const right=compact?w-10:(rightDock?Math.min(w-15,context.left-box.left-10):w-15);
+ const top=clamp(hud.bottom-box.top+35,0,h-80);
+ const bottom=clamp((compact?Math.min(timeline.top-38,context.top):timeline.top-38)-box.top,top+45,h);
+ const safeW=Math.max(120,right-left),safeH=Math.max(100,bottom-top);
+ const unit=Math.min(1168/safeW,838/safeH,Math.max((safeW<540?605:850)/safeW,456/safeH))/view.zoom;
  const vw=w*unit,vh=h*unit;
+ const cx=clamp((left+right)/2,0,w),cy=clamp((top+bottom)/2,0,h);
  map.style.setProperty('--city-label',Math.max(12,unit*11.5)+'px');
  map.style.setProperty('--water-label',Math.max(12,unit*10.5)+'px');
- map.setAttribute('viewBox',[view.x-vw/2,view.y-vh/2,vw,vh].join(' '));
+ map.setAttribute('viewBox',[view.x-cx*unit,view.y-cy*unit,vw,vh].join(' '));
  map.setAttribute('aria-label',tr('Historical map, ','نقشهٔ تاریخی، ')+date(year));
  const reference=layers.borders?nearestTerritorialMap(year):null;
  const realmColor=reference?byId['period-'+reference.period].color:null;
