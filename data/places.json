@@ -366,7 +366,7 @@
     "control": [
       [
         892,
-        998,
+        999,
         "saman"
       ]
     ],
@@ -425,8 +425,8 @@
     "royal": null,
     "control": [
       [
-        998,
-        1030,
+        977,
+        1150,
         "ghaz"
       ]
     ],
@@ -435,7 +435,8 @@
       "مرکز دربار غزنویان در مسیر خراسان و هند."
     ],
     "sources": [
-      "islam"
+      "islam",
+      "ghaz"
     ],
     "seats": [
       [
@@ -617,6 +618,11 @@
     "royal": null,
     "control": [
       [
+        934,
+        1062,
+        "buyid"
+      ],
+      [
         1751,
         1779,
         "zand"
@@ -627,7 +633,8 @@
       "مرکز سیاسی و ادبی فارس و مقر فرمانروایی کریم‌خان زند."
     ],
     "sources": [
-      "admin"
+      "admin",
+      "medieval"
     ],
     "seats": [
       [
@@ -698,13 +705,31 @@
     "start": 821,
     "end": 1256,
     "royal": null,
-    "control": [],
+    "control": [
+      [
+        821,
+        873,
+        "tahir"
+      ],
+      [
+        900,
+        998,
+        "saman"
+      ],
+      [
+        998,
+        1040,
+        "ghaz"
+      ]
+    ],
     "bio": [
       "An administrative and commercial center in Khurasan under several regional dynasties.",
       "مرکز اداری و بازرگانی خراسان در دورهٔ چند دودمان منطقه‌ای."
     ],
     "sources": [
-      "islam"
+      "islam",
+      "khurasanGhaz",
+      "medieval"
     ],
     "region": "east",
     "type": "city"
@@ -927,7 +952,13 @@
     "start": 1302,
     "end": 2026,
     "royal": null,
-    "control": [],
+    "control": [
+      [
+        1304,
+        1316,
+        "ilkhan"
+      ]
+    ],
     "type": "heritage",
     "bio": [
       "Ilkhanid capital and the site of Oljaytu’s mausoleum, built in 1302–1312. Display begins with the documented construction interval.",
@@ -1017,6 +1048,7 @@
     "sources": [
       "chaldiran"
     ],
-    "region": "plateau"
+    "region": "plateau",
+    "precision": "regional"
   }
 ]
