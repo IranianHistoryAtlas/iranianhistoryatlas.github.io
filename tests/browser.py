@@ -97,9 +97,16 @@ with sync_playwright() as pw:
     assert page.locator('dialog h2').inner_text()=='Pasargadae'
     assert page.locator('#map [data-record="pasargadae"].is-selected').count()==1
     page.locator('#close').click()
+    if page.locator('#timePane').evaluate("el=>el.classList.contains('compact-time')"):
+        page.locator('#toggleTimeline').click()
     page.locator('#toggleTimeline').click()
     assert page.locator('#timePane').evaluate("el=>el.classList.contains('compact-time')")
     page.locator('#toggleTimeline').click()
+    page.locator('#search').click();page.locator('#query').fill('Persepolis Fortification Archive')
+    page.locator('#results [data-record="persepolis-tablets"]').click()
+    assert page.locator('dialog h2').inner_text()=='Persepolis Fortification Archive'
+    assert page.locator('#map [data-record="persepolis-tablets"]').count()==1
+    page.locator('#close').click()
     assert not errors,errors
     page.close()
  browser.close()
