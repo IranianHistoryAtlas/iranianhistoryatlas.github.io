@@ -19,6 +19,8 @@ jobs:
       - name: Test mobile floating panels and compact map workspace
         if: ${{ !cancelled() }}
         run: CHROMIUM="$(command -v google-chrome)" python tests/mobile.py
+      - name: Review historical context layouts and capture visual evidence
+        run: CHROMIUM="$(command -v google-chrome)" python tests/visual_review.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

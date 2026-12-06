@@ -163,7 +163,7 @@ function renderTimeline(state=historicalStateAt(year,preferredPeriod)){
  }
  const contextRelations=layers.neighbors?neighborrelations.filter(r=>r.validUntil>=left&&r.validFrom<=right):[];
  const contextPolities=neighbors.filter(p=>contextRelations.some(r=>r.neighboringPolityId===p.id));
- const mainBandHeight=19*bandEnds.length,contextHeight=contextPolities.length?22+19*contextPolities.length:0;
+ const mainBandHeight=19*bandEnds.length,contextHeight=contextPolities.length?26+33*contextPolities.length:0;
  const bandHeight=mainBandHeight+contextHeight;
  const height=77+bandHeight+rows.length*32;let s='<svg height="'+height+'" viewBox="0 0 '+w+' '+height+'" aria-label="'+tr('Chronological network','شبکهٔ زمانی')+'"><defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8" fill="#946d34"/></marker></defs>';
  const step=[1,2,5,10,20,25,50,100,200,500,1000,2000,5000,10000,20000,50000].find(v=>v*w/span>53)||50000;
@@ -175,9 +175,18 @@ function renderTimeline(state=historicalStateAt(year,preferredPeriod)){
  if(contextPolities.length){
   const top=26+mainBandHeight;
   s+='<text x="5" y="'+(top+13)+'" class="tick" font-weight="bold">'+tr('Neighboring polities · documented relationships','حکومت‌های همسایه · روابط مستند')+'</text>';
-  for(const [i,p] of contextPolities.entries())for(const r of contextRelations.filter(v=>v.neighboringPolityId===p.id)){
-   const a=clamp(x(r.validFrom),0,w),b=clamp(x(r.validUntil),0,w),y=top+20+i*19,label=local(p.name),selected=selectedRecord===p.id,active=state.neighborRelationships.includes(r);
-   s+=actionable(p.id,'<rect data-neighbor-relation="'+r.id+'" x="'+a+'" y="'+y+'" width="'+Math.max(1,b-a)+'" height="15" rx="3" fill="'+p.color+'" fill-opacity="'+(active?1:.58)+'" stroke="'+(selected?'var(--ink)':p.color)+'" stroke-width="'+(selected?2:1)+'" stroke-dasharray="3 2"><title>'+label+' · '+date(r.validFrom)+' – '+date(r.validUntil)+' · '+local(byId[r.iranianPolityId].name)+'</title></rect>'+(b-a>label.length*7+9?'<text x="'+(a+5)+'" y="'+(y+11)+'" style="font:11px sans-serif;fill:white">'+label+'</text>':''));
+  for(const [i,p] of contextPolities.entries()){
+   const intervals=contextRelations.filter(v=>v.neighboringPolityId===p.id);
+   const y=top+20+i*33,label=local(p.name),selected=selectedRecord===p.id;
+   const active=intervals.some(r=>state.neighborRelationships.includes(r));
+   // Labels have their own row: narrow or one-year intervals remain identifiable
+   // on phones and at wide zoom without changing the historical x scale.
+   const swatchX=lang==='fa'?w-11:11,labelX=lang==='fa'?w-22:22;
+   s+=actionable(p.id,'<rect x="3" y="'+y+'" width="'+Math.max(1,w-6)+'" height="17" rx="3" fill="transparent"/><circle cx="'+swatchX+'" cy="'+(y+8)+'" r="4" fill="'+p.color+'" stroke="var(--ink)" stroke-width=".6"/><text data-neighbor-label="'+p.id+'" x="'+labelX+'" y="'+(y+12)+'" text-anchor="'+(lang==='fa'?'end':'start')+'" direction="ltr" unicode-bidi="plaintext" class="neighborLaneLabel" font-weight="'+(selected||active?'650':'400')+'">'+label+'</text>');
+   for(const r of intervals){
+    const a=clamp(x(r.validFrom),0,w),b=clamp(x(r.validUntil),0,w),atYear=state.neighborRelationships.includes(r);
+    s+=actionable(p.id,'<rect data-neighbor-relation="'+r.id+'" x="'+a+'" y="'+(y+18)+'" width="'+Math.max(2,b-a)+'" height="11" rx="2" fill="'+p.color+'" fill-opacity="'+(atYear?1:.58)+'" stroke="'+(selected?'var(--ink)':p.color)+'" stroke-width="'+(selected?2:1)+'" stroke-dasharray="3 2"><title>'+label+' · '+date(r.validFrom)+' – '+date(r.validUntil)+' · '+local(byId[r.iranianPolityId].name)+'</title></rect>');
+   }
   }
  }
  const yy=r=>52+bandHeight+r.i*32;

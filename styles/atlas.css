@@ -389,3 +389,7 @@ html.resizing-timeline,html.resizing-timeline *{cursor:ns-resize!important;user-
 @media (max-width:800px) and (max-height:680px), (max-width:1000px) and (max-height:540px) and (pointer:coarse){
  #atlas #timePane:not(.mobile-timeline-closed){z-index:7}
 }
+
+/* Stage 7: contextual timeline labels remain readable even when the temporal bar is very short. */
+.neighborLaneLabel{font-family:inherit;font-size:12px;fill:var(--ink);pointer-events:none}
+.maptools button svg{display:block;margin:auto;flex:none}
