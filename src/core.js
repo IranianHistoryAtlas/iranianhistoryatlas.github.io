@@ -49,7 +49,7 @@ function linkedPlaces(id){const r=byId[id];if(!r)return [];const links=[...(r.pl
 // dated reconstructions: reject an entire incompatible snapshot, never splice polygons.
 const realmPeriods={'Achaemenid Empire':'acha','Elam':'elam','Empire of Alexander':'mac','Seleucid Kingdom':'seleucid','Parthia':'arsacid','Parthian Empire':'arsacid','Sasanian Empire':'sasanian','Umayyad Caliphate':'umayyad','Abbasid Caliphate':'abbasid','Samanid Empire':'saman','Saffarids':'saffar','Buyid Emirate':'buyid','Buwayhid Emirates':'buyid','Ghaznavid Emirate':'ghaz','Seljuk Empire':'seljuk','Khwarazmian dynasty':'khwar','Ilkhanate':'ilkhan','Timurid Empire':'timur','Timurid Emirates':'timur','Emirate of the White Sheep Turks':'aq','Safavid Empire':'safavid'};
 const neighborByMapName=new Map(neighbors.flatMap(p=>p.mapNames.map(name=>[name,p])));
-const datedMaps=DATA.snapshots.filter(s=>GEO[s.geometry]?.features?.length).sort((a,b)=>a.year-b.year);
+const datedMaps=DATA.snapshots.filter(s=>!s.excluded&&GEO[s.geometry]?.features?.length).sort((a,b)=>a.year-b.year);
 const mapPeriodIds=new Map(datedMaps.map(s=>[s.id,[...new Set([
  'period-'+s.period,
  ...GEO[s.geometry].features.map(f=>realmPeriods[f.properties.NAME]).filter(Boolean).map(id=>'period-'+id)

@@ -1,0 +1,1026 @@
+{
+  "scope": "All wide geographic snapshots: source metadata and political feature names, not comprehensive historical polygon validation.",
+  "snapshots": [
+    {
+      "id": "realm-bc2000",
+      "referenceYear": -2000,
+      "period": "elam",
+      "valid": [
+        -2700,
+        -701
+      ],
+      "featureNames": [
+        "Elam"
+      ],
+      "geographicSource": {
+        "file": "world_bc2000.geojson",
+        "blob": "2371095bd723c90ec19301cf82eac9ff2c07453a",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "elam-bc1500",
+      "referenceYear": -1500,
+      "period": "elam",
+      "valid": [
+        -1550,
+        -1200
+      ],
+      "featureNames": [
+        "Egypt",
+        "Elam",
+        "Assyria",
+        "Babylonia",
+        "Hittites"
+      ],
+      "geographicSource": {
+        "file": "world_bc1500.geojson",
+        "blob": "89bd098b3c5fd48c70031e97c05a8ea82824d476",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "restricted",
+      "reviewSources": [
+        "egyptNew",
+        "hittiteHistory"
+      ],
+      "reviewNote": [
+        "Egypt and Hittites are contemporaneous regional context, not verified direct neighbors. The combined source snapshot is limited to the approximate overlap of New Kingdom Egypt and Hittite power.",
+        "مصر و هیتی‌ها زمینهٔ منطقه‌ای هم‌زمان‌اند، نه همسایگان مستقیم تأییدشده. بازسازی به هم‌زمانی تقریبی مصر پادشاهی نو و قدرت هیتی محدود شد."
+      ]
+    },
+    {
+      "id": "realm-bc1000",
+      "referenceYear": -1000,
+      "period": "elam",
+      "valid": [
+        -2700,
+        -551
+      ],
+      "featureNames": [
+        "Elam"
+      ],
+      "geographicSource": {
+        "file": "world_bc1000.geojson",
+        "blob": "92bd5242fce7bb973cfcb2e75003ba19b650f673",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "realm-bc700",
+      "referenceYear": -700,
+      "period": "elam",
+      "valid": [
+        -700,
+        -551
+      ],
+      "featureNames": [
+        "Elam"
+      ],
+      "geographicSource": {
+        "file": "world_bc700.geojson",
+        "blob": "d6303f72176ec21cc7762c536225bf5da3cb2612",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "achaemenid-500",
+      "referenceYear": -500,
+      "period": "acha",
+      "valid": [
+        -550,
+        -330
+      ],
+      "featureNames": [
+        "Greek city-states",
+        "Saba",
+        "Achaemenid Empire",
+        "Meroe",
+        "Magadha"
+      ],
+      "geographicSource": {
+        "file": "world_bc500.geojson",
+        "blob": "2b60d392c22f25cc006ba6b73770dbaf9f915e97",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "achaemenid-400",
+      "referenceYear": -400,
+      "period": "acha",
+      "valid": [
+        -550,
+        -330
+      ],
+      "featureNames": [
+        "Achaemenid Empire",
+        "Kush",
+        "Scythians",
+        "Magadha",
+        "Greek city-states"
+      ],
+      "geographicSource": {
+        "file": "world_bc400.geojson",
+        "blob": "7605f63fab39dd0f8c1f8e2c8a93886ff34a9fd9",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "realm-bc323",
+      "referenceYear": -323,
+      "period": "mac",
+      "valid": [
+        -329,
+        -312
+      ],
+      "featureNames": [
+        "Empire of Alexander"
+      ],
+      "geographicSource": {
+        "file": "world_bc323.geojson",
+        "blob": "2f0474308fb3ce3a0f6cef89653c941876bdb43d",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "realm-bc300",
+      "referenceYear": -300,
+      "period": "seleucid",
+      "valid": [
+        -312,
+        -64
+      ],
+      "featureNames": [
+        "Seleucid Kingdom"
+      ],
+      "geographicSource": {
+        "file": "world_bc300.geojson",
+        "blob": "a6a93c3fc5bbca208c9e80c26e0dbfd562ee91be",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "realm-bc200",
+      "referenceYear": -200,
+      "period": "seleucid",
+      "valid": [
+        -247,
+        -64
+      ],
+      "featureNames": [
+        "Parthia",
+        "Seleucid Kingdom"
+      ],
+      "geographicSource": {
+        "file": "world_bc200.geojson",
+        "blob": "c0b624c4df0b74fac50c1736e65f8c41666846df",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "realm-bc100",
+      "referenceYear": -100,
+      "period": "arsacid",
+      "valid": [
+        -247,
+        224
+      ],
+      "featureNames": [
+        "Parthia",
+        "Seleucid Kingdom"
+      ],
+      "geographicSource": {
+        "file": "world_bc100.geojson",
+        "blob": "74cc5b5c4a1412b3ceb5179b8c3875ed2035e5e7",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "realm-bc1",
+      "referenceYear": -1,
+      "period": "arsacid",
+      "valid": [
+        -247,
+        224
+      ],
+      "featureNames": [
+        "Parthian Empire"
+      ],
+      "geographicSource": {
+        "file": "world_bc1.geojson",
+        "blob": "fb014dbd41d0a86f73de57efdbbe9952341653d4",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "realm-100",
+      "referenceYear": 100,
+      "period": "arsacid",
+      "valid": [
+        -247,
+        224
+      ],
+      "featureNames": [
+        "Parthian Empire"
+      ],
+      "geographicSource": {
+        "file": "world_100.geojson",
+        "blob": "64bc1d9800e25c707382d00aaea48215d195367f",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "realm-200",
+      "referenceYear": 200,
+      "period": "arsacid",
+      "valid": [
+        -247,
+        224
+      ],
+      "featureNames": [
+        "Parthian Empire"
+      ],
+      "geographicSource": {
+        "file": "world_200.geojson",
+        "blob": "8a2fe3fee3524d776c4ea235215f9449264ee540",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "sasanian-400",
+      "referenceYear": 400,
+      "period": "sasanian",
+      "valid": [
+        225,
+        651
+      ],
+      "featureNames": [
+        "Persia"
+      ],
+      "geographicSource": {
+        "file": "world_400.geojson",
+        "blob": "f1ee4b8a7b7327a39e70f919b146471bc473ef04",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "realm-500",
+      "referenceYear": 500,
+      "period": "sasanian",
+      "valid": [
+        225,
+        651
+      ],
+      "featureNames": [
+        "Sasanian Empire"
+      ],
+      "geographicSource": {
+        "file": "world_500.geojson",
+        "blob": "9583a0c3fbbb5454664f5a05814b5d7866fc8282",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "realm-600",
+      "referenceYear": 600,
+      "period": "sasanian",
+      "valid": [
+        225,
+        651
+      ],
+      "featureNames": [
+        "Sasanian Empire"
+      ],
+      "geographicSource": {
+        "file": "world_600.geojson",
+        "blob": "a677b61865c3888b6c136eb2c96f5a3fe0738695",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "realm-700",
+      "referenceYear": 700,
+      "period": "umayyad",
+      "valid": [
+        661,
+        750
+      ],
+      "featureNames": [
+        "Umayyad Caliphate"
+      ],
+      "geographicSource": {
+        "file": "world_700.geojson",
+        "blob": "7a061dc13aa9ea6dc2f0a47fe225c624b2b42029",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "realm-800",
+      "referenceYear": 800,
+      "period": "abbasid",
+      "valid": [
+        750,
+        1258
+      ],
+      "featureNames": [
+        "Abbasid Caliphate"
+      ],
+      "geographicSource": {
+        "file": "world_800.geojson",
+        "blob": "3bc0394a066bae9b39e0c8ca0dc5ec15d422d179",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "realm-900",
+      "referenceYear": 900,
+      "period": "saman",
+      "valid": [
+        821,
+        999
+      ],
+      "featureNames": [
+        "Abbasid Caliphate",
+        "Samanid Empire",
+        "Saffarids"
+      ],
+      "geographicSource": {
+        "file": "world_900.geojson",
+        "blob": "7278850058019e30979e6cb3374c8eb191eeb71c",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "realm-1000",
+      "referenceYear": 1000,
+      "period": "buyid",
+      "valid": [
+        934,
+        1062
+      ],
+      "featureNames": [
+        "Buyid Emirate",
+        "Ghaznavid Emirate",
+        "Buwayhid Emirates"
+      ],
+      "geographicSource": {
+        "file": "world_1000.geojson",
+        "blob": "c0cd99f28d0b490a7147c391f2d2ac72c0434015",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "realm-1100",
+      "referenceYear": 1100,
+      "period": "seljuk",
+      "valid": [
+        1037,
+        1194
+      ],
+      "featureNames": [
+        "Ghaznavid Emirate",
+        "Seljuk Empire"
+      ],
+      "geographicSource": {
+        "file": "world_1100.geojson",
+        "blob": "91bf7f8ccf391a3c7cdbfc903df26601f7c5771b",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "realm-1200",
+      "referenceYear": 1200,
+      "period": "khwar",
+      "valid": [
+        1077,
+        1231
+      ],
+      "featureNames": [
+        "Khwarazmian dynasty"
+      ],
+      "geographicSource": {
+        "file": "world_1200.geojson",
+        "blob": "bc10a1689d3de3a84ea88ccedf5a7bbc066431b0",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "realm-1279",
+      "referenceYear": 1279,
+      "period": "ilkhan",
+      "valid": [
+        1256,
+        1335
+      ],
+      "featureNames": [
+        "Ilkhanate"
+      ],
+      "geographicSource": {
+        "file": "world_1279.geojson",
+        "blob": "a2d1bcc0ca4c487adf1cfdf34bfb5ccac10509a4",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "realm-1300",
+      "referenceYear": 1300,
+      "period": "ilkhan",
+      "valid": [
+        1256,
+        1335
+      ],
+      "featureNames": [
+        "Ilkhanate"
+      ],
+      "geographicSource": {
+        "file": "world_1300.geojson",
+        "blob": "a6cce36670aa365898624546a1a9879ec9aa51fd",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "realm-1400",
+      "referenceYear": 1400,
+      "period": "timur",
+      "valid": [
+        1370,
+        1507
+      ],
+      "featureNames": [
+        "Timurid Empire"
+      ],
+      "geographicSource": {
+        "file": "world_1400.geojson",
+        "blob": "290b30d8a1d4936ea94f61583fb52559e057d50a",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "aq-1492",
+      "referenceYear": 1492,
+      "period": "aq",
+      "valid": [
+        1469,
+        1508
+      ],
+      "featureNames": [
+        "Emirate of the White Sheep Turks",
+        "Timurid Emirates",
+        "Ottoman Empire"
+      ],
+      "geographicSource": {
+        "file": "world_1492.geojson",
+        "blob": "7a415ea2f68aa2f010fff3830cab76203699e6a9",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "realm-1500",
+      "referenceYear": 1500,
+      "period": "aq",
+      "valid": [
+        1469,
+        1508
+      ],
+      "featureNames": [
+        "Emirate of the White Sheep Turks",
+        "Timurid Emirates"
+      ],
+      "geographicSource": {
+        "file": "world_1500.geojson",
+        "blob": "1a2d086d5dff9134caa13bc6c7fd7e59477e711e",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "realm-1530",
+      "referenceYear": 1530,
+      "period": "safavid",
+      "valid": [
+        1501,
+        1736
+      ],
+      "featureNames": [
+        "Safavid Empire"
+      ],
+      "geographicSource": {
+        "file": "world_1530.geojson",
+        "blob": "d1ed2cbbff19324f76f70dcc62c09e18d46b4236",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "realm-1600",
+      "referenceYear": 1600,
+      "period": "safavid",
+      "valid": [
+        1501,
+        1736
+      ],
+      "featureNames": [
+        "Safavid Empire"
+      ],
+      "geographicSource": {
+        "file": "world_1600.geojson",
+        "blob": "35859fa3bc57525aadfb6f71b5d2eacd981b480e",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "safavid-1650",
+      "referenceYear": 1650,
+      "period": "safavid",
+      "valid": [
+        1501,
+        1736
+      ],
+      "featureNames": [
+        "Ottoman Empire",
+        "Safavid Empire",
+        "Mughal Empire"
+      ],
+      "geographicSource": {
+        "file": "world_1650.geojson",
+        "blob": "1e1b82be634dd2d6e9e9f970b7f20137731beb6f",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "realm-1700",
+      "referenceYear": 1700,
+      "period": "safavid",
+      "valid": [
+        1501,
+        1736
+      ],
+      "featureNames": [
+        "Safavid Empire"
+      ],
+      "geographicSource": {
+        "file": "world_1700.geojson",
+        "blob": "cd58917ae10b47b33db34f76b0493007f2630a57",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "safavid-1715",
+      "referenceYear": 1715,
+      "period": "safavid",
+      "valid": [
+        1501,
+        1736
+      ],
+      "featureNames": [
+        "Ottoman Empire",
+        "Safavid Empire",
+        "Mughal Empire"
+      ],
+      "geographicSource": {
+        "file": "world_1715.geojson",
+        "blob": "c827dd43bc7844521dfa6668c7d47011275a5745",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "withheld",
+      "reviewSources": [
+        "hotakKandahar",
+        "kandaharFrontier"
+      ],
+      "reviewNote": [
+        "Source geometry places Kandahar (65.7°E, 31.6°N) inside Safavid territory, inconsistent with the 1709 revolt. Withheld pending a verified replacement.",
+        "هندسهٔ منبع قندهار را در قلمرو صفوی نشان می‌دهد که با قیام ۱۷۰۹ ناسازگار است؛ تا بازسازی معتبر کنار گذاشته شد."
+      ]
+    },
+    {
+      "id": "realm-1783",
+      "referenceYear": 1783,
+      "period": "zand",
+      "valid": [
+        1751,
+        1794
+      ],
+      "featureNames": [
+        "Persia"
+      ],
+      "geographicSource": {
+        "file": "world_1783.geojson",
+        "blob": "3dd7336c4de7deeb8af931f07d8b72b82d6bd74d",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "realm-1800",
+      "referenceYear": 1800,
+      "period": "qajar",
+      "valid": [
+        1789,
+        1925
+      ],
+      "featureNames": [
+        "Persia"
+      ],
+      "geographicSource": {
+        "file": "world_1800.geojson",
+        "blob": "80032dea2987aa7312b12c2f9739f8945881b80a",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "qajar-1815",
+      "referenceYear": 1815,
+      "period": "qajar",
+      "valid": [
+        1789,
+        1925
+      ],
+      "featureNames": [
+        "Ottoman Empire",
+        "Afghanistan",
+        "Persia",
+        "Russian Empire"
+      ],
+      "geographicSource": {
+        "file": "world_1815.geojson",
+        "blob": "62bd557369525d0e976faa094f8c4c4c023dc18d",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "withheld",
+      "reviewSources": [
+        "russianBorder"
+      ],
+      "reviewNote": [
+        "Source geometry places Tbilisi (44.8°E, 41.7°N) inside Persia after Russian annexation of Georgia. Withheld pending a verified replacement.",
+        "هندسهٔ منبع تفلیس را پس از الحاق گرجستان به روسیه در قلمرو ایران نشان می‌دهد؛ تا بازسازی معتبر کنار گذاشته شد."
+      ]
+    },
+    {
+      "id": "realm-1900",
+      "referenceYear": 1900,
+      "period": "qajar",
+      "valid": [
+        1789,
+        1925
+      ],
+      "featureNames": [
+        "Persia"
+      ],
+      "geographicSource": {
+        "file": "world_1900.geojson",
+        "blob": "6e2ed4443c34e600a06a79114d6e14bbf7a570a4",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "realm-1930",
+      "referenceYear": 1930,
+      "period": "pahlavi",
+      "valid": [
+        1925,
+        1979
+      ],
+      "featureNames": [
+        "Iran"
+      ],
+      "geographicSource": {
+        "file": "world_1930.geojson",
+        "blob": "20ec06e55149fce5b3e4b013917ddd61baaef765",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "realm-1960",
+      "referenceYear": 1960,
+      "period": "pahlavi",
+      "valid": [
+        1925,
+        1979
+      ],
+      "featureNames": [
+        "Iran"
+      ],
+      "geographicSource": {
+        "file": "world_1960.geojson",
+        "blob": "9cf4fa389b85489ff124815c6d36112b1e1abc5a",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    },
+    {
+      "id": "realm-2010",
+      "referenceYear": 2010,
+      "period": "republic",
+      "valid": [
+        1979,
+        2026
+      ],
+      "featureNames": [
+        "Iran"
+      ],
+      "geographicSource": {
+        "file": "world_2010.geojson",
+        "blob": "641b1583925e18defd22a6c370ea5efec9bee501",
+        "frame": [
+          -25,
+          -5,
+          115,
+          75
+        ]
+      },
+      "status": "inventory-only",
+      "reviewSources": [],
+      "reviewNote": null
+    }
+  ]
+}

@@ -39,6 +39,12 @@ with sync_playwright() as pw:
         assert audit['count']==63026 and not audit['issues'], audit
         print('Historical state audit:',audit,flush=True)
     # Mandatory Safavid transition regression, desktop and narrow viewport.
+    assert page.evaluate("[-550,-539,-525,-330,1709,1715,1722,1813,1815,1828].every(n=>resolveMapReference(n)===null)")
+    assert page.evaluate("!datedMaps.some(s=>s.excluded)")
+    assert page.evaluate("historicalStateAt(1300).activeNeighboringPolities.map(p=>p.id).sort().join(',')")=='neighbor-golden-horde,neighbor-mamluk'
+    assert page.evaluate("historicalStateAt(2026).activeNeighboringPolities.map(p=>p.id).sort().join(',')")=='neighbor-afghanistan,neighbor-armenia,neighbor-azerbaijan,neighbor-iraq,neighbor-pakistan,neighbor-turkey,neighbor-turkmenistan'
+    assert page.evaluate("historicalStateAt(1980).activeNeighboringPolities.some(p=>p.id==='neighbor-ussr')")
+    assert page.evaluate("!historicalStateAt(1992).activeNeighboringPolities.some(p=>p.id==='neighbor-ussr')")
     page.evaluate("preferredPeriod=null; navigate(1643)")
     assert page.locator('#title').inner_text()=='Safavid dynasty'
     assert 'Abbas II' in page.locator('#who').text_content()
@@ -208,7 +214,7 @@ with sync_playwright() as pw:
     page.locator('#later').click()
     assert page.locator('#year').inner_text()=='499' and '500 BCE' in page.locator('#borderDate').inner_text() and page.locator('#map .realm').is_visible()
     page.locator('#earlier').click()
-    for selected,reference in [(497,500),(414,400),(550,500),(330,400),(500,500)]:
+    for selected,reference in [(497,500),(414,400),(500,500)]:
         page.locator('#editYear').click()
         page.locator('#yearInput').fill(str(selected))
         page.locator('#yearInput').press('Enter')

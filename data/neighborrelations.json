@@ -3,16 +3,17 @@
     "id": "adj-saf-ottoman",
     "iranianPolityId": "period-safavid",
     "neighboringPolityId": "neighbor-ottoman",
-    "validFrom": 1555,
+    "validFrom": 1514,
     "validUntil": 1722,
     "relationshipType": "frontier-zone",
     "sources": [
       "ottomanBorder",
-      "ottomanSafavid"
+      "ottomanSafavid",
+      "ottomanEarly"
     ],
     "notes": [
-      "The Peace of Amasya and later Zohab attest a changing western frontier. Coverage ends at the fall of Isfahan, not the formal dynastic end.",
-      "صلح آماسیه و سپس زهاب مرز غربی متغیر را مستند می‌کنند. پوشش در سقوط اصفهان پایان می‌یابد، نه پایان رسمی دودمان."
+      "The Chaldiran conflict in 1514 and the later Amasya and Zohab treaties document a changing frontier. Coverage ends with the fall of Isfahan.",
+      "نبرد چالدران در ۱۵۱۴ و پیمان‌های بعدی آماسیه و زهاب مرز متغیر را مستند می‌کنند؛ پوشش با سقوط اصفهان پایان می‌یابد."
     ],
     "confidenceLevel": "moderate"
   },
@@ -136,5 +137,513 @@
       "پوشش از پیوستن هرات در ۱۸۶۳ آغاز می‌شود و داوری‌های مرزی بعدی را در بر می‌گیرد. روابط پیشین افغانستان و قاجار هنوز فهرست نشده‌اند."
     ],
     "confidenceLevel": "moderate"
+  },
+  {
+    "id": "adj-elam-assyria-middle",
+    "iranianPolityId": "period-elam",
+    "neighboringPolityId": "neighbor-assyria",
+    "validFrom": -1244,
+    "validUntil": -1208,
+    "relationshipType": "disputed-frontier",
+    "sources": [
+      "elamHistory",
+      "chron"
+    ],
+    "notes": [
+      "Tukulti-Ninurta I's reign documents conflicts north of Elam; the interval is not a fixed boundary.",
+      "دورهٔ توکولتی‌نینورتای یکم منازعات شمال ایلام را مستند می‌کند؛ بازه مرز ثابت نیست."
+    ],
+    "confidenceLevel": "moderate"
+  },
+  {
+    "id": "adj-elam-assyria-late",
+    "iranianPolityId": "period-elam",
+    "neighboringPolityId": "neighbor-assyria",
+    "validFrom": -750,
+    "validUntil": -646,
+    "relationshipType": "disputed-frontier",
+    "sources": [
+      "elamHistory",
+      "mesopotamiaIran"
+    ],
+    "notes": [
+      "Late Elamite and Assyrian conflicts culminated in the sack of Susa in 646 BCE; dates are broad editorial coverage.",
+      "منازعات ایلام متأخر و آشور به غارت شوش در ۶۴۶ پ.م. انجامید؛ تاریخ‌ها پوشش کلی‌اند."
+    ],
+    "confidenceLevel": "moderate"
+  },
+  {
+    "id": "adj-media-assyria",
+    "iranianPolityId": "period-media",
+    "neighboringPolityId": "neighbor-assyria",
+    "validFrom": -676,
+    "validUntil": -609,
+    "relationshipType": "disputed-frontier",
+    "sources": [
+      "mesopotamiaIran",
+      "assyriaMiddle"
+    ],
+    "notes": [
+      "Assyrian texts attest Median chiefs in 676 BCE; the Assyrian state fell to Median and Babylonian attacks.",
+      "متون آشوری سران ماد را در ۶۷۶ پ.م. ثبت کرده‌اند؛ دولت آشور با حملات ماد و بابل سقوط کرد."
+    ],
+    "confidenceLevel": "moderate"
+  },
+  {
+    "id": "adj-elam-babylonia-middle",
+    "iranianPolityId": "period-elam",
+    "neighboringPolityId": "neighbor-babylonia",
+    "validFrom": -1500,
+    "validUntil": -1100,
+    "relationshipType": "frontier-zone",
+    "sources": [
+      "elamHistory",
+      "chron"
+    ],
+    "notes": [
+      "Middle Elamite rulers interacted and fought with Babylonia across the Mesopotamian frontier.",
+      "فرمانروایان ایلام میانه با بابل در مرز میان‌رودان تعامل و جنگ داشتند."
+    ],
+    "confidenceLevel": "moderate"
+  },
+  {
+    "id": "adj-elam-babylonia-late",
+    "iranianPolityId": "period-elam",
+    "neighboringPolityId": "neighbor-babylonia",
+    "validFrom": -750,
+    "validUntil": -646,
+    "relationshipType": "frontier-zone",
+    "sources": [
+      "elamHistory",
+      "babyloniaHistory"
+    ],
+    "notes": [
+      "Late Elamite involvement in Babylonian–Assyrian conflicts is documented; not continuous independent Babylonian control.",
+      "نقش ایلام متأخر در منازعات بابل و آشور مستند است؛ نه کنترل مستقل و پیوستهٔ بابل."
+    ],
+    "confidenceLevel": "moderate"
+  },
+  {
+    "id": "adj-seleucid-maurya",
+    "iranianPolityId": "period-seleucid",
+    "neighboringPolityId": "neighbor-maurya",
+    "validFrom": -305,
+    "validUntil": -185,
+    "relationshipType": "frontier-zone",
+    "sources": [
+      "indiaFrontier",
+      "mauryaDates"
+    ],
+    "notes": [
+      "The treaty associated with Seleucus and Chandragupta around 305 BCE records territorial cessions. The lane is a broad frontier context, not a surveyed border.",
+      "پیمان منسوب به سلوکوس و چاندراگوپتا حدود ۳۰۵ پ.م. واگذاری قلمروها را ثبت می‌کند؛ نوار زمینهٔ کلی مرزی است."
+    ],
+    "confidenceLevel": "moderate"
+  },
+  {
+    "id": "adj-arsacid-rome",
+    "iranianPolityId": "period-arsacid",
+    "neighboringPolityId": "neighbor-rome",
+    "validFrom": -53,
+    "validUntil": 224,
+    "relationshipType": "disputed-frontier",
+    "sources": [
+      "euphratesFrontier",
+      "preIslamicIran"
+    ],
+    "notes": [
+      "The Euphrates was an effective but contested Roman–Parthian frontier after Carrhae.",
+      "فرات پس از حران مرز مؤثر اما مورد منازعهٔ روم و اشکانیان بود."
+    ],
+    "confidenceLevel": "moderate"
+  },
+  {
+    "id": "adj-sasanian-rome",
+    "iranianPolityId": "period-sasanian",
+    "neighboringPolityId": "neighbor-rome",
+    "validFrom": 230,
+    "validUntil": 395,
+    "relationshipType": "disputed-frontier",
+    "sources": [
+      "chron",
+      "preIslamicIran"
+    ],
+    "notes": [
+      "Sasanian operations in Roman Upper Mesopotamia are documented from 230; frontier cities repeatedly changed hands.",
+      "عملیات ساسانی در میان‌رودان علیای روم از ۲۳۰ مستند است؛ شهرهای مرزی بارها دست به دست شدند."
+    ],
+    "confidenceLevel": "moderate"
+  },
+  {
+    "id": "adj-sasanian-byzantium",
+    "iranianPolityId": "period-sasanian",
+    "neighboringPolityId": "neighbor-byzantium",
+    "validFrom": 395,
+    "validUntil": 628,
+    "relationshipType": "disputed-frontier",
+    "sources": [
+      "preIslamicIran",
+      "romanDates"
+    ],
+    "notes": [
+      "The late antique Roman–Sasanian frontier changed during successive wars; 628 marks the last major peace settlement in this coverage.",
+      "مرز روم و ساسانیان در جنگ‌های پیاپی تغییر کرد؛ ۶۲۸ پایان آخرین جنگ بزرگ در این پوشش است."
+    ],
+    "confidenceLevel": "moderate"
+  },
+  {
+    "id": "adj-sasanian-kushan",
+    "iranianPolityId": "period-sasanian",
+    "neighboringPolityId": "neighbor-kushan",
+    "validFrom": 224,
+    "validUntil": 262,
+    "relationshipType": "disputed-frontier",
+    "sources": [
+      "kushanHistory",
+      "centralAsiaAncient"
+    ],
+    "notes": [
+      "Third-century Sasanian expansion into Kushan domains culminated in claims recorded by Shapur I; exact stages are debated.",
+      "گسترش ساسانیان در قلمرو کوشانی در سدهٔ سوم به ادعاهای ثبت‌شدهٔ شاپور یکم انجامید؛ مراحل دقیق محل بحث است."
+    ],
+    "confidenceLevel": "moderate"
+  },
+  {
+    "id": "adj-arsacid-armenia",
+    "iranianPolityId": "period-arsacid",
+    "neighboringPolityId": "neighbor-arsacid-armenia",
+    "validFrom": 66,
+    "validUntil": 224,
+    "relationshipType": "frontier-zone",
+    "sources": [
+      "armenianHistory",
+      "armenianRelations"
+    ],
+    "notes": [
+      "The Armenian Arsacids maintained dynastic ties to Parthia while competing Roman influence persisted.",
+      "اشکانیان ارمنستان پیوندهای دودمانی با اشکانیان ایران داشتند و نفوذ رقیب روم ادامه یافت."
+    ],
+    "confidenceLevel": "moderate"
+  },
+  {
+    "id": "adj-sasanian-armenia",
+    "iranianPolityId": "period-sasanian",
+    "neighboringPolityId": "neighbor-arsacid-armenia",
+    "validFrom": 224,
+    "validUntil": 428,
+    "relationshipType": "disputed-frontier",
+    "sources": [
+      "armenianHistory",
+      "armenianRelations"
+    ],
+    "notes": [
+      "Armenia was contested and divided in 387; the eastern monarchy ended in 428. Not independent throughout.",
+      "ارمنستان مورد منازعه بود و در ۳۸۷ تقسیم شد؛ پادشاهی شرقی در ۴۲۸ پایان یافت؛ در همهٔ بازه مستقل نبود."
+    ],
+    "confidenceLevel": "moderate"
+  },
+  {
+    "id": "adj-ilkhan-mamluk",
+    "iranianPolityId": "period-ilkhan",
+    "neighboringPolityId": "neighbor-mamluk",
+    "validFrom": 1260,
+    "validUntil": 1335,
+    "relationshipType": "territorial-border",
+    "sources": [
+      "hulaguFrontier",
+      "ilkhan"
+    ],
+    "notes": [
+      "The Euphrates frontier persisted through war and subsequent peace; the endpoint follows Ilkhanid dissolution.",
+      "مرز فرات در جنگ و صلح بعدی باقی ماند؛ پایان بازه با انحلال ایلخانان است."
+    ],
+    "confidenceLevel": "high"
+  },
+  {
+    "id": "adj-ilkhan-golden",
+    "iranianPolityId": "period-ilkhan",
+    "neighboringPolityId": "neighbor-golden-horde",
+    "validFrom": 1261,
+    "validUntil": 1335,
+    "relationshipType": "disputed-frontier",
+    "sources": [
+      "goldenFrontier",
+      "jochi",
+      "ilkhan"
+    ],
+    "notes": [
+      "Repeated conflicts concerned the Caucasus and Azerbaijan; 1335 marks Ilkhanid collapse.",
+      "منازعات پیاپی بر سر قفقاز و آذربایجان بود؛ ۱۳۳۵ پایان ایلخانان است."
+    ],
+    "confidenceLevel": "moderate"
+  },
+  {
+    "id": "adj-qajar-ussr",
+    "iranianPolityId": "period-qajar",
+    "neighboringPolityId": "neighbor-ussr",
+    "validFrom": 1922,
+    "validUntil": 1925,
+    "relationshipType": "territorial-border",
+    "sources": [
+      "sovietDates",
+      "russianBorder",
+      "sovietRelations"
+    ],
+    "notes": [
+      "The Soviet state inherited the northern frontier in the final Qajar years.",
+      "شوروی در سال‌های پایانی قاجار مرز شمالی را به ارث برد."
+    ],
+    "confidenceLevel": "high"
+  },
+  {
+    "id": "adj-qajar-iraq",
+    "iranianPolityId": "period-qajar",
+    "neighboringPolityId": "neighbor-iraq",
+    "validFrom": 1921,
+    "validUntil": 1925,
+    "relationshipType": "disputed-frontier",
+    "sources": [
+      "iraqBorder"
+    ],
+    "notes": [
+      "Iraq under mandate inherited the Ottoman frontier dispute.",
+      "عراق تحت قیمومت منازعهٔ مرزی عثمانی را به ارث برد."
+    ],
+    "confidenceLevel": "high"
+  },
+  {
+    "id": "adj-qajar-turkey",
+    "iranianPolityId": "period-qajar",
+    "neighboringPolityId": "neighbor-turkey",
+    "validFrom": 1923,
+    "validUntil": 1925,
+    "relationshipType": "territorial-border",
+    "sources": [
+      "turkeyBorder"
+    ],
+    "notes": [
+      "The republic inherited the late Ottoman boundary.",
+      "جمهوری ترکیه مرز اواخر عثمانی را به ارث برد."
+    ],
+    "confidenceLevel": "high"
+  },
+  {
+    "id": "adj-pahlavi-turkey",
+    "iranianPolityId": "period-pahlavi",
+    "neighboringPolityId": "neighbor-turkey",
+    "validFrom": 1925,
+    "validUntil": 1979,
+    "relationshipType": "territorial-border",
+    "sources": [
+      "turkeyBorder"
+    ],
+    "notes": [
+      "Documented land frontier; annual interval does not assert identical boundary geometry throughout.",
+      "مرز زمینی مستند؛ بازهٔ سالانه به معنی هندسهٔ ثابت مرز در سراسر دوره نیست."
+    ],
+    "confidenceLevel": "high"
+  },
+  {
+    "id": "adj-pahlavi-iraq",
+    "iranianPolityId": "period-pahlavi",
+    "neighboringPolityId": "neighbor-iraq",
+    "validFrom": 1925,
+    "validUntil": 1979,
+    "relationshipType": "territorial-border",
+    "sources": [
+      "iraqBorder"
+    ],
+    "notes": [
+      "Documented land frontier; annual interval does not assert identical boundary geometry throughout.",
+      "مرز زمینی مستند؛ بازهٔ سالانه به معنی هندسهٔ ثابت مرز در سراسر دوره نیست."
+    ],
+    "confidenceLevel": "high"
+  },
+  {
+    "id": "adj-pahlavi-afghanistan",
+    "iranianPolityId": "period-pahlavi",
+    "neighboringPolityId": "neighbor-afghanistan",
+    "validFrom": 1925,
+    "validUntil": 1979,
+    "relationshipType": "territorial-border",
+    "sources": [
+      "afghanBorder",
+      "modernBorders"
+    ],
+    "notes": [
+      "Documented land frontier; annual interval does not assert identical boundary geometry throughout.",
+      "مرز زمینی مستند؛ بازهٔ سالانه به معنی هندسهٔ ثابت مرز در سراسر دوره نیست."
+    ],
+    "confidenceLevel": "high"
+  },
+  {
+    "id": "adj-pahlavi-ussr",
+    "iranianPolityId": "period-pahlavi",
+    "neighboringPolityId": "neighbor-ussr",
+    "validFrom": 1925,
+    "validUntil": 1979,
+    "relationshipType": "territorial-border",
+    "sources": [
+      "sovietRelations",
+      "russianBorder"
+    ],
+    "notes": [
+      "Documented land frontier; annual interval does not assert identical boundary geometry throughout.",
+      "مرز زمینی مستند؛ بازهٔ سالانه به معنی هندسهٔ ثابت مرز در سراسر دوره نیست."
+    ],
+    "confidenceLevel": "high"
+  },
+  {
+    "id": "adj-pahlavi-pakistan",
+    "iranianPolityId": "period-pahlavi",
+    "neighboringPolityId": "neighbor-pakistan",
+    "validFrom": 1947,
+    "validUntil": 1979,
+    "relationshipType": "territorial-border",
+    "sources": [
+      "modernBorders1990",
+      "unMembers"
+    ],
+    "notes": [
+      "Documented land frontier; annual interval does not assert identical boundary geometry throughout.",
+      "مرز زمینی مستند؛ بازهٔ سالانه به معنی هندسهٔ ثابت مرز در سراسر دوره نیست."
+    ],
+    "confidenceLevel": "high"
+  },
+  {
+    "id": "adj-republic-turkey",
+    "iranianPolityId": "period-republic",
+    "neighboringPolityId": "neighbor-turkey",
+    "validFrom": 1979,
+    "validUntil": 2026,
+    "relationshipType": "territorial-border",
+    "sources": [
+      "turkeyBorder",
+      "modernBorders"
+    ],
+    "notes": [
+      "Documented land frontier; annual interval does not assert identical boundary geometry throughout.",
+      "مرز زمینی مستند؛ بازهٔ سالانه به معنی هندسهٔ ثابت مرز در سراسر دوره نیست."
+    ],
+    "confidenceLevel": "high"
+  },
+  {
+    "id": "adj-republic-iraq",
+    "iranianPolityId": "period-republic",
+    "neighboringPolityId": "neighbor-iraq",
+    "validFrom": 1979,
+    "validUntil": 2026,
+    "relationshipType": "territorial-border",
+    "sources": [
+      "iraqBorder",
+      "modernBorders"
+    ],
+    "notes": [
+      "Documented land frontier; annual interval does not assert identical boundary geometry throughout.",
+      "مرز زمینی مستند؛ بازهٔ سالانه به معنی هندسهٔ ثابت مرز در سراسر دوره نیست."
+    ],
+    "confidenceLevel": "high"
+  },
+  {
+    "id": "adj-republic-afghanistan",
+    "iranianPolityId": "period-republic",
+    "neighboringPolityId": "neighbor-afghanistan",
+    "validFrom": 1979,
+    "validUntil": 2026,
+    "relationshipType": "territorial-border",
+    "sources": [
+      "afghanBorder",
+      "modernBorders"
+    ],
+    "notes": [
+      "Documented land frontier; annual interval does not assert identical boundary geometry throughout.",
+      "مرز زمینی مستند؛ بازهٔ سالانه به معنی هندسهٔ ثابت مرز در سراسر دوره نیست."
+    ],
+    "confidenceLevel": "high"
+  },
+  {
+    "id": "adj-republic-pakistan",
+    "iranianPolityId": "period-republic",
+    "neighboringPolityId": "neighbor-pakistan",
+    "validFrom": 1979,
+    "validUntil": 2026,
+    "relationshipType": "territorial-border",
+    "sources": [
+      "modernBorders1990",
+      "modernBorders"
+    ],
+    "notes": [
+      "Documented land frontier; annual interval does not assert identical boundary geometry throughout.",
+      "مرز زمینی مستند؛ بازهٔ سالانه به معنی هندسهٔ ثابت مرز در سراسر دوره نیست."
+    ],
+    "confidenceLevel": "high"
+  },
+  {
+    "id": "adj-republic-ussr",
+    "iranianPolityId": "period-republic",
+    "neighboringPolityId": "neighbor-ussr",
+    "validFrom": 1979,
+    "validUntil": 1991,
+    "relationshipType": "territorial-border",
+    "sources": [
+      "sovietRelations",
+      "modernBorders1990"
+    ],
+    "notes": [
+      "Documented land frontier; annual interval does not assert identical boundary geometry throughout.",
+      "مرز زمینی مستند؛ بازهٔ سالانه به معنی هندسهٔ ثابت مرز در سراسر دوره نیست."
+    ],
+    "confidenceLevel": "high"
+  },
+  {
+    "id": "adj-republic-armenia",
+    "iranianPolityId": "period-republic",
+    "neighboringPolityId": "neighbor-armenia",
+    "validFrom": 1992,
+    "validUntil": 2026,
+    "relationshipType": "territorial-border",
+    "sources": [
+      "unMembers",
+      "modernBorders"
+    ],
+    "notes": [
+      "Documented land frontier; annual interval does not assert identical boundary geometry throughout.",
+      "مرز زمینی مستند؛ بازهٔ سالانه به معنی هندسهٔ ثابت مرز در سراسر دوره نیست."
+    ],
+    "confidenceLevel": "high"
+  },
+  {
+    "id": "adj-republic-azerbaijan",
+    "iranianPolityId": "period-republic",
+    "neighboringPolityId": "neighbor-azerbaijan",
+    "validFrom": 1992,
+    "validUntil": 2026,
+    "relationshipType": "territorial-border",
+    "sources": [
+      "unMembers",
+      "modernBorders"
+    ],
+    "notes": [
+      "Documented land frontier; annual interval does not assert identical boundary geometry throughout.",
+      "مرز زمینی مستند؛ بازهٔ سالانه به معنی هندسهٔ ثابت مرز در سراسر دوره نیست."
+    ],
+    "confidenceLevel": "high"
+  },
+  {
+    "id": "adj-republic-turkmenistan",
+    "iranianPolityId": "period-republic",
+    "neighboringPolityId": "neighbor-turkmenistan",
+    "validFrom": 1992,
+    "validUntil": 2026,
+    "relationshipType": "territorial-border",
+    "sources": [
+      "unMembers",
+      "modernBorders"
+    ],
+    "notes": [
+      "Documented land frontier; annual interval does not assert identical boundary geometry throughout.",
+      "مرز زمینی مستند؛ بازهٔ سالانه به معنی هندسهٔ ثابت مرز در سراسر دوره نیست."
+    ],
+    "confidenceLevel": "high"
   }
 ]

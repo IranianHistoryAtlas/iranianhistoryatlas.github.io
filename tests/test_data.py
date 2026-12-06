@@ -126,3 +126,11 @@ class HistoricalData(unittest.TestCase):
         self.assertIn(r['relationshipType'],['frontier-zone','disputed-frontier','territorial-border'])
         self.assertTrue(r['sources'] and set(r['sources'])<=set(sources))
         self.assertTrue(len(r['notes'])==2 and all(r['notes']))
+
+ def test_snapshot_review_metadata(self):
+    sources=load('sources')
+    for s in load('snapshots'):
+        if s.get('excluded') or 'reviewNote' in s:
+            self.assertTrue(s.get('reviewSources') and set(s['reviewSources'])<=set(sources))
+            self.assertTrue(len(s['reviewNote'])==2 and all(s['reviewNote']))
+    self.assertEqual({s['year'] for s in load('snapshots') if s.get('excluded')},{1715,1815})

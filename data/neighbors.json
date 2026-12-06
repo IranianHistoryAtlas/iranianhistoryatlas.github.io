@@ -113,24 +113,452 @@
       "افغانستان (حکومت‌های تاریخی)"
     ],
     "start": 1747,
-    "end": 1925,
+    "end": 2026,
     "color": "#aa9a57",
     "region": "east",
     "category": "state-series",
     "bio": [
-      "The Afghan political tradition begins here with Ahmad Shah Durrani. Later rulers and fragmented states did not maintain a single uninterrupted territory; this catalogue covers only the Qajar era.",
-      "این مدخل از احمدشاه درانی آغاز می‌شود. فرمانروایان و حکومت‌های پراکندهٔ بعدی قلمرو واحد و پیوسته‌ای نداشتند؛ این مدخل تنها تا پایان دورهٔ قاجار را پوشش می‌دهد."
+      "A historical series of Afghan states and regimes, beginning with Ahmad Shah Durrani. Political continuity does not imply continuous territorial control or an unchanged regime.",
+      "مجموعه‌ای تاریخی از حکومت‌ها و رژیم‌های افغانستان، از احمدشاه درانی؛ پیوستگی سیاسی به معنی کنترل سرزمینی پیوسته یا رژیم ثابت نیست."
     ],
     "sources": [
       "afghanHistory",
-      "afghanBorder"
+      "afghanBorder",
+      "modernBorders",
+      "modernBorders1990"
     ],
     "mapNames": [
       "Afghanistan"
     ],
     "uncertainty": [
-      "1925 is the editorial coverage limit, not dissolution or independence. Historical state succession and the 1815 source label require separate research.",
-      "سال ۱۹۲۵ حد پوشش این مدخل است، نه انحلال یا استقلال. جانشینی حکومت‌ها و برچسب منبع ۱۸۱۵ به بررسی جداگانه نیاز دارند."
+      "1747 is the Durrani foundation convention; 2026 is the editorial coverage limit. The historical state series is not a single regime.",
+      "۱۷۴۷ قرارداد آغاز درانیان و ۲۰۲۶ حد پوشش ویراستاری است؛ این مجموعهٔ تاریخی یک رژیم واحد نیست."
+    ],
+    "coverageEnd": true
+  },
+  {
+    "id": "neighbor-assyria",
+    "name": [
+      "Assyrian states",
+      "حکومت‌های آشوری"
+    ],
+    "start": -2000,
+    "end": -609,
+    "color": "#8a765a",
+    "region": "mesop",
+    "category": "state-series",
+    "bio": [
+      "Assyrian political centers and successive kingdoms in northern Mesopotamia.",
+      "مراکز سیاسی و پادشاهی‌های پی‌درپی آشور در شمال میان‌رودان."
+    ],
+    "sources": [
+      "assyriaOld",
+      "assyriaMiddle",
+      "elamHistory"
+    ],
+    "mapNames": [
+      "Assyria"
+    ],
+    "uncertainty": [
+      "Approximate broad coverage includes multiple Assyrian periods, not a single continuous empire.",
+      "پوشش تقریبی شامل چند دورهٔ آشوری است، نه یک امپراتوری پیوسته."
+    ],
+    "coverageStart": true
+  },
+  {
+    "id": "neighbor-babylonia",
+    "name": [
+      "Babylonian states",
+      "حکومت‌های بابلی"
+    ],
+    "start": -1900,
+    "end": -539,
+    "color": "#b08c54",
+    "region": "mesop",
+    "category": "state-series",
+    "bio": [
+      "Successive states centered on Babylonia, with changing ties to Elam and the Medes.",
+      "حکومت‌های پی‌درپی در بابل با روابط متغیر با ایلام و مادها."
+    ],
+    "sources": [
+      "babyloniaHistory",
+      "elamHistory"
+    ],
+    "mapNames": [
+      "Babylonia"
+    ],
+    "uncertainty": [
+      "Early second-millennium start is approximate; includes periods of foreign domination, ending at the Persian conquest of Babylon.",
+      "آغاز در اوایل هزارهٔ دوم تقریبی است؛ شامل دوره‌های سلطهٔ خارجی و پایان با فتح بابل به دست پارسیان."
+    ]
+  },
+  {
+    "id": "neighbor-maurya",
+    "name": [
+      "Mauryan Empire",
+      "امپراتوری مائوریا"
+    ],
+    "start": -321,
+    "end": -185,
+    "color": "#9d8050",
+    "region": "east",
+    "category": "empire",
+    "bio": [
+      "The Mauryan dynasty established a major South Asian empire and negotiated its northwestern frontier with Seleucus I.",
+      "دودمان مائوریا امپراتوری بزرگی در جنوب آسیا ایجاد کرد و دربارهٔ مرز شمال غربی با سلوکوس یکم به توافق رسید."
+    ],
+    "sources": [
+      "mauryaDates",
+      "indiaFrontier"
+    ],
+    "mapNames": [],
+    "uncertainty": [
+      "Dates are approximate editorial conventions; no new polygon is supplied.",
+      "تاریخ‌ها بر پایهٔ قرارداد تقریبی ویراستاری‌اند؛ چندضلعی تازه‌ای ارائه نشده است."
+    ]
+  },
+  {
+    "id": "neighbor-rome",
+    "name": [
+      "Roman state (Republic and Empire)",
+      "دولت روم (جمهوری و امپراتوری)"
+    ],
+    "start": -53,
+    "end": 395,
+    "color": "#9e6d69",
+    "region": "anatolia",
+    "category": "state-series",
+    "bio": [
+      "Rome's eastern frontier was contested with the Arsacids and subsequently the Sasanians.",
+      "مرز شرقی روم با اشکانیان و سپس ساسانیان محل منازعه بود."
+    ],
+    "sources": [
+      "romanDates",
+      "euphratesFrontier",
+      "preIslamicIran"
+    ],
+    "mapNames": [],
+    "uncertainty": [
+      "53 BCE is a coverage start at Carrhae, not Rome's foundation; 395 is a conventional division into eastern and western imperial administrations.",
+      "۵۳ پ.م. آغاز پوشش در حران است، نه تأسیس روم؛ ۳۹۵ تاریخ قراردادی تقسیم ادارهٔ امپراتوری شرقی و غربی است."
+    ],
+    "coverageStart": true
+  },
+  {
+    "id": "neighbor-byzantium",
+    "name": [
+      "Eastern Roman (Byzantine) Empire",
+      "امپراتوری روم شرقی (بیزانس)"
+    ],
+    "start": 395,
+    "end": 1453,
+    "color": "#806499",
+    "region": "anatolia",
+    "category": "empire",
+    "bio": [
+      "The eastern Roman imperial state continued after 395, competing with Sasanian Iran.",
+      "دولت امپراتوری روم شرقی پس از ۳۹۵ ادامه یافت و با ایران ساسانی رقابت داشت."
+    ],
+    "sources": [
+      "romanDates",
+      "preIslamicIran"
+    ],
+    "mapNames": [],
+    "uncertainty": [
+      "Dates are approximate editorial conventions; no new polygon is supplied.",
+      "تاریخ‌ها بر پایهٔ قرارداد تقریبی ویراستاری‌اند؛ چندضلعی تازه‌ای ارائه نشده است."
+    ]
+  },
+  {
+    "id": "neighbor-kushan",
+    "name": [
+      "Kushan Empire",
+      "شاهنشاهی کوشانی"
+    ],
+    "start": 1,
+    "end": 300,
+    "color": "#a18c57",
+    "region": "east",
+    "category": "empire",
+    "bio": [
+      "Kushan kings governed parts of Central and South Asia; Sasanian expansion altered their western territories in the third century.",
+      "شاهان کوشانی بر بخش‌هایی از آسیای میانه و جنوبی فرمان راندند؛ گسترش ساسانیان در سدهٔ سوم قلمرو غربی آنان را تغییر داد."
+    ],
+    "sources": [
+      "kushanHistory",
+      "centralAsiaAncient"
+    ],
+    "mapNames": [],
+    "uncertainty": [
+      "The first–third century range is approximate coverage; fragmented successors persisted and chronology is debated.",
+      "بازهٔ سده‌های یکم تا سوم تقریبی است؛ حکومت‌های جانشین پراکنده باقی ماندند و گاه‌شماری محل بحث است."
+    ],
+    "coverageStart": true,
+    "coverageEnd": true
+  },
+  {
+    "id": "neighbor-arsacid-armenia",
+    "name": [
+      "Arsacid kingdom of Armenia",
+      "پادشاهی اشکانی ارمنستان"
+    ],
+    "start": 66,
+    "end": 428,
+    "color": "#9b795a",
+    "region": "plateau",
+    "category": "kingdom",
+    "bio": [
+      "A branch of the Arsacids ruled Armenia with interruptions; Rome and Iran competed for influence.",
+      "شاخه‌ای از اشکانیان با وقفه‌هایی بر ارمنستان فرمان راند؛ روم و ایران برای نفوذ رقابت کردند."
+    ],
+    "sources": [
+      "armenianHistory",
+      "armenianRelations"
+    ],
+    "mapNames": [],
+    "uncertainty": [
+      "66 is the coronation convention; authority was interrupted and after 387 the kingdom was divided.",
+      "۶۶ قرارداد تاج‌گذاری است؛ فرمانروایی با وقفه همراه بود و پس از ۳۸۷ پادشاهی تقسیم شد."
+    ]
+  },
+  {
+    "id": "neighbor-mamluk",
+    "name": [
+      "Mamluk Sultanate",
+      "سلطنت ممالیک"
+    ],
+    "start": 1250,
+    "end": 1517,
+    "color": "#947954",
+    "region": "mesop",
+    "category": "sultanate",
+    "bio": [
+      "The Mamluks governed Egypt and Syria; the Euphrates formed a frontier with the Ilkhanate.",
+      "ممالیک بر مصر و شام فرمان راندند؛ فرات مرزی با ایلخانان تشکیل می‌داد."
+    ],
+    "sources": [
+      "mamlukDates",
+      "hulaguFrontier"
+    ],
+    "mapNames": [],
+    "uncertainty": [
+      "Dates are approximate editorial conventions; no new polygon is supplied.",
+      "تاریخ‌ها بر پایهٔ قرارداد تقریبی ویراستاری‌اند؛ چندضلعی تازه‌ای ارائه نشده است."
+    ]
+  },
+  {
+    "id": "neighbor-golden-horde",
+    "name": [
+      "Golden Horde",
+      "اردوی زرین"
+    ],
+    "start": 1260,
+    "end": 1502,
+    "color": "#718ca8",
+    "region": "plateau",
+    "category": "khanate",
+    "bio": [
+      "The Jochid Mongol polity north of the Caucasus disputed territory with the Ilkhans.",
+      "حکومت مغولی خاندان جوجی در شمال قفقاز بر سر قلمرو با ایلخانان منازعه داشت."
+    ],
+    "sources": [
+      "goldenDates",
+      "goldenFrontier",
+      "jochi"
+    ],
+    "mapNames": [],
+    "uncertainty": [
+      "Dates are approximate editorial conventions; no new polygon is supplied.",
+      "تاریخ‌ها بر پایهٔ قرارداد تقریبی ویراستاری‌اند؛ چندضلعی تازه‌ای ارائه نشده است."
+    ]
+  },
+  {
+    "id": "neighbor-ussr",
+    "name": [
+      "Soviet Union",
+      "اتحاد جماهیر شوروی"
+    ],
+    "start": 1922,
+    "end": 1991,
+    "color": "#9b6b70",
+    "region": "plateau",
+    "category": "federal-state",
+    "bio": [
+      "The USSR inherited a northern land frontier with Iran and dissolved in 1991.",
+      "شوروی مرز زمینی شمالی با ایران را به ارث برد و در ۱۹۹۱ منحل شد."
+    ],
+    "sources": [
+      "sovietDates",
+      "sovietRelations",
+      "russianBorder"
+    ],
+    "mapNames": [],
+    "uncertainty": [
+      "Dates are approximate editorial conventions; no new polygon is supplied.",
+      "تاریخ‌ها بر پایهٔ قرارداد تقریبی ویراستاری‌اند؛ چندضلعی تازه‌ای ارائه نشده است."
+    ]
+  },
+  {
+    "id": "neighbor-turkey",
+    "name": [
+      "Republic of Türkiye",
+      "جمهوری ترکیه"
+    ],
+    "start": 1923,
+    "end": 2026,
+    "color": "#926da4",
+    "region": "anatolia",
+    "category": "state",
+    "bio": [
+      "Modern Türkiye shares Iran's western land frontier.",
+      "ترکیهٔ امروزی با ایران مرز زمینی غربی دارد."
+    ],
+    "sources": [
+      "turkeyBorder",
+      "modernBorders",
+      "unMembers"
+    ],
+    "mapNames": [],
+    "uncertainty": [
+      "1923 is the republican foundation; 2026 is the atlas coverage limit.",
+      "۱۹۲۳ آغاز جمهوری و ۲۰۲۶ حد پوشش اطلس است."
+    ],
+    "coverageEnd": true
+  },
+  {
+    "id": "neighbor-iraq",
+    "name": [
+      "Iraq",
+      "عراق"
+    ],
+    "start": 1921,
+    "end": 2026,
+    "color": "#b08c54",
+    "region": "mesop",
+    "category": "state",
+    "bio": [
+      "Iraq emerged under mandate in 1921 and inherited the western border dispute with Iran.",
+      "عراق در ۱۹۲۱ تحت قیمومت شکل گرفت و منازعهٔ مرزی غرب ایران را به ارث برد."
+    ],
+    "sources": [
+      "iraqBorder",
+      "modernBorders"
+    ],
+    "mapNames": [],
+    "uncertainty": [
+      "1921 marks state formation under mandate, not independence; 2026 is a coverage limit.",
+      "۱۹۲۱ شکل‌گیری دولت تحت قیمومت است، نه استقلال؛ ۲۰۲۶ حد پوشش است."
+    ],
+    "coverageEnd": true
+  },
+  {
+    "id": "neighbor-pakistan",
+    "name": [
+      "Pakistan",
+      "پاکستان"
+    ],
+    "start": 1947,
+    "end": 2026,
+    "color": "#6c9c96",
+    "region": "east",
+    "category": "state",
+    "bio": [
+      "Pakistan shares a land border with Iran in the Baluchistan region.",
+      "پاکستان در منطقهٔ بلوچستان با ایران مرز زمینی دارد."
+    ],
+    "sources": [
+      "modernBorders",
+      "modernBorders1990",
+      "unMembers"
+    ],
+    "mapNames": [],
+    "uncertainty": [
+      "1947 is the state foundation year; 2026 is an editorial coverage limit.",
+      "۱۹۴۷ سال تأسیس دولت و ۲۰۲۶ حد پوشش ویراستاری است."
+    ],
+    "coverageEnd": true
+  },
+  {
+    "id": "neighbor-armenia",
+    "name": [
+      "Armenia",
+      "ارمنستان"
+    ],
+    "start": 1991,
+    "end": 2026,
+    "color": "#9d8050",
+    "region": "plateau",
+    "category": "state",
+    "bio": [
+      "Armenia became independent during the dissolution of the Soviet Union and shares a land boundary with Iran.",
+      "ارمنستان در جریان انحلال شوروی مستقل شد و با ایران مرز زمینی دارد."
+    ],
+    "sources": [
+      "unMembers",
+      "modernBorders",
+      "modernBorders1990",
+      "sovietDates"
+    ],
+    "mapNames": [],
+    "uncertainty": [
+      "1991 is the independence transition year; 2026 is the atlas coverage limit. Annual bins do not resolve exact transition days.",
+      "۱۹۹۱ سال گذار استقلال و ۲۰۲۶ حد پوشش اطلس است؛ بازه‌های سالانه روز دقیق گذار را نشان نمی‌دهند."
+    ],
+    "coverageEnd": true
+  },
+  {
+    "id": "neighbor-azerbaijan",
+    "name": [
+      "Azerbaijan",
+      "جمهوری آذربایجان"
+    ],
+    "start": 1991,
+    "end": 2026,
+    "color": "#718ca8",
+    "region": "plateau",
+    "category": "state",
+    "bio": [
+      "Azerbaijan became independent during the dissolution of the Soviet Union and shares a land boundary with Iran.",
+      "جمهوری آذربایجان در جریان انحلال شوروی مستقل شد و با ایران مرز زمینی دارد."
+    ],
+    "sources": [
+      "unMembers",
+      "modernBorders",
+      "modernBorders1990",
+      "sovietDates"
+    ],
+    "mapNames": [],
+    "uncertainty": [
+      "1991 is the independence transition year; 2026 is the atlas coverage limit. Annual bins do not resolve exact transition days.",
+      "۱۹۹۱ سال گذار استقلال و ۲۰۲۶ حد پوشش اطلس است؛ بازه‌های سالانه روز دقیق گذار را نشان نمی‌دهند."
+    ],
+    "coverageEnd": true
+  },
+  {
+    "id": "neighbor-turkmenistan",
+    "name": [
+      "Turkmenistan",
+      "ترکمنستان"
+    ],
+    "start": 1991,
+    "end": 2026,
+    "color": "#82976b",
+    "region": "east",
+    "category": "state",
+    "bio": [
+      "Turkmenistan became independent during the dissolution of the Soviet Union and shares a land boundary with Iran.",
+      "ترکمنستان در جریان انحلال شوروی مستقل شد و با ایران مرز زمینی دارد."
+    ],
+    "sources": [
+      "unMembers",
+      "modernBorders",
+      "modernBorders1990",
+      "sovietDates"
+    ],
+    "mapNames": [],
+    "uncertainty": [
+      "1991 is the independence transition year; 2026 is the atlas coverage limit. Annual bins do not resolve exact transition days.",
+      "۱۹۹۱ سال گذار استقلال و ۲۰۲۶ حد پوشش اطلس است؛ بازه‌های سالانه روز دقیق گذار را نشان نمی‌دهند."
     ],
     "coverageEnd": true
   }
