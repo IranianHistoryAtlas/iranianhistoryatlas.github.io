@@ -22,7 +22,9 @@ with sync_playwright() as pw:
         assert page.locator('#contextPane').is_hidden()
         assert page.locator('#chart').is_hidden()
         assert page.locator('#map').bounding_box()['height']<=height+2
-        assert page.locator('#timePane').bounding_box()['height']<=60
+        assert page.locator('#timePane').bounding_box()['height']<=105
+        assert page.locator('#mobilePlay').is_visible() and page.locator('#mobileSpeed').is_visible()
+        assert page.locator('#mobileRulerName').inner_text()=='Darius I'
         assert page.locator('#browse').is_visible()
         brand=page.locator('#menuToggle').bounding_box()
         browse=page.locator('#browse').bounding_box()
@@ -53,11 +55,14 @@ with sync_playwright() as pw:
         before=page.locator('#map').get_attribute('viewBox')
         page.locator('#mobileContext').tap()
         assert page.locator('#contextPane').is_visible()
-        assert page.locator('#who').inner_text()=='Darius I'
+        assert 'Darius I' in page.locator('#mobileRulerList').inner_text()
+        assert page.locator('#desc').is_hidden()
         assert page.locator('#legend').is_hidden()
         page.locator('#mobileLegend').tap()
         assert page.locator('#legend').is_visible() and page.locator('#who').is_hidden()
         assert 'Approx. extent' in page.locator('#legend').inner_text()
+        assert page.locator('#contextPane').bounding_box()['width']<=225
+        assert page.locator('#contextPane').bounding_box()['height']<=height*.35+2
         page.locator('#mobileContextClose').tap()
         assert page.locator('#contextPane').is_hidden()
         assert page.locator('#map').get_attribute('viewBox')==before
@@ -74,10 +79,19 @@ with sync_playwright() as pw:
         page.locator('#later').tap()
         assert page.locator('#contextPane').is_hidden() and page.locator('#year').inner_text()=='499'
         page.locator('#mobileTimeline').tap()
-        assert page.locator('#chart').is_visible() and page.locator('#play').is_visible()
+        assert page.locator('#chart').is_visible() and page.locator('#mobilePlay').is_visible()
+        page.locator('#mobileSpeed').select_option('adaptive')
+        assert page.locator('#playSpeed').input_value()=='adaptive'
+        page.locator('#mobilePlay').tap()
+        assert page.locator('#play').get_attribute('aria-pressed')=='true'
+        page.locator('#mobilePlay').tap()
+        assert page.locator('#play').get_attribute('aria-pressed')=='false'
         assert page.locator('#timePane').bounding_box()['y']>=-1
         page.locator('#mobileTimeline').tap()
         assert page.locator('#chart').is_hidden()
+        page.locator('#mobilePlay').tap()
+        assert page.locator('#mobilePlay').get_attribute('aria-pressed')=='true'
+        page.locator('#mobilePlay').tap()
         page.locator('#browse').select_option('period-safavid')
         assert page.locator('#title').inner_text()=='Safavid dynasty'
         assert checkfit(), (width,height,'period')
