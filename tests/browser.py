@@ -14,7 +14,8 @@ with sync_playwright() as pw:
     assert page.locator('#map [data-record]').count()==5 and 'Approx.' in page.locator('#legend').inner_text()
     map_box=page.locator('#map').bounding_box()
     chart_box=page.locator('#chart').bounding_box()
-    assert abs(map_box['y']+map_box['height']-chart_box['y'])<=2
+    assert map_box['y'] < chart_box['y'] and map_box['y']+map_box['height'] >= chart_box['y']+chart_box['height']
+    assert map_box['width'] >= width-2
     badge=page.locator('.mapDate').bounding_box()
     assert abs((badge['x']+badge['width']/2)-(chart_box['x']+chart_box['width']/2))<2
     page.locator('#later').click()
@@ -34,6 +35,8 @@ with sync_playwright() as pw:
     page.locator('#close').click()
     page.locator('#map [data-record="susa"]').click()
     assert page.locator('dialog h2').inner_text()=='Susa'
+    assert page.locator('dialog').evaluate("el=>el.open&&!el.matches(':modal')")
+    assert page.locator('#map [data-record=\"susa\"].is-selected').count()==1
     page.locator('#close').click()
     page.locator('#search').click()
     page.locator('#query').fill('بابل')
