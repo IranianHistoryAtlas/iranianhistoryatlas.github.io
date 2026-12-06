@@ -37,6 +37,9 @@ def build(output):
     # The canonical build is index.html; the custom single-file output remains portable.
     if output.name!='index.html':return
     out=output.parent
+    # Publish crawler discovery and Google ownership verification files.
+    for name in ('robots.txt', 'sitemap.xml', 'googled2e5da6be79bd23d.html'):
+        shutil.copyfile(ROOT/name,out/name)
     icons=out/'icons';icons.mkdir(exist_ok=True)
     shutil.copyfile(ROOT/'pwa/icon.svg',icons/'icon.svg')
     for name,size,maskable in [('icon-192.png',192,False),('icon-512.png',512,False),('maskable-512.png',512,True),('apple-touch-icon.png',180,False)]:
