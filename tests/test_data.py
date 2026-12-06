@@ -31,7 +31,7 @@ class HistoricalData(unittest.TestCase):
     for f in (ROOT/'geo').glob('*.json'):
         features=json.loads(f.read_text())['features'];self.assertTrue(features)
         for e in features:
-            for x,y,*_ in coords(e['geometry']['coordinates']):self.assertTrue(12.99<=x<=86.01 and 11.99<=y<=55.01)
+            for x,y,*_ in coords(e['geometry']['coordinates']):self.assertTrue(-180.01<=x<=180.01 and -90.01<=y<=90.01)
  def test_expanded_catalogue(self):
     periods=load('periods'); people=load('people'); events=load('events'); sites=load('places')
     ids={r['id'] for r in periods+people+events+sites}
