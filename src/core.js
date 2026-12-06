@@ -38,7 +38,7 @@ const thematicNames={campaign:['Historical campaigns','لشکرکشی‌های �
 const kind=r=>thematicNames[r.type]?local(thematicNames[r.type]):periods.includes(r)?tr('Historical period','دورهٔ تاریخی'):people.includes(r)?tr('Historical figure','شخصیت تاریخی'):places.includes(r)?tr('Historical place','مکان تاریخی'):tr('Historical event','رویداد تاریخی');
 const button=(id,label)=>'<button data-record="'+id+'">'+label+'</button>';
 function navigate(n,place=null){year=clamp(Math.round(n)||1,FIRST,LAST);focusPlace=place;render()}
-function stop(){if(timer)clearInterval(timer);timer=null}
+function stop(){if(timer!==null)clearTimeout(timer);timer=null;updatePlaybackControls()}
 function actionable(id,content){return '<g class="hit'+(selectedRecord===id?' is-selected':'')+'" role="button" tabindex="0" data-record="'+id+'" aria-label="'+local(byId[id].name)+'">'+content+'</g>'}
 
 function linkedPlaces(id){const r=byId[id];if(!r)return [];const links=[...(r.places||[]),...(r.place?[r.place]:[]),...(r.links||[]),...events.filter(e=>e.people.includes(id)&&e.place).map(e=>e.place)];return [...new Set(links)].filter(k=>byId[k]?.coord)}
