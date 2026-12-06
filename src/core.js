@@ -9,7 +9,7 @@ const FIRST=periods[0].start,LAST=periods.at(-1).end;
 const ordinal=n=>n<0?n:n-1;
 const historical=n=>n<0?n:n+1;
 const advance=(n,d)=>historical(ordinal(n)+d);
-let preferredPeriod=null,branchRoot=null;
+let preferredPeriod=null,branchRoot=null,selectedRecord=null;
 const regionNames={zagros:['Zagros','زاگرس'],plateau:['Plateau & Azerbaijan','فلات و آذربایجان'],susiana:['Susiana','شوشان'],east:['Eastern Iran & Central Asia','شرق ایران و آسیای میانه'],mesop:['Mesopotamia','میان‌رودان'],nile:['Nile Valley','درهٔ نیل']};
 function familyMembers(id){
  const found=new Set([id]),pending=[id];
@@ -38,4 +38,4 @@ const kind=r=>periods.includes(r)?tr('Historical period','دورهٔ تاریخ�
 const button=(id,label)=>'<button data-record="'+id+'">'+label+'</button>';
 function navigate(n,place=null){year=clamp(Math.round(n)||1,FIRST,LAST);focusPlace=place;render()}
 function stop(){if(timer)clearInterval(timer);timer=null}
-function actionable(id,content){return '<g class="hit" role="button" tabindex="0" data-record="'+id+'" aria-label="'+local(byId[id].name)+'">'+content+'</g>'}
+function actionable(id,content){return '<g class="hit'+(selectedRecord===id?' is-selected':'')+'" role="button" tabindex="0" data-record="'+id+'" aria-label="'+local(byId[id].name)+'">'+content+'</g>'}
