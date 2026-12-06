@@ -212,3 +212,5 @@ html[data-dark]{--ink:#e7e8e2;--paper:#152832;--card:#203943;--line:#47606a;--mu
  #autoFit span:first-child{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){.atlas-brand .brand,.menu-chevron{transition:none}}
+
+#map .realm{font-size:var(--realm-label,15px)}#map .thematic-label{font-size:var(--thematic-label,11px)}#map .mapname{font-size:var(--city-label,14px)}#map .region{font-size:var(--water-label,13px)}
