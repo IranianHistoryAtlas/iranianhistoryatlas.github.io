@@ -22,3 +22,5 @@ limits rights granted by those licenses or applicable law.
 The atlas identity identifies this independent project. Do not falsely imply
 authorship, official status or endorsement. Rights not granted under the
 applicable licenses or otherwise required by law are reserved to their holders.
+
+Soundtrack exception: Ambient for Atlas app, original composition and recording by Pouya Hosseini, copyright © 2026 Pouya Hosseini. All rights reserved. The file audio/ambient.mp3 is separately licensed for listening through this atlas only; the application and editorial licenses do not apply to the recording or composition. No additional reuse or redistribution rights are granted except as provided by applicable law.
