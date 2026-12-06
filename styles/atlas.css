@@ -214,3 +214,25 @@ html[data-dark]{--ink:#e7e8e2;--paper:#152832;--card:#203943;--line:#47606a;--mu
 @media(prefers-reduced-motion:reduce){.atlas-brand .brand,.menu-chevron{transition:none}}
 
 #map .realm{font-size:var(--realm-label,15px)}#map .thematic-label{font-size:var(--thematic-label,11px)}#map .mapname{font-size:var(--city-label,14px)}#map .region{font-size:var(--water-label,13px)}
+
+/* Vertical timeline sizing is independent of historical year scale. */
+#chart{height:var(--timeline-limit,180px);max-height:none;min-height:0;scrollbar-width:thin}
+#timePane.compact-time #chart{height:39px;max-height:39px}
+.timeline-resize-bar{display:flex;align-items:center;gap:6px;min-height:25px;padding:2px 6px;border-bottom:1px solid var(--line);background:var(--card);border-radius:9px 9px 0 0}
+#timelineResize{flex:1;min-width:0;min-height:25px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:ns-resize;touch-action:none;user-select:none;color:var(--muted);font:600 10px/1.1 "Segoe UI",sans-serif;outline-offset:-2px;border-radius:4px}
+#timelineResize:hover,#timelineResize:focus-visible{background:var(--soft);color:var(--ink)}
+.resize-grip{width:42px;height:7px;flex-shrink:0;border-top:2px solid currentColor;border-bottom:2px solid currentColor;opacity:.65;border-radius:1px}
+.timeline-resize-bar button{min-height:25px;padding:3px 8px;font-size:11px;white-space:nowrap}
+.timeline-resize-bar button[hidden],#playRate[hidden]{display:none}
+html.resizing-timeline,html.resizing-timeline *{cursor:ns-resize!important;user-select:none!important}
+#playSpeed{font-weight:650;min-width:54px}
+#playRate{font-size:10px;color:var(--muted);white-space:nowrap}
+.controls{flex-wrap:wrap}
+#play[aria-pressed=true],#wideFigures[aria-pressed=true]{background:var(--ink);color:var(--card)}
+@media(max-width:800px){
+ .timeline-resize-bar{min-height:30px}
+ #timelineResize{min-height:28px;gap:5px;font-size:10px}
+ .resize-grip{width:27px}
+ .timeline-resize-bar button{font-size:10px;padding-inline:5px;min-height:28px}
+ #playRate{font-size:9px}
+}
