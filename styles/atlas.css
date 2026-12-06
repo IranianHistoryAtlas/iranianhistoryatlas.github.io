@@ -143,3 +143,6 @@ dialog.record-dock h2{font-size:27px}
 #map .region,#map .graticule{pointer-events:none}
 #map path:not(.territorial-path):not(.route-line):not(.event-pin){vector-effect:non-scaling-stroke}
 #contextPane .contextBody{overflow-wrap:anywhere}
+
+.campaign-key{height:0;border-top:2px dashed #a34f42}.migration-key{height:0;border-top:2px dotted #226d91}.evidence-key{width:9px;height:12px;background:#775083;border-radius:2px;margin-inline:3px}
+@media(max-width:800px){dialog.record-dock,[dir=rtl] dialog.record-dock{inset:auto 7px calc(var(--timeline-height) + 52px);max-height:clamp(125px,35dvh,310px)}#atlas:has(dialog.record-dock[open]) #contextPane{visibility:hidden}}
