@@ -107,8 +107,31 @@ with sync_playwright() as pw:
         page.locator('#menuToggle').tap()
         page.locator('#language').tap()
         assert page.locator('html').get_attribute('dir')=='rtl'
+        # Persian map labels must not inherit Latin-script tracking or italic fallback.
+        assert page.evaluate("""() => {
+            const labels=[...document.querySelectorAll('#map .realm,#map .region')];
+            return labels.length>0 && labels.every(el=>{
+                const s=getComputedStyle(el);
+                return ['normal','0px'].includes(s.letterSpacing) &&
+                       s.direction==='rtl' && s.fontStyle==='normal' &&
+                       s.fontFamily.includes('Geeza Pro');
+            });
+        }"""), (width,height,'Persian SVG typography')
+        # A Persian word must fit on one line inside the wider rail.
+        assert page.evaluate("""() => {
+            const button=document.querySelector('#mobileContext');
+            const label=document.querySelector('#mobileContextLabel');
+            const range=document.createRange();range.selectNodeContents(label);
+            const rect=range.getBoundingClientRect(),box=button.getBoundingClientRect();
+            return getComputedStyle(button).whiteSpace==='nowrap' &&
+                   rect.left>=box.left-1 && rect.right<=box.right+1 &&
+                   range.getClientRects().length===1;
+        }"""), (width,height,'Persian ruler shortcut')
         page.locator('#mobileLegend').tap()
         assert page.locator('#legend').is_visible()
+        rail=page.locator('#mobileRail').bounding_box()
+        pane=page.locator('#contextPane').bounding_box()
+        assert pane['x']>=rail['x']+rail['width']-1, (width,height,'Persian panel overlaps rail')
         page.locator('#mobileContextClose').tap()
         assert page.locator('#contextPane').is_hidden()
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
