@@ -6,13 +6,13 @@ Canonical atlas: https://iranianhistoryatlas.github.io/
 Copyright © 2026 Pouya Hosseini, to the extent of his copyrightable original contributions.
 Other contributors and third-party rights holders retain their respective rights.
 
-Original application code: GNU GPL version 3 (see LICENSE.txt).
+Original application code: GNU GPL version 3 (see LICENSE).
 Original bilingual editorial prose: Creative Commons Attribution 4.0 International
 (https://creativecommons.org/licenses/by/4.0/). Attribute the Iranian History Atlas
 contributors and identify changes. Preserve existing source and author credits.
 Modified Historical Basemaps: GPL-3.0; André Ourednik and contributors.
 Natural Earth physical layers: public domain. Cleveland Museum collection images:
-CC0 as documented in the source records. See CREDITS.md for further source details.
+CC0 as documented in the source records. See docs/credits.md for further source details.
 
 No claim is made to exclusive ownership of historical facts, general ideas,
 public-domain assets or third-party contributions. Existing licenses continue to
